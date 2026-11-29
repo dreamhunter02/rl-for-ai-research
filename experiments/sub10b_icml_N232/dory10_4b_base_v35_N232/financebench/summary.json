@@ -1,0 +1,22 @@
+{
+  "n": 42,
+  "scored": 42,
+  "unresolved": 0,
+  "accepted_finishes": 3,
+  "finish_rate": 0.0714,
+  "mean_reward": 0.1964,
+  "mean_E": 0.9048,
+  "mean_G": 0.0714,
+  "mean_A": 0.0714,
+  "mean_B": 0.0714,
+  "accuracy_A1": 0.0714,
+  "grounded_accuracy": 0.0714,
+  "mean_tool_calls": 4.29,
+  "mean_turns": 4.1,
+  "mean_wall_s": 342.33,
+  "terminations": {
+    "generation_token_limit": 37,
+    "finish": 3,
+    "assistant_without_finish": 2
+  }
+}

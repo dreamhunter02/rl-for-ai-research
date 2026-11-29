@@ -1,0 +1,16 @@
+{
+  "total_n": 100,
+  "macro_accuracy": 0.49,
+  "macro_reward": 0.4915,
+  "macro_finish_rate": 0.52,
+  "per_benchmark": {
+    "finretrieval": {
+      "n": 100,
+      "accuracy": 0.49,
+      "correct": 49,
+      "finish_rate": 0.52,
+      "mean_reward": 0.4915,
+      "mean_tool_calls": 4.3
+    }
+  }
+}

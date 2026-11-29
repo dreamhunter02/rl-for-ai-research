@@ -1,0 +1,52 @@
+{
+  "model": "nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16",
+  "base_url": "http://100.120.36.51:8011/v1",
+  "benchmarks": {
+    "financebench": {
+      "n": 42,
+      "scored": 42,
+      "unresolved": 0,
+      "accepted_finishes": 3,
+      "finish_rate": 0.0714,
+      "mean_reward": 0.1964,
+      "mean_E": 0.9048,
+      "mean_G": 0.0714,
+      "mean_A": 0.0714,
+      "mean_B": 0.0714,
+      "accuracy_A1": 0.0714,
+      "grounded_accuracy": 0.0714,
+      "mean_tool_calls": 4.29,
+      "mean_turns": 4.1,
+      "mean_wall_s": 342.33,
+      "terminations": {
+        "generation_token_limit": 37,
+        "finish": 3,
+        "assistant_without_finish": 2
+      }
+    },
+    "finagentbench": {
+      "n": 40,
+      "accuracy": 0.3,
+      "correct": 12,
+      "finish_rate": 0.4,
+      "mean_reward": 0.305,
+      "mean_tool_calls": 6.08
+    },
+    "finretrieval": {
+      "n": 100,
+      "accuracy": 0.49,
+      "correct": 49,
+      "finish_rate": 0.52,
+      "mean_reward": 0.4915,
+      "mean_tool_calls": 4.3
+    },
+    "finsearchcomp": {
+      "n": 50,
+      "accuracy": 0.44,
+      "correct": 22,
+      "finish_rate": 0.62,
+      "mean_reward": 0.449,
+      "mean_tool_calls": 4.64
+    }
+  }
+}
