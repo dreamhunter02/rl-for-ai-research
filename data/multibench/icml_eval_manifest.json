@@ -1,0 +1,23 @@
+{
+  "name": "Financeharness_ICML_Holdout_N232",
+  "total_n": 232,
+  "splits": {
+    "financebench": {
+      "file": "split.json:eval",
+      "n": 42
+    },
+    "finagentbench": {
+      "file": "data/multibench/finagentbench_eval.jsonl",
+      "n": 40
+    },
+    "finretrieval": {
+      "file": "data/multibench/finretrieval_eval100.jsonl",
+      "n": 100
+    },
+    "finsearchcomp": {
+      "file": "data/multibench/finsearchcomp_eval.jsonl",
+      "n": 50
+    }
+  },
+  "zero_leakage_verified": true
+}

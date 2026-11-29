@@ -45,12 +45,17 @@ from benchmarks.multibench_env import (
 )
 from eval_multibench import summarize_multibench
 
-def load_multibench_rows(benchmarks: list[str], split: str = "eval", limit_per_benchmark: int = 30) -> list[dict[str, Any]]:
+def load_multibench_rows(benchmarks: list[str], split: str = "eval", limit_per_benchmark: int = 30, icml_eval: bool = False) -> list[dict[str, Any]]:
     rows: list[dict[str, Any]] = []
     for bm in benchmarks:
-        fp = ROOT / "data/multibench" / f"{bm}_{split}.jsonl"
-        loaded = [json.loads(l) for l in fp.read_text().splitlines() if l.strip()]
-        rows.extend(loaded[:limit_per_benchmark])
+        if icml_eval and bm == "finretrieval":
+            fp = ROOT / "data/multibench/finretrieval_eval100.jsonl"
+            loaded = [json.loads(l) for l in fp.read_text().splitlines() if l.strip()]
+            rows.extend(loaded)
+        else:
+            fp = ROOT / "data/multibench" / f"{bm}_{split}.jsonl"
+            loaded = [json.loads(l) for l in fp.read_text().splitlines() if l.strip()]
+            rows.extend(loaded if icml_eval else loaded[:limit_per_benchmark])
     return rows
 
 SUBMIT_NUDGE = "You have not called `finish` yet. Submit your verified final answer now using the `finish` tool."
@@ -65,7 +70,7 @@ def _openai_chat_sync(
     *,
     temperature: float = 0.0,
     max_tokens: int = 3072,
-    timeout: int = 180,
+    timeout: int = 480,
 ) -> dict[str, Any]:
     url = base_url.rstrip("/") + "/chat/completions"
     payload: dict[str, Any] = {
@@ -129,11 +134,12 @@ async def run_openai_episode(
     temperature: float = 0.0,
     submit_reminders: int = 1,
     force_finish: bool = True,
+    harness_mode: str = "v35",
 ) -> dict[str, Any]:
     question = row["question"]
     memory = UniformResearchMemory(question)
     sys_prompt = session.system_prompt() if callable(getattr(session, "system_prompt", None)) else getattr(session, "system_prompt", "")
-    if benchmark == "financebench":
+    if benchmark == "financebench" and harness_mode == "v35":
         sys_prompt = v2p.patch_system_prompt(sys_prompt)
     initial = [
         {"role": "system", "content": sys_prompt},
@@ -142,6 +148,9 @@ async def run_openai_episode(
     tool_specs = session.tool_specs() if callable(getattr(session, "tool_specs", None)) else list(session.tools)
     # Normalize OpenAI-wrapped specs if TeacherHarnessSession returns {"type": "function", "function": ...}
     norm_specs = [t["function"] if isinstance(t, dict) and "function" in t else t for t in tool_specs]
+    if harness_mode == "minimal":
+        norm_specs = [t for t in norm_specs if t.get("name") not in ("run_python", "fred_search")]
+        force_finish = False
 
     turns: list[list[dict[str, Any]]] = []
     calls: list[dict[str, Any]] = []
@@ -154,7 +163,12 @@ async def run_openai_episode(
         while len(calls) < max_tool_calls:
             if hasattr(session, "start_turn"):
                 session.start_turn()
-            packed = memory.pack(initial, turns, calls_used=len(calls), max_calls=max_tool_calls)
+            if harness_mode == "minimal":
+                packed = list(initial)
+                for t in turns[-6:]:
+                    packed.extend(t)
+            else:
+                packed = memory.pack(initial, turns, calls_used=len(calls), max_calls=max_tool_calls)
             msgs = _normalize_packed_messages(packed)
             resp = await asyncio.to_thread(
                 _openai_chat_sync,
@@ -215,9 +229,10 @@ async def run_openai_episode(
                     content, stop = json.dumps({"error": parse_error}), False
                 else:
                     content, stop = await _exec_tool(session, benchmark, name, args, cid)
-                    rid = memory.record_tool_result(name, args, content)
-                    if rid:
-                        content = f"[receipt_id={rid}] " + content
+                    if harness_mode == "v35":
+                        rid = memory.record_tool_result(name, args, content)
+                        if rid:
+                            content = f"[receipt_id={rid}] " + content
                 rem = max_tool_calls - len(calls)
                 if not stop and 0 < rem <= 3:
                     content += f"\n[BUDGET: {rem} tool call(s) remaining. Synthesize your best verified answer (or abstain if unanswerable) and call `finish` now.]"
@@ -325,6 +340,8 @@ async def main() -> None:
     ap.add_argument("--output-dir", required=True)
     ap.add_argument("--fireworks-key-file", default=str(Path.home() / ".config/fireworks/api_key"))
     ap.add_argument("--split-file", default=str(Path.home() / "Documents/Research/rl-for-ai-research/data/splits.json"))
+    ap.add_argument("--icml-eval", action="store_true", help="Use locked N=232 ICML holdout (42 FB, 40 FAB, 100 FR, 50 FSC)")
+    ap.add_argument("--harness-mode", choices=["v35", "minimal"], default="v35")
     ap.add_argument("--overwrite", action="store_true")
     args = ap.parse_args()
 
@@ -353,10 +370,21 @@ async def main() -> None:
 
         sem = asyncio.Semaphore(args.workers)
         fb_records: list[dict[str, Any]] = []
-        done = 0
+        fb_done_ids: set[str] = set()
+        fb_res_path = fb_dir / "results.jsonl"
+        if fb_res_path.exists() and not args.overwrite:
+            for l in fb_res_path.read_text().splitlines():
+                if l.strip():
+                    rec0 = json.loads(l)
+                    fb_records.append(rec0)
+                    fb_done_ids.add(rec0["financebench_id"])
+            print(f"[FinanceBench] Resuming with {len(fb_done_ids)}/{len(fb_rows)} completed", flush=True)
+        done = len(fb_done_ids)
 
         async def _run_fb(r: dict[str, Any]) -> None:
             nonlocal done
+            if r["financebench_id"] in fb_done_ids:
+                return
             async with sem:
                 sess = TeacherHarnessSession(index, max_turns=15, budget_cues=True, require_citations=True)
                 rec = await run_openai_episode(
@@ -369,6 +397,7 @@ async def main() -> None:
                     max_tool_calls=15,
                     max_tokens=args.max_tokens,
                     temperature=args.temperature,
+                    harness_mode=args.harness_mode,
                 )
                 receipts = dict(getattr(getattr(sess, "state", None), "receipts", None) or {})
                 rec["score"] = await fb_judge.score(r["financebench_id"], r["question"], r.get("answer", ""), rec["submission"], receipts)
@@ -398,14 +427,25 @@ async def main() -> None:
         for bm in mb_list:
             bm_dir = out_root / bm
             bm_dir.mkdir(parents=True, exist_ok=True)
-            rows = load_multibench_rows([bm], split="eval", limit_per_benchmark=args.limit_mb)
+            rows = load_multibench_rows([bm], split="eval", limit_per_benchmark=args.limit_mb, icml_eval=args.icml_eval)
             print(f"[{bm}] Starting eval (n={len(rows)}, max_calls={max_calls_map[bm]})...", flush=True)
             sem = asyncio.Semaphore(args.workers)
             records: list[dict[str, Any]] = []
-            done = 0
+            mb_done_ids: set[str] = set()
+            mb_res_path = bm_dir / "results.jsonl"
+            if mb_res_path.exists() and not args.overwrite:
+                for l in mb_res_path.read_text().splitlines():
+                    if l.strip():
+                        rec0 = json.loads(l)
+                        records.append(rec0)
+                        mb_done_ids.add(rec0["id"])
+                print(f"[{bm}] Resuming with {len(mb_done_ids)}/{len(rows)} completed", flush=True)
+            done = len(mb_done_ids)
 
             async def _run_mb(r: dict[str, Any]) -> None:
                 nonlocal done
+                if r["id"] in mb_done_ids:
+                    return
                 async with sem:
                     sess = MultiBenchSession(bm, fr_db=fr_db)
                     rec = await run_openai_episode(

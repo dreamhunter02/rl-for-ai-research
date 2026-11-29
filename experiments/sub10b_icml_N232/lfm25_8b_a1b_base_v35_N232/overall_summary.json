@@ -1,0 +1,52 @@
+{
+  "model": "LiquidAI/LFM2.5-8B-A1B",
+  "base_url": "http://127.0.0.1:8010/v1",
+  "benchmarks": {
+    "financebench": {
+      "n": 42,
+      "scored": 41,
+      "unresolved": 1,
+      "accepted_finishes": 6,
+      "finish_rate": 0.1429,
+      "mean_reward": 0.1854,
+      "mean_E": 0.7317,
+      "mean_G": 0.0915,
+      "mean_A": 0.0976,
+      "mean_B": 0.0488,
+      "accuracy_A1": 0.0976,
+      "grounded_accuracy": 0.0732,
+      "mean_tool_calls": 10.07,
+      "mean_turns": 10.62,
+      "mean_wall_s": 210.07,
+      "terminations": {
+        "finish": 6,
+        "assistant_without_finish": 22,
+        "tool_call_limit": 14
+      }
+    },
+    "finagentbench": {
+      "n": 40,
+      "accuracy": 0.2,
+      "correct": 8,
+      "finish_rate": 0.575,
+      "mean_reward": 0.2188,
+      "mean_tool_calls": 7.33
+    },
+    "finretrieval": {
+      "n": 100,
+      "accuracy": 0.49,
+      "correct": 49,
+      "finish_rate": 0.78,
+      "mean_reward": 0.5045,
+      "mean_tool_calls": 7.21
+    },
+    "finsearchcomp": {
+      "n": 50,
+      "accuracy": 0.16,
+      "correct": 8,
+      "finish_rate": 0.64,
+      "mean_reward": 0.184,
+      "mean_tool_calls": 10.82
+    }
+  }
+}

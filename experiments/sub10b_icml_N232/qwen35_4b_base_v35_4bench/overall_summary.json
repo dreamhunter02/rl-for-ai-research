@@ -1,0 +1,53 @@
+{
+  "model": "Qwen/Qwen3.5-4B",
+  "base_url": "http://127.0.0.1:8010/v1",
+  "benchmarks": {
+    "financebench": {
+      "n": 42,
+      "scored": 41,
+      "unresolved": 1,
+      "accepted_finishes": 36,
+      "finish_rate": 0.8571,
+      "mean_reward": 0.7698,
+      "mean_E": 0.8537,
+      "mean_G": 0.8366,
+      "mean_A": 0.7317,
+      "mean_B": 0.6829,
+      "accuracy_A1": 0.7317,
+      "grounded_accuracy": 0.7317,
+      "mean_tool_calls": 6.31,
+      "mean_turns": 6.36,
+      "mean_wall_s": 106.83,
+      "terminations": {
+        "finish": 36,
+        "error": 1,
+        "tool_call_limit": 4,
+        "generation_token_limit": 1
+      }
+    },
+    "finagentbench": {
+      "n": 40,
+      "accuracy": 0.7,
+      "correct": 28,
+      "finish_rate": 0.875,
+      "mean_reward": 0.7087,
+      "mean_tool_calls": 6.67
+    },
+    "finretrieval": {
+      "n": 100,
+      "accuracy": 0.66,
+      "correct": 66,
+      "finish_rate": 0.81,
+      "mean_reward": 0.6675,
+      "mean_tool_calls": 5.14
+    },
+    "finsearchcomp": {
+      "n": 50,
+      "accuracy": 0.4,
+      "correct": 20,
+      "finish_rate": 0.82,
+      "mean_reward": 0.421,
+      "mean_tool_calls": 6.02
+    }
+  }
+}
