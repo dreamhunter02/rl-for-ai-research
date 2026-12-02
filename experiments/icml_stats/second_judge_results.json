@@ -1,0 +1,225 @@
+{
+  "primary_judge": "accounts/fireworks/models/deepseek-v4p1-flash",
+  "second_judge": "azure/openai/gpt-5-mini",
+  "runs": [
+    "qwen35_4b_base_v35_4bench",
+    "qwen35_4b_sft_rl_v1_N232",
+    "qwen35_4b_rl_only_v1_N232",
+    "glm53_flash_v35_N232"
+  ],
+  "total_items": 928,
+  "pooled_all": {
+    "n": 928,
+    "primary_acc": 0.6994,
+    "second_acc": 0.7004,
+    "raw_agreement": 0.9709,
+    "cohen_kappa": 0.9307,
+    "n_numeric_submitted": 211,
+    "primary_vs_det_agreement": 0.9242,
+    "primary_vs_det_kappa": 0.7742,
+    "second_vs_det_agreement": 0.9716,
+    "second_vs_det_kappa": 0.9108
+  },
+  "pooled_submitted_only": {
+    "n": 833,
+    "primary_acc": 0.7791,
+    "second_acc": 0.7803,
+    "raw_agreement": 0.9676,
+    "cohen_kappa": 0.9056,
+    "n_numeric_submitted": 211,
+    "primary_vs_det_agreement": 0.9242,
+    "primary_vs_det_kappa": 0.7742,
+    "second_vs_det_agreement": 0.9716,
+    "second_vs_det_kappa": 0.9108
+  },
+  "per_benchmark": {
+    "financebench": {
+      "n": 168,
+      "primary_acc": 0.7381,
+      "second_acc": 0.7262,
+      "raw_agreement": 0.9762,
+      "cohen_kappa": 0.9393,
+      "n_numeric_submitted": 64,
+      "primary_vs_det_agreement": 1.0,
+      "primary_vs_det_kappa": 1.0,
+      "second_vs_det_agreement": 1.0,
+      "second_vs_det_kappa": 1.0
+    },
+    "finagentbench": {
+      "n": 160,
+      "primary_acc": 0.775,
+      "second_acc": 0.7375,
+      "raw_agreement": 0.95,
+      "cohen_kappa": 0.8646,
+      "n_numeric_submitted": 47,
+      "primary_vs_det_agreement": 0.9149,
+      "primary_vs_det_kappa": 0.669,
+      "second_vs_det_agreement": 0.9574,
+      "second_vs_det_kappa": 0.8498
+    },
+    "finretrieval": {
+      "n": 400,
+      "primary_acc": 0.7575,
+      "second_acc": 0.7525,
+      "raw_agreement": 0.99,
+      "cohen_kappa": 0.973,
+      "n_numeric_submitted": 0,
+      "primary_vs_det_agreement": null,
+      "primary_vs_det_kappa": null,
+      "second_vs_det_agreement": null,
+      "second_vs_det_kappa": null
+    },
+    "finsearchcomp": {
+      "n": 200,
+      "primary_acc": 0.49,
+      "second_acc": 0.545,
+      "raw_agreement": 0.945,
+      "cohen_kappa": 0.8902,
+      "n_numeric_submitted": 100,
+      "primary_vs_det_agreement": 0.88,
+      "primary_vs_det_kappa": 0.7345,
+      "second_vs_det_agreement": 0.96,
+      "second_vs_det_kappa": 0.9048
+    }
+  },
+  "per_run": {
+    "qwen35_4b_base_v35_4bench": {
+      "n": 232,
+      "primary_acc": 0.6207,
+      "second_acc": 0.625,
+      "raw_agreement": 0.9698,
+      "cohen_kappa": 0.9358,
+      "n_numeric_submitted": 50,
+      "primary_vs_det_agreement": 0.92,
+      "primary_vs_det_kappa": 0.7506,
+      "second_vs_det_agreement": 0.98,
+      "second_vs_det_kappa": 0.9351
+    },
+    "qwen35_4b_sft_rl_v1_N232": {
+      "n": 232,
+      "primary_acc": 0.6638,
+      "second_acc": 0.6681,
+      "raw_agreement": 0.9784,
+      "cohen_kappa": 0.9516,
+      "n_numeric_submitted": 49,
+      "primary_vs_det_agreement": 0.9388,
+      "primary_vs_det_kappa": 0.8183,
+      "second_vs_det_agreement": 0.9796,
+      "second_vs_det_kappa": 0.9348
+    },
+    "qwen35_4b_rl_only_v1_N232": {
+      "n": 232,
+      "primary_acc": 0.6853,
+      "second_acc": 0.681,
+      "raw_agreement": 0.9612,
+      "cohen_kappa": 0.9104,
+      "n_numeric_submitted": 54,
+      "primary_vs_det_agreement": 0.9259,
+      "primary_vs_det_kappa": 0.8071,
+      "second_vs_det_agreement": 0.9815,
+      "second_vs_det_kappa": 0.9506
+    },
+    "glm53_flash_v35_N232": {
+      "n": 232,
+      "primary_acc": 0.8276,
+      "second_acc": 0.8276,
+      "raw_agreement": 0.9741,
+      "cohen_kappa": 0.9094,
+      "n_numeric_submitted": 58,
+      "primary_vs_det_agreement": 0.9138,
+      "primary_vs_det_kappa": 0.7094,
+      "second_vs_det_agreement": 0.9483,
+      "second_vs_det_kappa": 0.8113
+    }
+  },
+  "run_macro_comparison": {
+    "qwen35_4b_base_v35_4bench": {
+      "primary_macro_acc": 0.6186,
+      "second_macro_acc": 0.622,
+      "per_benchmark": {
+        "financebench": {
+          "primary_acc": 0.7143,
+          "second_acc": 0.7381
+        },
+        "finagentbench": {
+          "primary_acc": 0.7,
+          "second_acc": 0.65
+        },
+        "finretrieval": {
+          "primary_acc": 0.66,
+          "second_acc": 0.66
+        },
+        "finsearchcomp": {
+          "primary_acc": 0.4,
+          "second_acc": 0.44
+        }
+      }
+    },
+    "qwen35_4b_sft_rl_v1_N232": {
+      "primary_macro_acc": 0.6398,
+      "second_macro_acc": 0.646,
+      "per_benchmark": {
+        "financebench": {
+          "primary_acc": 0.619,
+          "second_acc": 0.619
+        },
+        "finagentbench": {
+          "primary_acc": 0.75,
+          "second_acc": 0.725
+        },
+        "finretrieval": {
+          "primary_acc": 0.77,
+          "second_acc": 0.76
+        },
+        "finsearchcomp": {
+          "primary_acc": 0.42,
+          "second_acc": 0.48
+        }
+      }
+    },
+    "qwen35_4b_rl_only_v1_N232": {
+      "primary_macro_acc": 0.6795,
+      "second_macro_acc": 0.6704,
+      "per_benchmark": {
+        "financebench": {
+          "primary_acc": 0.7381,
+          "second_acc": 0.6667
+        },
+        "finagentbench": {
+          "primary_acc": 0.75,
+          "second_acc": 0.725
+        },
+        "finretrieval": {
+          "primary_acc": 0.73,
+          "second_acc": 0.73
+        },
+        "finsearchcomp": {
+          "primary_acc": 0.5,
+          "second_acc": 0.56
+        }
+      }
+    },
+    "glm53_flash_v35_N232": {
+      "primary_macro_acc": 0.8227,
+      "second_macro_acc": 0.8227,
+      "per_benchmark": {
+        "financebench": {
+          "primary_acc": 0.881,
+          "second_acc": 0.881
+        },
+        "finagentbench": {
+          "primary_acc": 0.9,
+          "second_acc": 0.85
+        },
+        "finretrieval": {
+          "primary_acc": 0.87,
+          "second_acc": 0.86
+        },
+        "finsearchcomp": {
+          "primary_acc": 0.64,
+          "second_acc": 0.7
+        }
+      }
+    }
+  }
+}

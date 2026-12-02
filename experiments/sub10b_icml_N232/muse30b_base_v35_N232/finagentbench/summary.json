@@ -1,0 +1,18 @@
+{
+  "total_n": 40,
+  "macro_accuracy": 0.775,
+  "macro_reward": 0.7863,
+  "macro_finish_rate": 1.0,
+  "per_benchmark": {
+    "finagentbench": {
+      "n": 40,
+      "accuracy": 0.775,
+      "correct": 31,
+      "finish_rate": 1.0,
+      "mean_reward": 0.7863,
+      "mean_tool_calls": 11.28
+    }
+  },
+  "model": "accounts/fireworks/models/muse-glimmer-30b",
+  "temperature": 0.0
+}

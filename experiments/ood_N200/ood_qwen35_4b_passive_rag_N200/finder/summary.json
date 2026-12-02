@@ -1,0 +1,13 @@
+{
+  "n": 100,
+  "correct": 3,
+  "accuracy": 0.03,
+  "recall_E": 0.5,
+  "finish_rate": 0.06,
+  "mean_tool_calls": 0.0,
+  "mean_wall_s": 188.7,
+  "terminations": {
+    "generation_token_limit": 94,
+    "finish": 6
+  }
+}

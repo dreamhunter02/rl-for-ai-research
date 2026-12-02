@@ -1,0 +1,59 @@
+{
+  "total_r1_deduped": 566,
+  "raw_path": "data/distill/muse30b_r1_train_raw.jsonl",
+  "qwen35_sft_path": "data/distill/muse30b_r1_train_qwen35.jsonl",
+  "per_benchmark": {
+    "financebench": {
+      "raw_train_n": 96,
+      "excluded_overlap_n": 0,
+      "excluded_overlap_ids": [],
+      "clean_train_n": 96,
+      "r1_pass1": 38,
+      "r1_total": 56,
+      "r1_yield_pct": 58.33,
+      "teacher_model": "vineethkalluru/run-c60bd4380a564247bdfec1c22c1acc3a/mb-mg-v2-step-6-8712aaa3"
+    },
+    "finagentbench": {
+      "raw_train_n": 93,
+      "excluded_overlap_n": 0,
+      "excluded_overlap_ids": [],
+      "clean_train_n": 93,
+      "r1_pass1": 75,
+      "r1_total": 80,
+      "r1_yield_pct": 86.02,
+      "teacher_model": "vineethkalluru/run-834107e63c4e4abe8946eede2d38d56c/mb-mg-v3-step-8-4febc526"
+    },
+    "finretrieval": {
+      "raw_train_n": 400,
+      "excluded_overlap_n": 0,
+      "excluded_overlap_ids": [],
+      "clean_train_n": 400,
+      "r1_pass1": 322,
+      "r1_total": 334,
+      "r1_yield_pct": 83.5,
+      "teacher_model": "vineethkalluru/run-834107e63c4e4abe8946eede2d38d56c/mb-mg-v3-step-8-4febc526"
+    },
+    "finsearchcomp": {
+      "raw_train_n": 153,
+      "excluded_overlap_n": 2,
+      "excluded_overlap_ids": [
+        "finsearchcomp_(T3)Complex_Historical_Investigation_223",
+        "finsearchcomp_(T3)Complex_Historical_Investigation_b013"
+      ],
+      "clean_train_n": 151,
+      "r1_pass1": 77,
+      "r1_total": 96,
+      "r1_yield_pct": 63.58,
+      "teacher_model": "vineethkalluru/run-4a4ce00a9e704e8688c7f7e1ea1e1267/fsc-mg-v4-step-5-2be6c663"
+    }
+  },
+  "zero_leakage_proof": {
+    "eval_manifest_ids": 232,
+    "eval_manifest_questions": 232,
+    "id_overlap_count": 0,
+    "normalized_question_overlap_count": 0,
+    "all_r1_verified": true,
+    "all_have_tool_call_tags": true,
+    "with_think_tags": 566
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "total_n": 100,
+  "macro_accuracy": 0.9,
+  "macro_reward": 0.905,
+  "macro_finish_rate": 1.0,
+  "per_benchmark": {
+    "finretrieval": {
+      "n": 100,
+      "accuracy": 0.9,
+      "correct": 90,
+      "finish_rate": 1.0,
+      "mean_reward": 0.905,
+      "mean_tool_calls": 4.69,
+      "mean_prompt_tokens": 12073.9,
+      "mean_completion_tokens": 769.5,
+      "mean_total_tokens": 12843.4,
+      "mean_wall_s": 19.88,
+      "acc_given_finish": 0.9
+    }
+  }
+}

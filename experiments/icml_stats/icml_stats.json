@@ -1,0 +1,2787 @@
+{
+  "n_boot": 10000,
+  "runs_included": [
+    "qwen35_4b_base_v35_4bench",
+    "qwen35_4b_passive_rag_N232",
+    "qwen35_4b_base_minimal_N232",
+    "qwen35_4b_no_python_N232",
+    "qwen35_4b_no_receipts_N232",
+    "qwen35_4b_sft_v1_N232",
+    "qwen35_4b_rl_only_v1_N232",
+    "qwen35_4b_sft_rl_v1_N232",
+    "qwen35_9b_base_v35_N232",
+    "dory10_4b_base_v35_N232",
+    "dory10_4b_base_v35_8192_N232",
+    "gemma4_e4b_base_v35_N232",
+    "lfm25_8b_a1b_base_v35_N232",
+    "muse30b_base_v35_N232",
+    "muse30b_grpo_v35_N232",
+    "glm53_flash_v35_N232",
+    "claude_sonnet55_v35_N232"
+  ],
+  "run_summaries": [
+    {
+      "run_name": "qwen35_4b_base_v35_4bench",
+      "label": "Qwen3.5-4B Base (v3.5)",
+      "total_n": 232,
+      "benchmarks_present": [
+        "financebench",
+        "finagentbench",
+        "finretrieval",
+        "finsearchcomp"
+      ],
+      "macro_acc": 0.6186,
+      "macro_finish_rate": 0.8405,
+      "macro_acc_given_finish": 0.734,
+      "micro_acc": 0.6207,
+      "micro_ci95": [
+        0.556,
+        0.681
+      ],
+      "mean_tool_calls": 5.81,
+      "mean_wall_s": 120.18,
+      "mean_total_tokens": null,
+      "terminations_total": {
+        "finish": 193,
+        "TimeoutError": 9,
+        "tool_call_limit": 7,
+        "generation_token_limit": 23
+      },
+      "per_benchmark": {
+        "financebench": {
+          "n": 42,
+          "acc": 0.7143,
+          "correct": 30,
+          "finish_rate": 0.8571,
+          "acc_given_finish": 0.8333,
+          "mean_tool_calls": 6.31,
+          "mean_wall_s": 106.83,
+          "mean_total_tokens": null,
+          "terminations": {
+            "finish": 36,
+            "TimeoutError": 1,
+            "tool_call_limit": 4,
+            "generation_token_limit": 1
+          },
+          "g_acc": 0.7143,
+          "mean_E": 0.8537
+        },
+        "finagentbench": {
+          "n": 40,
+          "acc": 0.7,
+          "correct": 28,
+          "finish_rate": 0.875,
+          "acc_given_finish": 0.8,
+          "mean_tool_calls": 6.67,
+          "mean_wall_s": 149.33,
+          "mean_total_tokens": null,
+          "terminations": {
+            "finish": 35,
+            "TimeoutError": 4,
+            "generation_token_limit": 1
+          }
+        },
+        "finretrieval": {
+          "n": 100,
+          "acc": 0.66,
+          "correct": 66,
+          "finish_rate": 0.81,
+          "acc_given_finish": 0.8148,
+          "mean_tool_calls": 5.14,
+          "mean_wall_s": 94.0,
+          "mean_total_tokens": null,
+          "terminations": {
+            "finish": 81,
+            "generation_token_limit": 18,
+            "tool_call_limit": 1
+          }
+        },
+        "finsearchcomp": {
+          "n": 50,
+          "acc": 0.4,
+          "correct": 20,
+          "finish_rate": 0.82,
+          "acc_given_finish": 0.4878,
+          "mean_tool_calls": 6.02,
+          "mean_wall_s": 160.44,
+          "mean_total_tokens": null,
+          "terminations": {
+            "finish": 41,
+            "TimeoutError": 4,
+            "tool_call_limit": 2,
+            "generation_token_limit": 3
+          }
+        }
+      }
+    },
+    {
+      "run_name": "qwen35_4b_passive_rag_N232",
+      "label": "Qwen3.5-4B Passive RAG",
+      "total_n": 182,
+      "benchmarks_present": [
+        "financebench",
+        "finagentbench",
+        "finretrieval"
+      ],
+      "macro_acc": 0.6029,
+      "macro_finish_rate": 1.0,
+      "macro_acc_given_finish": 0.6029,
+      "micro_acc": 0.5879,
+      "micro_ci95": [
+        0.5165,
+        0.6593
+      ],
+      "mean_tool_calls": 0.0,
+      "mean_wall_s": 110.08,
+      "mean_total_tokens": null,
+      "terminations_total": {
+        "finish": 182
+      },
+      "per_benchmark": {
+        "financebench": {
+          "n": 42,
+          "acc": 0.5238,
+          "correct": 22,
+          "finish_rate": 1.0,
+          "acc_given_finish": 0.5238,
+          "mean_tool_calls": 0.0,
+          "mean_wall_s": 130.53,
+          "mean_total_tokens": null,
+          "terminations": {
+            "finish": 42
+          },
+          "g_acc": 0.0,
+          "mean_E": 0.7619
+        },
+        "finagentbench": {
+          "n": 40,
+          "acc": 0.725,
+          "correct": 29,
+          "finish_rate": 1.0,
+          "acc_given_finish": 0.725,
+          "mean_tool_calls": 0.0,
+          "mean_wall_s": 120.29,
+          "mean_total_tokens": null,
+          "terminations": {
+            "finish": 40
+          }
+        },
+        "finretrieval": {
+          "n": 100,
+          "acc": 0.56,
+          "correct": 56,
+          "finish_rate": 1.0,
+          "acc_given_finish": 0.56,
+          "mean_tool_calls": 0.0,
+          "mean_wall_s": 97.4,
+          "mean_total_tokens": null,
+          "terminations": {
+            "finish": 100
+          }
+        }
+      }
+    },
+    {
+      "run_name": "qwen35_4b_base_minimal_N232",
+      "label": "Qwen3.5-4B Minimal Harness",
+      "total_n": 232,
+      "benchmarks_present": [
+        "financebench",
+        "finagentbench",
+        "finretrieval",
+        "finsearchcomp"
+      ],
+      "macro_acc": 0.6183,
+      "macro_finish_rate": 0.8108,
+      "macro_acc_given_finish": 0.7553,
+      "micro_acc": 0.6207,
+      "micro_ci95": [
+        0.556,
+        0.681
+      ],
+      "mean_tool_calls": 5.61,
+      "mean_wall_s": 121.02,
+      "mean_total_tokens": null,
+      "terminations_total": {
+        "finish": 189,
+        "TimeoutError": 15,
+        "tool_call_limit": 6,
+        "generation_token_limit": 22
+      },
+      "per_benchmark": {
+        "financebench": {
+          "n": 42,
+          "acc": 0.7381,
+          "correct": 31,
+          "finish_rate": 0.8333,
+          "acc_given_finish": 0.8857,
+          "mean_tool_calls": 6.76,
+          "mean_wall_s": 108.65,
+          "mean_total_tokens": null,
+          "terminations": {
+            "finish": 35,
+            "TimeoutError": 1,
+            "tool_call_limit": 6
+          },
+          "g_acc": 0.6905,
+          "mean_E": 0.9268
+        },
+        "finagentbench": {
+          "n": 40,
+          "acc": 0.675,
+          "correct": 27,
+          "finish_rate": 0.85,
+          "acc_given_finish": 0.7941,
+          "mean_tool_calls": 6.72,
+          "mean_wall_s": 159.27,
+          "mean_total_tokens": null,
+          "terminations": {
+            "finish": 34,
+            "TimeoutError": 3,
+            "generation_token_limit": 3
+          }
+        },
+        "finretrieval": {
+          "n": 100,
+          "acc": 0.66,
+          "correct": 66,
+          "finish_rate": 0.84,
+          "acc_given_finish": 0.7857,
+          "mean_tool_calls": 5.08,
+          "mean_wall_s": 89.7,
+          "mean_total_tokens": null,
+          "terminations": {
+            "finish": 84,
+            "generation_token_limit": 16
+          }
+        },
+        "finsearchcomp": {
+          "n": 50,
+          "acc": 0.4,
+          "correct": 20,
+          "finish_rate": 0.72,
+          "acc_given_finish": 0.5556,
+          "mean_tool_calls": 4.8,
+          "mean_wall_s": 163.45,
+          "mean_total_tokens": null,
+          "terminations": {
+            "finish": 36,
+            "TimeoutError": 11,
+            "generation_token_limit": 3
+          }
+        }
+      }
+    },
+    {
+      "run_name": "qwen35_4b_no_python_N232",
+      "label": "Qwen3.5-4B -PythonExec",
+      "total_n": 232,
+      "benchmarks_present": [
+        "financebench",
+        "finagentbench",
+        "finretrieval",
+        "finsearchcomp"
+      ],
+      "macro_acc": 0.5698,
+      "macro_finish_rate": 0.7555,
+      "macro_acc_given_finish": 0.7433,
+      "micro_acc": 0.5819,
+      "micro_ci95": [
+        0.5172,
+        0.6466
+      ],
+      "mean_tool_calls": 5.19,
+      "mean_wall_s": 140.07,
+      "mean_total_tokens": null,
+      "terminations_total": {
+        "finish": 174,
+        "tool_call_limit": 7,
+        "generation_token_limit": 51
+      },
+      "per_benchmark": {
+        "financebench": {
+          "n": 42,
+          "acc": 0.7143,
+          "correct": 30,
+          "finish_rate": 0.8571,
+          "acc_given_finish": 0.8333,
+          "mean_tool_calls": 6.62,
+          "mean_wall_s": 133.28,
+          "mean_total_tokens": null,
+          "terminations": {
+            "finish": 36,
+            "tool_call_limit": 5,
+            "generation_token_limit": 1
+          },
+          "g_acc": 0.6667,
+          "mean_E": 0.9167
+        },
+        "finagentbench": {
+          "n": 40,
+          "acc": 0.575,
+          "correct": 23,
+          "finish_rate": 0.775,
+          "acc_given_finish": 0.7419,
+          "mean_tool_calls": 5.35,
+          "mean_wall_s": 160.89,
+          "mean_total_tokens": null,
+          "terminations": {
+            "finish": 31,
+            "generation_token_limit": 9
+          }
+        },
+        "finretrieval": {
+          "n": 100,
+          "acc": 0.65,
+          "correct": 65,
+          "finish_rate": 0.75,
+          "acc_given_finish": 0.8667,
+          "mean_tool_calls": 4.63,
+          "mean_wall_s": 106.1,
+          "mean_total_tokens": null,
+          "terminations": {
+            "finish": 75,
+            "generation_token_limit": 25
+          }
+        },
+        "finsearchcomp": {
+          "n": 50,
+          "acc": 0.34,
+          "correct": 17,
+          "finish_rate": 0.64,
+          "acc_given_finish": 0.5312,
+          "mean_tool_calls": 4.96,
+          "mean_wall_s": 197.04,
+          "mean_total_tokens": null,
+          "terminations": {
+            "finish": 32,
+            "generation_token_limit": 16,
+            "tool_call_limit": 2
+          }
+        }
+      }
+    },
+    {
+      "run_name": "qwen35_4b_no_receipts_N232",
+      "label": "Qwen3.5-4B -ReceiptLedger",
+      "total_n": 232,
+      "benchmarks_present": [
+        "financebench",
+        "finagentbench",
+        "finretrieval",
+        "finsearchcomp"
+      ],
+      "macro_acc": 0.6329,
+      "macro_finish_rate": 0.8358,
+      "macro_acc_given_finish": 0.7504,
+      "micro_acc": 0.6164,
+      "micro_ci95": [
+        0.556,
+        0.681
+      ],
+      "mean_tool_calls": 5.8,
+      "mean_wall_s": 137.85,
+      "mean_total_tokens": null,
+      "terminations_total": {
+        "finish": 190,
+        "generation_token_limit": 36,
+        "tool_call_limit": 5,
+        "other_error": 1
+      },
+      "per_benchmark": {
+        "financebench": {
+          "n": 42,
+          "acc": 0.6667,
+          "correct": 28,
+          "finish_rate": 0.8333,
+          "acc_given_finish": 0.8,
+          "mean_tool_calls": 6.6,
+          "mean_wall_s": 133.2,
+          "mean_total_tokens": null,
+          "terminations": {
+            "finish": 35,
+            "generation_token_limit": 2,
+            "tool_call_limit": 5
+          },
+          "g_acc": 0.5952,
+          "mean_E": 0.8929
+        },
+        "finagentbench": {
+          "n": 40,
+          "acc": 0.825,
+          "correct": 33,
+          "finish_rate": 0.95,
+          "acc_given_finish": 0.8684,
+          "mean_tool_calls": 7.45,
+          "mean_wall_s": 172.78,
+          "mean_total_tokens": null,
+          "terminations": {
+            "finish": 38,
+            "generation_token_limit": 2
+          }
+        },
+        "finretrieval": {
+          "n": 100,
+          "acc": 0.6,
+          "correct": 60,
+          "finish_rate": 0.78,
+          "acc_given_finish": 0.7692,
+          "mean_tool_calls": 5.26,
+          "mean_wall_s": 106.9,
+          "mean_total_tokens": null,
+          "terminations": {
+            "finish": 78,
+            "generation_token_limit": 22
+          }
+        },
+        "finsearchcomp": {
+          "n": 50,
+          "acc": 0.44,
+          "correct": 22,
+          "finish_rate": 0.78,
+          "acc_given_finish": 0.5641,
+          "mean_tool_calls": 4.88,
+          "mean_wall_s": 175.73,
+          "mean_total_tokens": null,
+          "terminations": {
+            "finish": 39,
+            "generation_token_limit": 10,
+            "other_error": 1
+          }
+        }
+      }
+    },
+    {
+      "run_name": "qwen35_4b_sft_v1_N232",
+      "label": "Qwen3.5-4B SFT",
+      "total_n": 232,
+      "benchmarks_present": [
+        "financebench",
+        "finagentbench",
+        "finretrieval",
+        "finsearchcomp"
+      ],
+      "macro_acc": 0.6254,
+      "macro_finish_rate": 0.7989,
+      "macro_acc_given_finish": 0.7802,
+      "micro_acc": 0.6552,
+      "micro_ci95": [
+        0.5905,
+        0.7155
+      ],
+      "mean_tool_calls": 8.66,
+      "mean_wall_s": 316.52,
+      "mean_total_tokens": null,
+      "terminations_total": {
+        "finish": 190,
+        "tool_call_limit": 15,
+        "generation_token_limit": 27
+      },
+      "per_benchmark": {
+        "financebench": {
+          "n": 42,
+          "acc": 0.6667,
+          "correct": 28,
+          "finish_rate": 0.7857,
+          "acc_given_finish": 0.8485,
+          "mean_tool_calls": 8.86,
+          "mean_wall_s": 244.43,
+          "mean_total_tokens": null,
+          "terminations": {
+            "finish": 33,
+            "tool_call_limit": 7,
+            "generation_token_limit": 2
+          },
+          "g_acc": 0.619,
+          "mean_E": 0.8659
+        },
+        "finagentbench": {
+          "n": 40,
+          "acc": 0.625,
+          "correct": 25,
+          "finish_rate": 0.75,
+          "acc_given_finish": 0.8333,
+          "mean_tool_calls": 10.43,
+          "mean_wall_s": 420.21,
+          "mean_total_tokens": null,
+          "terminations": {
+            "finish": 30,
+            "generation_token_limit": 5,
+            "tool_call_limit": 5
+          }
+        },
+        "finretrieval": {
+          "n": 100,
+          "acc": 0.77,
+          "correct": 77,
+          "finish_rate": 0.88,
+          "acc_given_finish": 0.875,
+          "mean_tool_calls": 6.1,
+          "mean_wall_s": 203.1,
+          "mean_total_tokens": null,
+          "terminations": {
+            "finish": 88,
+            "generation_token_limit": 12
+          }
+        },
+        "finsearchcomp": {
+          "n": 50,
+          "acc": 0.44,
+          "correct": 22,
+          "finish_rate": 0.78,
+          "acc_given_finish": 0.5641,
+          "mean_tool_calls": 12.22,
+          "mean_wall_s": 520.97,
+          "mean_total_tokens": null,
+          "terminations": {
+            "finish": 39,
+            "generation_token_limit": 8,
+            "tool_call_limit": 3
+          }
+        }
+      }
+    },
+    {
+      "run_name": "qwen35_4b_rl_only_v1_N232",
+      "label": "Qwen3.5-4B RL-Only (GRPO)",
+      "total_n": 232,
+      "benchmarks_present": [
+        "financebench",
+        "finagentbench",
+        "finretrieval",
+        "finsearchcomp"
+      ],
+      "macro_acc": 0.6795,
+      "macro_finish_rate": 0.9121,
+      "macro_acc_given_finish": 0.7468,
+      "micro_acc": 0.6853,
+      "micro_ci95": [
+        0.625,
+        0.7457
+      ],
+      "mean_tool_calls": 6.47,
+      "mean_wall_s": 146.29,
+      "mean_total_tokens": null,
+      "terminations_total": {
+        "finish": 213,
+        "tool_call_limit": 10,
+        "generation_token_limit": 9
+      },
+      "per_benchmark": {
+        "financebench": {
+          "n": 42,
+          "acc": 0.7381,
+          "correct": 31,
+          "finish_rate": 0.8333,
+          "acc_given_finish": 0.8857,
+          "mean_tool_calls": 6.71,
+          "mean_wall_s": 141.93,
+          "mean_total_tokens": null,
+          "terminations": {
+            "finish": 35,
+            "tool_call_limit": 6,
+            "generation_token_limit": 1
+          },
+          "g_acc": 0.6667,
+          "mean_E": 0.8452
+        },
+        "finagentbench": {
+          "n": 40,
+          "acc": 0.75,
+          "correct": 30,
+          "finish_rate": 0.975,
+          "acc_given_finish": 0.7692,
+          "mean_tool_calls": 8.03,
+          "mean_wall_s": 199.14,
+          "mean_total_tokens": null,
+          "terminations": {
+            "finish": 39,
+            "tool_call_limit": 1
+          }
+        },
+        "finretrieval": {
+          "n": 100,
+          "acc": 0.73,
+          "correct": 73,
+          "finish_rate": 0.94,
+          "acc_given_finish": 0.7766,
+          "mean_tool_calls": 5.68,
+          "mean_wall_s": 96.81,
+          "mean_total_tokens": null,
+          "terminations": {
+            "finish": 94,
+            "generation_token_limit": 5,
+            "tool_call_limit": 1
+          }
+        },
+        "finsearchcomp": {
+          "n": 50,
+          "acc": 0.5,
+          "correct": 25,
+          "finish_rate": 0.9,
+          "acc_given_finish": 0.5556,
+          "mean_tool_calls": 6.6,
+          "mean_wall_s": 206.63,
+          "mean_total_tokens": null,
+          "terminations": {
+            "finish": 45,
+            "generation_token_limit": 3,
+            "tool_call_limit": 2
+          }
+        }
+      }
+    },
+    {
+      "run_name": "qwen35_4b_sft_rl_v1_N232",
+      "label": "Qwen3.5-4B SFT+RL",
+      "total_n": 232,
+      "benchmarks_present": [
+        "financebench",
+        "finagentbench",
+        "finretrieval",
+        "finsearchcomp"
+      ],
+      "macro_acc": 0.6398,
+      "macro_finish_rate": 0.8542,
+      "macro_acc_given_finish": 0.7454,
+      "micro_acc": 0.6638,
+      "micro_ci95": [
+        0.5991,
+        0.7241
+      ],
+      "mean_tool_calls": 9.5,
+      "mean_wall_s": 364.89,
+      "mean_total_tokens": null,
+      "terminations_total": {
+        "finish": 201,
+        "tool_call_limit": 12,
+        "generation_token_limit": 19
+      },
+      "per_benchmark": {
+        "financebench": {
+          "n": 42,
+          "acc": 0.619,
+          "correct": 26,
+          "finish_rate": 0.7619,
+          "acc_given_finish": 0.8125,
+          "mean_tool_calls": 8.9,
+          "mean_wall_s": 266.18,
+          "mean_total_tokens": null,
+          "terminations": {
+            "finish": 32,
+            "tool_call_limit": 6,
+            "generation_token_limit": 4
+          },
+          "g_acc": 0.5238,
+          "mean_E": 0.869
+        },
+        "finagentbench": {
+          "n": 40,
+          "acc": 0.75,
+          "correct": 30,
+          "finish_rate": 0.925,
+          "acc_given_finish": 0.8108,
+          "mean_tool_calls": 10.8,
+          "mean_wall_s": 406.4,
+          "mean_total_tokens": null,
+          "terminations": {
+            "finish": 37,
+            "generation_token_limit": 2,
+            "tool_call_limit": 1
+          }
+        },
+        "finretrieval": {
+          "n": 100,
+          "acc": 0.77,
+          "correct": 77,
+          "finish_rate": 0.91,
+          "acc_given_finish": 0.8462,
+          "mean_tool_calls": 6.27,
+          "mean_wall_s": 219.89,
+          "mean_total_tokens": null,
+          "terminations": {
+            "finish": 91,
+            "generation_token_limit": 9
+          }
+        },
+        "finsearchcomp": {
+          "n": 50,
+          "acc": 0.42,
+          "correct": 21,
+          "finish_rate": 0.82,
+          "acc_given_finish": 0.5122,
+          "mean_tool_calls": 15.42,
+          "mean_wall_s": 704.59,
+          "mean_total_tokens": null,
+          "terminations": {
+            "finish": 41,
+            "generation_token_limit": 4,
+            "tool_call_limit": 5
+          }
+        }
+      }
+    },
+    {
+      "run_name": "qwen35_9b_base_v35_N232",
+      "label": "Qwen3.5-9B Base (v3.5)",
+      "total_n": 232,
+      "benchmarks_present": [
+        "financebench",
+        "finagentbench",
+        "finretrieval",
+        "finsearchcomp"
+      ],
+      "macro_acc": 0.6733,
+      "macro_finish_rate": 0.8725,
+      "macro_acc_given_finish": 0.7629,
+      "micro_acc": 0.6724,
+      "micro_ci95": [
+        0.6121,
+        0.7328
+      ],
+      "mean_tool_calls": 6.1,
+      "mean_wall_s": 186.3,
+      "mean_total_tokens": null,
+      "terminations_total": {
+        "finish": 202,
+        "tool_call_limit": 6,
+        "generation_token_limit": 24
+      },
+      "per_benchmark": {
+        "financebench": {
+          "n": 42,
+          "acc": 0.8333,
+          "correct": 35,
+          "finish_rate": 0.9048,
+          "acc_given_finish": 0.9211,
+          "mean_tool_calls": 6.64,
+          "mean_wall_s": 190.33,
+          "mean_total_tokens": null,
+          "terminations": {
+            "finish": 38,
+            "tool_call_limit": 3,
+            "generation_token_limit": 1
+          },
+          "g_acc": 0.7857,
+          "mean_E": 0.9405
+        },
+        "finagentbench": {
+          "n": 40,
+          "acc": 0.75,
+          "correct": 30,
+          "finish_rate": 0.925,
+          "acc_given_finish": 0.8108,
+          "mean_tool_calls": 7.08,
+          "mean_wall_s": 214.76,
+          "mean_total_tokens": null,
+          "terminations": {
+            "finish": 37,
+            "tool_call_limit": 1,
+            "generation_token_limit": 2
+          }
+        },
+        "finretrieval": {
+          "n": 100,
+          "acc": 0.71,
+          "correct": 71,
+          "finish_rate": 0.88,
+          "acc_given_finish": 0.8068,
+          "mean_tool_calls": 5.62,
+          "mean_wall_s": 140.37,
+          "mean_total_tokens": null,
+          "terminations": {
+            "finish": 88,
+            "generation_token_limit": 12
+          }
+        },
+        "finsearchcomp": {
+          "n": 50,
+          "acc": 0.4,
+          "correct": 20,
+          "finish_rate": 0.78,
+          "acc_given_finish": 0.5128,
+          "mean_tool_calls": 5.82,
+          "mean_wall_s": 252.03,
+          "mean_total_tokens": null,
+          "terminations": {
+            "finish": 39,
+            "generation_token_limit": 9,
+            "tool_call_limit": 2
+          }
+        }
+      }
+    },
+    {
+      "run_name": "dory10_4b_base_v35_N232",
+      "label": "Dory-1.0-4B (3072 tok)",
+      "total_n": 232,
+      "benchmarks_present": [
+        "financebench",
+        "finagentbench",
+        "finretrieval",
+        "finsearchcomp"
+      ],
+      "macro_acc": 0.3253,
+      "macro_finish_rate": 0.4028,
+      "macro_acc_given_finish": 0.8505,
+      "micro_acc": 0.3707,
+      "micro_ci95": [
+        0.3103,
+        0.4353
+      ],
+      "mean_tool_calls": 4.68,
+      "mean_wall_s": 270.54,
+      "mean_total_tokens": null,
+      "terminations_total": {
+        "generation_token_limit": 86,
+        "finish": 102,
+        "assistant_without_finish": 43,
+        "tool_call_limit": 1
+      },
+      "per_benchmark": {
+        "financebench": {
+          "n": 42,
+          "acc": 0.0714,
+          "correct": 3,
+          "finish_rate": 0.0714,
+          "acc_given_finish": 1.0,
+          "mean_tool_calls": 4.29,
+          "mean_wall_s": 342.33,
+          "mean_total_tokens": null,
+          "terminations": {
+            "generation_token_limit": 37,
+            "finish": 3,
+            "assistant_without_finish": 2
+          },
+          "g_acc": 0.0714,
+          "mean_E": 0.9048
+        },
+        "finagentbench": {
+          "n": 40,
+          "acc": 0.3,
+          "correct": 12,
+          "finish_rate": 0.4,
+          "acc_given_finish": 0.75,
+          "mean_tool_calls": 6.08,
+          "mean_wall_s": 339.63,
+          "mean_total_tokens": null,
+          "terminations": {
+            "assistant_without_finish": 12,
+            "finish": 16,
+            "generation_token_limit": 11,
+            "tool_call_limit": 1
+          }
+        },
+        "finretrieval": {
+          "n": 100,
+          "acc": 0.49,
+          "correct": 49,
+          "finish_rate": 0.52,
+          "acc_given_finish": 0.9423,
+          "mean_tool_calls": 4.3,
+          "mean_wall_s": 187.6,
+          "mean_total_tokens": null,
+          "terminations": {
+            "finish": 52,
+            "assistant_without_finish": 28,
+            "generation_token_limit": 20
+          }
+        },
+        "finsearchcomp": {
+          "n": 50,
+          "acc": 0.44,
+          "correct": 22,
+          "finish_rate": 0.62,
+          "acc_given_finish": 0.7097,
+          "mean_tool_calls": 4.64,
+          "mean_wall_s": 320.85,
+          "mean_total_tokens": null,
+          "terminations": {
+            "finish": 31,
+            "assistant_without_finish": 1,
+            "generation_token_limit": 18
+          }
+        }
+      }
+    },
+    {
+      "run_name": "dory10_4b_base_v35_8192_N232",
+      "label": "Dory-1.0-4B (8192 tok)",
+      "total_n": 232,
+      "benchmarks_present": [
+        "financebench",
+        "finagentbench",
+        "finretrieval",
+        "finsearchcomp"
+      ],
+      "macro_acc": 0.4058,
+      "macro_finish_rate": 0.5008,
+      "macro_acc_given_finish": 0.849,
+      "micro_acc": 0.4397,
+      "micro_ci95": [
+        0.375,
+        0.5043
+      ],
+      "mean_tool_calls": 5.27,
+      "mean_wall_s": 383.88,
+      "mean_total_tokens": null,
+      "terminations_total": {
+        "assistant_without_finish": 74,
+        "TimeoutError": 31,
+        "finish": 126,
+        "generation_token_limit": 1
+      },
+      "per_benchmark": {
+        "financebench": {
+          "n": 42,
+          "acc": 0.2381,
+          "correct": 10,
+          "finish_rate": 0.2381,
+          "acc_given_finish": 1.0,
+          "mean_tool_calls": 4.67,
+          "mean_wall_s": 541.14,
+          "mean_total_tokens": null,
+          "terminations": {
+            "assistant_without_finish": 22,
+            "TimeoutError": 10,
+            "finish": 10
+          },
+          "g_acc": 0.1667,
+          "mean_E": 0.9024
+        },
+        "finagentbench": {
+          "n": 40,
+          "acc": 0.375,
+          "correct": 15,
+          "finish_rate": 0.425,
+          "acc_given_finish": 0.8824,
+          "mean_tool_calls": 6.53,
+          "mean_wall_s": 440.93,
+          "mean_total_tokens": null,
+          "terminations": {
+            "assistant_without_finish": 15,
+            "finish": 17,
+            "TimeoutError": 8
+          }
+        },
+        "finretrieval": {
+          "n": 100,
+          "acc": 0.53,
+          "correct": 53,
+          "finish_rate": 0.64,
+          "acc_given_finish": 0.8281,
+          "mean_tool_calls": 4.63,
+          "mean_wall_s": 246.06,
+          "mean_total_tokens": null,
+          "terminations": {
+            "finish": 64,
+            "assistant_without_finish": 29,
+            "TimeoutError": 6,
+            "generation_token_limit": 1
+          }
+        },
+        "finsearchcomp": {
+          "n": 50,
+          "acc": 0.48,
+          "correct": 24,
+          "finish_rate": 0.7,
+          "acc_given_finish": 0.6857,
+          "mean_tool_calls": 6.06,
+          "mean_wall_s": 481.76,
+          "mean_total_tokens": null,
+          "terminations": {
+            "finish": 35,
+            "assistant_without_finish": 8,
+            "TimeoutError": 7
+          }
+        }
+      }
+    },
+    {
+      "run_name": "gemma4_e4b_base_v35_N232",
+      "label": "Gemma-4-E4B (v3.5)",
+      "total_n": 232,
+      "benchmarks_present": [
+        "financebench",
+        "finagentbench",
+        "finretrieval",
+        "finsearchcomp"
+      ],
+      "macro_acc": 0.5325,
+      "macro_finish_rate": 0.9249,
+      "macro_acc_given_finish": 0.5783,
+      "micro_acc": 0.5647,
+      "micro_ci95": [
+        0.5,
+        0.6293
+      ],
+      "mean_tool_calls": 4.47,
+      "mean_wall_s": 41.48,
+      "mean_total_tokens": null,
+      "terminations_total": {
+        "finish": 217,
+        "assistant_without_finish": 15
+      },
+      "per_benchmark": {
+        "financebench": {
+          "n": 42,
+          "acc": 0.5,
+          "correct": 21,
+          "finish_rate": 0.8095,
+          "acc_given_finish": 0.6176,
+          "mean_tool_calls": 6.71,
+          "mean_wall_s": 63.89,
+          "mean_total_tokens": null,
+          "terminations": {
+            "finish": 34,
+            "assistant_without_finish": 8
+          },
+          "g_acc": 0.4286,
+          "mean_E": 0.7857
+        },
+        "finagentbench": {
+          "n": 40,
+          "acc": 0.55,
+          "correct": 22,
+          "finish_rate": 0.95,
+          "acc_given_finish": 0.5789,
+          "mean_tool_calls": 3.0,
+          "mean_wall_s": 37.34,
+          "mean_total_tokens": null,
+          "terminations": {
+            "finish": 38,
+            "assistant_without_finish": 2
+          }
+        },
+        "finretrieval": {
+          "n": 100,
+          "acc": 0.68,
+          "correct": 68,
+          "finish_rate": 0.96,
+          "acc_given_finish": 0.7083,
+          "mean_tool_calls": 4.22,
+          "mean_wall_s": 17.76,
+          "mean_total_tokens": null,
+          "terminations": {
+            "assistant_without_finish": 4,
+            "finish": 96
+          }
+        },
+        "finsearchcomp": {
+          "n": 50,
+          "acc": 0.4,
+          "correct": 20,
+          "finish_rate": 0.98,
+          "acc_given_finish": 0.4082,
+          "mean_tool_calls": 4.26,
+          "mean_wall_s": 73.43,
+          "mean_total_tokens": null,
+          "terminations": {
+            "finish": 49,
+            "assistant_without_finish": 1
+          }
+        }
+      }
+    },
+    {
+      "run_name": "lfm25_8b_a1b_base_v35_N232",
+      "label": "LFM2.5-8B-A1B (v3.5)",
+      "total_n": 232,
+      "benchmarks_present": [
+        "financebench",
+        "finagentbench",
+        "finretrieval",
+        "finsearchcomp"
+      ],
+      "macro_acc": 0.2363,
+      "macro_finish_rate": 0.5345,
+      "macro_acc_given_finish": 0.4732,
+      "micro_acc": 0.2974,
+      "micro_ci95": [
+        0.2371,
+        0.3578
+      ],
+      "mean_tool_calls": 8.53,
+      "mean_wall_s": 156.78,
+      "mean_total_tokens": null,
+      "terminations_total": {
+        "finish": 139,
+        "assistant_without_finish": 79,
+        "tool_call_limit": 14
+      },
+      "per_benchmark": {
+        "financebench": {
+          "n": 42,
+          "acc": 0.0952,
+          "correct": 4,
+          "finish_rate": 0.1429,
+          "acc_given_finish": 0.6667,
+          "mean_tool_calls": 10.07,
+          "mean_wall_s": 210.07,
+          "mean_total_tokens": null,
+          "terminations": {
+            "finish": 6,
+            "assistant_without_finish": 22,
+            "tool_call_limit": 14
+          },
+          "g_acc": 0.0714,
+          "mean_E": 0.7317
+        },
+        "finagentbench": {
+          "n": 40,
+          "acc": 0.2,
+          "correct": 8,
+          "finish_rate": 0.575,
+          "acc_given_finish": 0.3478,
+          "mean_tool_calls": 7.33,
+          "mean_wall_s": 145.07,
+          "mean_total_tokens": null,
+          "terminations": {
+            "finish": 23,
+            "assistant_without_finish": 17
+          }
+        },
+        "finretrieval": {
+          "n": 100,
+          "acc": 0.49,
+          "correct": 49,
+          "finish_rate": 0.78,
+          "acc_given_finish": 0.6282,
+          "mean_tool_calls": 7.21,
+          "mean_wall_s": 100.77,
+          "mean_total_tokens": null,
+          "terminations": {
+            "finish": 78,
+            "assistant_without_finish": 22
+          }
+        },
+        "finsearchcomp": {
+          "n": 50,
+          "acc": 0.16,
+          "correct": 8,
+          "finish_rate": 0.64,
+          "acc_given_finish": 0.25,
+          "mean_tool_calls": 10.82,
+          "mean_wall_s": 233.38,
+          "mean_total_tokens": null,
+          "terminations": {
+            "finish": 32,
+            "assistant_without_finish": 18
+          }
+        }
+      }
+    },
+    {
+      "run_name": "muse30b_base_v35_N232",
+      "label": "Muse-Glimmer-30B Base",
+      "total_n": 232,
+      "benchmarks_present": [
+        "financebench",
+        "finagentbench",
+        "finretrieval",
+        "finsearchcomp"
+      ],
+      "macro_acc": 0.7496,
+      "macro_finish_rate": 0.9471,
+      "macro_acc_given_finish": 0.7889,
+      "micro_acc": 0.7629,
+      "micro_ci95": [
+        0.7069,
+        0.8147
+      ],
+      "mean_tool_calls": 10.2,
+      "mean_wall_s": 191.28,
+      "mean_total_tokens": null,
+      "terminations_total": {
+        "finish": 221,
+        "tool_call_limit": 4,
+        "generation_token_limit": 6,
+        "assistant_without_finish": 1
+      },
+      "per_benchmark": {
+        "financebench": {
+          "n": 42,
+          "acc": 0.8333,
+          "correct": 35,
+          "finish_rate": 0.9286,
+          "acc_given_finish": 0.8974,
+          "mean_tool_calls": 8.19,
+          "mean_wall_s": 89.63,
+          "mean_total_tokens": null,
+          "terminations": {
+            "finish": 39,
+            "tool_call_limit": 2,
+            "generation_token_limit": 1
+          },
+          "g_acc": 0.6905,
+          "mean_E": 0.9634
+        },
+        "finagentbench": {
+          "n": 40,
+          "acc": 0.775,
+          "correct": 31,
+          "finish_rate": 1.0,
+          "acc_given_finish": 0.775,
+          "mean_tool_calls": 11.28,
+          "mean_wall_s": 225.57,
+          "mean_total_tokens": null,
+          "terminations": {
+            "finish": 40
+          }
+        },
+        "finretrieval": {
+          "n": 100,
+          "acc": 0.83,
+          "correct": 83,
+          "finish_rate": 0.98,
+          "acc_given_finish": 0.8469,
+          "mean_tool_calls": 8.08,
+          "mean_wall_s": 132.25,
+          "mean_total_tokens": null,
+          "terminations": {
+            "finish": 98,
+            "generation_token_limit": 2
+          }
+        },
+        "finsearchcomp": {
+          "n": 50,
+          "acc": 0.56,
+          "correct": 28,
+          "finish_rate": 0.88,
+          "acc_given_finish": 0.6364,
+          "mean_tool_calls": 15.26,
+          "mean_wall_s": 367.28,
+          "mean_total_tokens": null,
+          "terminations": {
+            "finish": 44,
+            "generation_token_limit": 3,
+            "assistant_without_finish": 1,
+            "tool_call_limit": 2
+          }
+        }
+      }
+    },
+    {
+      "run_name": "muse30b_grpo_v35_N232",
+      "label": "Muse-Glimmer-30B GRPO",
+      "total_n": 232,
+      "benchmarks_present": [
+        "financebench",
+        "finagentbench",
+        "finretrieval",
+        "finsearchcomp"
+      ],
+      "macro_acc": 0.7002,
+      "macro_finish_rate": 0.8286,
+      "macro_acc_given_finish": 0.844,
+      "micro_acc": 0.7198,
+      "micro_ci95": [
+        0.6595,
+        0.7759
+      ],
+      "mean_tool_calls": 11.23,
+      "mean_wall_s": 186.8,
+      "mean_total_tokens": null,
+      "terminations_total": {
+        "finish": 199,
+        "tool_call_limit": 28,
+        "generation_token_limit": 5
+      },
+      "per_benchmark": {
+        "financebench": {
+          "n": 42,
+          "acc": 0.7857,
+          "correct": 33,
+          "finish_rate": 0.8095,
+          "acc_given_finish": 0.9706,
+          "mean_tool_calls": 10.71,
+          "mean_wall_s": 156.53,
+          "mean_total_tokens": null,
+          "terminations": {
+            "finish": 34,
+            "tool_call_limit": 8
+          },
+          "g_acc": 0.7619,
+          "mean_E": 0.9756
+        },
+        "finagentbench": {
+          "n": 40,
+          "acc": 0.675,
+          "correct": 27,
+          "finish_rate": 0.775,
+          "acc_given_finish": 0.871,
+          "mean_tool_calls": 12.88,
+          "mean_wall_s": 207.09,
+          "mean_total_tokens": null,
+          "terminations": {
+            "finish": 31,
+            "tool_call_limit": 8,
+            "generation_token_limit": 1
+          }
+        },
+        "finretrieval": {
+          "n": 100,
+          "acc": 0.8,
+          "correct": 80,
+          "finish_rate": 0.95,
+          "acc_given_finish": 0.8421,
+          "mean_tool_calls": 8.11,
+          "mean_wall_s": 165.36,
+          "mean_total_tokens": null,
+          "terminations": {
+            "finish": 95,
+            "generation_token_limit": 2,
+            "tool_call_limit": 3
+          }
+        },
+        "finsearchcomp": {
+          "n": 50,
+          "acc": 0.54,
+          "correct": 27,
+          "finish_rate": 0.78,
+          "acc_given_finish": 0.6923,
+          "mean_tool_calls": 16.58,
+          "mean_wall_s": 238.85,
+          "mean_total_tokens": null,
+          "terminations": {
+            "finish": 39,
+            "generation_token_limit": 2,
+            "tool_call_limit": 9
+          }
+        }
+      }
+    },
+    {
+      "run_name": "glm53_flash_v35_N232",
+      "label": "GLM-5.3-Flash (Frontier)",
+      "total_n": 232,
+      "benchmarks_present": [
+        "financebench",
+        "finagentbench",
+        "finretrieval",
+        "finsearchcomp"
+      ],
+      "macro_acc": 0.8227,
+      "macro_finish_rate": 0.9716,
+      "macro_acc_given_finish": 0.8442,
+      "micro_acc": 0.8276,
+      "micro_ci95": [
+        0.7802,
+        0.875
+      ],
+      "mean_tool_calls": 5.36,
+      "mean_wall_s": 19.6,
+      "mean_total_tokens": 13368.7,
+      "terminations_total": {
+        "finish": 226,
+        "tool_call_limit": 1,
+        "generation_token_limit": 5
+      },
+      "per_benchmark": {
+        "financebench": {
+          "n": 42,
+          "acc": 0.881,
+          "correct": 37,
+          "finish_rate": 0.9762,
+          "acc_given_finish": 0.9024,
+          "mean_tool_calls": 5.55,
+          "mean_wall_s": 22.33,
+          "mean_total_tokens": 19565.7,
+          "terminations": {
+            "finish": 41,
+            "tool_call_limit": 1
+          },
+          "g_acc": 0.8095,
+          "mean_E": 0.9762
+        },
+        "finagentbench": {
+          "n": 40,
+          "acc": 0.9,
+          "correct": 36,
+          "finish_rate": 1.0,
+          "acc_given_finish": 0.9,
+          "mean_tool_calls": 5.85,
+          "mean_wall_s": 22.95,
+          "mean_total_tokens": 15934.8,
+          "terminations": {
+            "finish": 40
+          }
+        },
+        "finretrieval": {
+          "n": 100,
+          "acc": 0.87,
+          "correct": 87,
+          "finish_rate": 0.99,
+          "acc_given_finish": 0.8788,
+          "mean_tool_calls": 5.44,
+          "mean_wall_s": 17.07,
+          "mean_total_tokens": 9266.8,
+          "terminations": {
+            "finish": 99,
+            "generation_token_limit": 1
+          }
+        },
+        "finsearchcomp": {
+          "n": 50,
+          "acc": 0.64,
+          "correct": 32,
+          "finish_rate": 0.92,
+          "acc_given_finish": 0.6957,
+          "mean_tool_calls": 4.64,
+          "mean_wall_s": 19.69,
+          "mean_total_tokens": 14314.1,
+          "terminations": {
+            "finish": 46,
+            "generation_token_limit": 4
+          }
+        }
+      }
+    },
+    {
+      "run_name": "claude_sonnet55_v35_N232",
+      "label": "Claude Sonnet 5.5 (Frontier)",
+      "total_n": 232,
+      "benchmarks_present": [
+        "financebench",
+        "finagentbench",
+        "finretrieval",
+        "finsearchcomp"
+      ],
+      "macro_acc": 0.7936,
+      "macro_finish_rate": 0.9424,
+      "macro_acc_given_finish": 0.8425,
+      "micro_acc": 0.8147,
+      "micro_ci95": [
+        0.7629,
+        0.8621
+      ],
+      "mean_tool_calls": 4.43,
+      "mean_wall_s": 17.31,
+      "mean_total_tokens": 16024.3,
+      "terminations_total": {
+        "assistant_without_finish": 9,
+        "finish": 222,
+        "generation_token_limit": 1
+      },
+      "per_benchmark": {
+        "financebench": {
+          "n": 42,
+          "acc": 0.7143,
+          "correct": 30,
+          "finish_rate": 0.8095,
+          "acc_given_finish": 0.8824,
+          "mean_tool_calls": 3.76,
+          "mean_wall_s": 12.25,
+          "mean_total_tokens": 19889.8,
+          "terminations": {
+            "assistant_without_finish": 8,
+            "finish": 34
+          },
+          "g_acc": 0.5952,
+          "mean_E": 0.9524
+        },
+        "finagentbench": {
+          "n": 40,
+          "acc": 0.9,
+          "correct": 36,
+          "finish_rate": 1.0,
+          "acc_given_finish": 0.9,
+          "mean_tool_calls": 4.17,
+          "mean_wall_s": 11.75,
+          "mean_total_tokens": 15557.5,
+          "terminations": {
+            "finish": 40
+          }
+        },
+        "finretrieval": {
+          "n": 100,
+          "acc": 0.9,
+          "correct": 90,
+          "finish_rate": 1.0,
+          "acc_given_finish": 0.9,
+          "mean_tool_calls": 4.69,
+          "mean_wall_s": 19.88,
+          "mean_total_tokens": 12843.4,
+          "terminations": {
+            "finish": 100
+          }
+        },
+        "finsearchcomp": {
+          "n": 50,
+          "acc": 0.66,
+          "correct": 33,
+          "finish_rate": 0.96,
+          "acc_given_finish": 0.6875,
+          "mean_tool_calls": 4.68,
+          "mean_wall_s": 20.85,
+          "mean_total_tokens": 19512.3,
+          "terminations": {
+            "finish": 48,
+            "assistant_without_finish": 1,
+            "generation_token_limit": 1
+          }
+        }
+      }
+    }
+  ],
+  "paired_comparisons": [
+    {
+      "comparison": "Base 4B vs Passive RAG (N=182)",
+      "run_a": "qwen35_4b_base_v35_4bench",
+      "run_b": "qwen35_4b_passive_rag_N232",
+      "shared_benchmarks": [
+        "financebench",
+        "finagentbench",
+        "finretrieval"
+      ],
+      "n_paired": 182,
+      "micro_acc_a": 0.6813,
+      "micro_acc_b": 0.5879,
+      "micro_delta_b_minus_a": -0.0934,
+      "micro_ci95": [
+        -0.1703,
+        -0.022
+      ],
+      "macro_delta_b_minus_a": -0.0885,
+      "macro_ci95": [
+        -0.1765,
+        -0.0018
+      ],
+      "discordant_a1_b0": 34,
+      "discordant_a0_b1": 17,
+      "mcnemar_exact_p": 0.024092907698449295,
+      "mcnemar_chi2_cc": 5.0196,
+      "mcnemar_chi2_p": 0.025061844343883616,
+      "per_benchmark": {
+        "financebench": {
+          "n": 42,
+          "acc_a": 0.7143,
+          "acc_b": 0.5238,
+          "delta_b_minus_a": -0.1905,
+          "ci95": [
+            -0.3571,
+            -0.0238
+          ],
+          "a1_b0": 12,
+          "a0_b1": 4,
+          "mcnemar_exact_p": 0.076812744140625,
+          "mcnemar_chi2_cc": 3.0625,
+          "mcnemar_chi2_p": 0.08011831372763419
+        },
+        "finagentbench": {
+          "n": 40,
+          "acc_a": 0.7,
+          "acc_b": 0.725,
+          "delta_b_minus_a": 0.025,
+          "ci95": [
+            -0.15,
+            0.2
+          ],
+          "a1_b0": 6,
+          "a0_b1": 7,
+          "mcnemar_exact_p": 1.0,
+          "mcnemar_chi2_cc": 0.0,
+          "mcnemar_chi2_p": 1.0
+        },
+        "finretrieval": {
+          "n": 100,
+          "acc_a": 0.66,
+          "acc_b": 0.56,
+          "delta_b_minus_a": -0.1,
+          "ci95": [
+            -0.19,
+            -0.01
+          ],
+          "a1_b0": 16,
+          "a0_b1": 6,
+          "mcnemar_exact_p": 0.052478790283203125,
+          "mcnemar_chi2_cc": 3.6818,
+          "mcnemar_chi2_p": 0.05500883362926577
+        }
+      }
+    },
+    {
+      "comparison": "Base 4B vs Minimal Harness",
+      "run_a": "qwen35_4b_base_v35_4bench",
+      "run_b": "qwen35_4b_base_minimal_N232",
+      "shared_benchmarks": [
+        "financebench",
+        "finagentbench",
+        "finretrieval",
+        "finsearchcomp"
+      ],
+      "n_paired": 232,
+      "micro_acc_a": 0.6207,
+      "micro_acc_b": 0.6207,
+      "micro_delta_b_minus_a": 0.0,
+      "micro_ci95": [
+        -0.0388,
+        0.0388
+      ],
+      "macro_delta_b_minus_a": -0.0003,
+      "macro_ci95": [
+        -0.0475,
+        0.0463
+      ],
+      "discordant_a1_b0": 11,
+      "discordant_a0_b1": 11,
+      "mcnemar_exact_p": 1.0,
+      "mcnemar_chi2_cc": 0.0,
+      "mcnemar_chi2_p": 1.0,
+      "per_benchmark": {
+        "financebench": {
+          "n": 42,
+          "acc_a": 0.7143,
+          "acc_b": 0.7381,
+          "delta_b_minus_a": 0.0238,
+          "ci95": [
+            -0.0952,
+            0.1429
+          ],
+          "a1_b0": 3,
+          "a0_b1": 4,
+          "mcnemar_exact_p": 1.0,
+          "mcnemar_chi2_cc": 0.0,
+          "mcnemar_chi2_p": 1.0
+        },
+        "finagentbench": {
+          "n": 40,
+          "acc_a": 0.7,
+          "acc_b": 0.675,
+          "delta_b_minus_a": -0.025,
+          "ci95": [
+            -0.125,
+            0.075
+          ],
+          "a1_b0": 3,
+          "a0_b1": 2,
+          "mcnemar_exact_p": 1.0,
+          "mcnemar_chi2_cc": 0.0,
+          "mcnemar_chi2_p": 1.0
+        },
+        "finretrieval": {
+          "n": 100,
+          "acc_a": 0.66,
+          "acc_b": 0.66,
+          "delta_b_minus_a": 0.0,
+          "ci95": [
+            -0.05,
+            0.05
+          ],
+          "a1_b0": 3,
+          "a0_b1": 3,
+          "mcnemar_exact_p": 1.0,
+          "mcnemar_chi2_cc": 0.0,
+          "mcnemar_chi2_p": 1.0
+        },
+        "finsearchcomp": {
+          "n": 50,
+          "acc_a": 0.4,
+          "acc_b": 0.4,
+          "delta_b_minus_a": 0.0,
+          "ci95": [
+            -0.08,
+            0.08
+          ],
+          "a1_b0": 2,
+          "a0_b1": 2,
+          "mcnemar_exact_p": 1.0,
+          "mcnemar_chi2_cc": 0.0,
+          "mcnemar_chi2_p": 1.0
+        }
+      }
+    },
+    {
+      "comparison": "Base 4B vs -PythonExec",
+      "run_a": "qwen35_4b_base_v35_4bench",
+      "run_b": "qwen35_4b_no_python_N232",
+      "shared_benchmarks": [
+        "financebench",
+        "finagentbench",
+        "finretrieval",
+        "finsearchcomp"
+      ],
+      "n_paired": 232,
+      "micro_acc_a": 0.6207,
+      "micro_acc_b": 0.5819,
+      "micro_delta_b_minus_a": -0.0388,
+      "micro_ci95": [
+        -0.0819,
+        0.0
+      ],
+      "macro_delta_b_minus_a": -0.0488,
+      "macro_ci95": [
+        -0.0966,
+        -0.0031
+      ],
+      "discordant_a1_b0": 16,
+      "discordant_a0_b1": 7,
+      "mcnemar_exact_p": 0.0931396484375,
+      "mcnemar_chi2_cc": 2.7826,
+      "mcnemar_chi2_p": 0.0952928380234566,
+      "per_benchmark": {
+        "financebench": {
+          "n": 42,
+          "acc_a": 0.7143,
+          "acc_b": 0.7143,
+          "delta_b_minus_a": 0.0,
+          "ci95": [
+            -0.0952,
+            0.0952
+          ],
+          "a1_b0": 2,
+          "a0_b1": 2,
+          "mcnemar_exact_p": 1.0,
+          "mcnemar_chi2_cc": 0.0,
+          "mcnemar_chi2_p": 1.0
+        },
+        "finagentbench": {
+          "n": 40,
+          "acc_a": 0.7,
+          "acc_b": 0.575,
+          "delta_b_minus_a": -0.125,
+          "ci95": [
+            -0.25,
+            0.0
+          ],
+          "a1_b0": 6,
+          "a0_b1": 1,
+          "mcnemar_exact_p": 0.125,
+          "mcnemar_chi2_cc": 2.2857,
+          "mcnemar_chi2_p": 0.13057001811573618
+        },
+        "finretrieval": {
+          "n": 100,
+          "acc_a": 0.66,
+          "acc_b": 0.65,
+          "delta_b_minus_a": -0.01,
+          "ci95": [
+            -0.06,
+            0.04
+          ],
+          "a1_b0": 4,
+          "a0_b1": 3,
+          "mcnemar_exact_p": 1.0,
+          "mcnemar_chi2_cc": 0.0,
+          "mcnemar_chi2_p": 1.0
+        },
+        "finsearchcomp": {
+          "n": 50,
+          "acc_a": 0.4,
+          "acc_b": 0.34,
+          "delta_b_minus_a": -0.06,
+          "ci95": [
+            -0.16,
+            0.02
+          ],
+          "a1_b0": 4,
+          "a0_b1": 1,
+          "mcnemar_exact_p": 0.375,
+          "mcnemar_chi2_cc": 0.8,
+          "mcnemar_chi2_p": 0.37109336952269756
+        }
+      }
+    },
+    {
+      "comparison": "Base 4B vs -ReceiptLedger",
+      "run_a": "qwen35_4b_base_v35_4bench",
+      "run_b": "qwen35_4b_no_receipts_N232",
+      "shared_benchmarks": [
+        "financebench",
+        "finagentbench",
+        "finretrieval",
+        "finsearchcomp"
+      ],
+      "n_paired": 232,
+      "micro_acc_a": 0.6207,
+      "micro_acc_b": 0.6164,
+      "micro_delta_b_minus_a": -0.0043,
+      "micro_ci95": [
+        -0.0474,
+        0.0388
+      ],
+      "macro_delta_b_minus_a": 0.0143,
+      "macro_ci95": [
+        -0.0311,
+        0.061
+      ],
+      "discordant_a1_b0": 14,
+      "discordant_a0_b1": 13,
+      "mcnemar_exact_p": 1.0,
+      "mcnemar_chi2_cc": 0.0,
+      "mcnemar_chi2_p": 1.0,
+      "per_benchmark": {
+        "financebench": {
+          "n": 42,
+          "acc_a": 0.7143,
+          "acc_b": 0.6667,
+          "delta_b_minus_a": -0.0476,
+          "ci95": [
+            -0.1667,
+            0.0714
+          ],
+          "a1_b0": 4,
+          "a0_b1": 2,
+          "mcnemar_exact_p": 0.6875,
+          "mcnemar_chi2_cc": 0.1667,
+          "mcnemar_chi2_p": 0.6830913983096087
+        },
+        "finagentbench": {
+          "n": 40,
+          "acc_a": 0.7,
+          "acc_b": 0.825,
+          "delta_b_minus_a": 0.125,
+          "ci95": [
+            0.025,
+            0.225
+          ],
+          "a1_b0": 0,
+          "a0_b1": 5,
+          "mcnemar_exact_p": 0.0625,
+          "mcnemar_chi2_cc": 3.2,
+          "mcnemar_chi2_p": 0.07363827012030265
+        },
+        "finretrieval": {
+          "n": 100,
+          "acc_a": 0.66,
+          "acc_b": 0.6,
+          "delta_b_minus_a": -0.06,
+          "ci95": [
+            -0.13,
+            0.0
+          ],
+          "a1_b0": 9,
+          "a0_b1": 3,
+          "mcnemar_exact_p": 0.14599609375,
+          "mcnemar_chi2_cc": 2.0833,
+          "mcnemar_chi2_p": 0.14891467317876567
+        },
+        "finsearchcomp": {
+          "n": 50,
+          "acc_a": 0.4,
+          "acc_b": 0.44,
+          "delta_b_minus_a": 0.04,
+          "ci95": [
+            -0.04,
+            0.12
+          ],
+          "a1_b0": 1,
+          "a0_b1": 3,
+          "mcnemar_exact_p": 0.625,
+          "mcnemar_chi2_cc": 0.25,
+          "mcnemar_chi2_p": 0.6170750774519738
+        }
+      }
+    },
+    {
+      "comparison": "Base 4B vs RL-Only 4B",
+      "run_a": "qwen35_4b_base_v35_4bench",
+      "run_b": "qwen35_4b_rl_only_v1_N232",
+      "shared_benchmarks": [
+        "financebench",
+        "finagentbench",
+        "finretrieval",
+        "finsearchcomp"
+      ],
+      "n_paired": 232,
+      "micro_acc_a": 0.6207,
+      "micro_acc_b": 0.6853,
+      "micro_delta_b_minus_a": 0.0647,
+      "micro_ci95": [
+        0.0216,
+        0.1078
+      ],
+      "macro_delta_b_minus_a": 0.061,
+      "macro_ci95": [
+        0.0088,
+        0.1151
+      ],
+      "discordant_a1_b0": 7,
+      "discordant_a0_b1": 22,
+      "mcnemar_exact_p": 0.008130058646202087,
+      "mcnemar_chi2_cc": 6.7586,
+      "mcnemar_chi2_p": 0.009329584719771558,
+      "per_benchmark": {
+        "financebench": {
+          "n": 42,
+          "acc_a": 0.7143,
+          "acc_b": 0.7381,
+          "delta_b_minus_a": 0.0238,
+          "ci95": [
+            -0.0714,
+            0.119
+          ],
+          "a1_b0": 2,
+          "a0_b1": 3,
+          "mcnemar_exact_p": 1.0,
+          "mcnemar_chi2_cc": 0.0,
+          "mcnemar_chi2_p": 1.0
+        },
+        "finagentbench": {
+          "n": 40,
+          "acc_a": 0.7,
+          "acc_b": 0.75,
+          "delta_b_minus_a": 0.05,
+          "ci95": [
+            -0.1,
+            0.2
+          ],
+          "a1_b0": 4,
+          "a0_b1": 6,
+          "mcnemar_exact_p": 0.75390625,
+          "mcnemar_chi2_cc": 0.1,
+          "mcnemar_chi2_p": 0.7518296340458492
+        },
+        "finretrieval": {
+          "n": 100,
+          "acc_a": 0.66,
+          "acc_b": 0.73,
+          "delta_b_minus_a": 0.07,
+          "ci95": [
+            0.02,
+            0.13
+          ],
+          "a1_b0": 1,
+          "a0_b1": 8,
+          "mcnemar_exact_p": 0.0390625,
+          "mcnemar_chi2_cc": 4.0,
+          "mcnemar_chi2_p": 0.045500263896358396
+        },
+        "finsearchcomp": {
+          "n": 50,
+          "acc_a": 0.4,
+          "acc_b": 0.5,
+          "delta_b_minus_a": 0.1,
+          "ci95": [
+            0.02,
+            0.2
+          ],
+          "a1_b0": 0,
+          "a0_b1": 5,
+          "mcnemar_exact_p": 0.0625,
+          "mcnemar_chi2_cc": 3.2,
+          "mcnemar_chi2_p": 0.07363827012030265
+        }
+      }
+    },
+    {
+      "comparison": "Base 4B vs Base 9B",
+      "run_a": "qwen35_4b_base_v35_4bench",
+      "run_b": "qwen35_9b_base_v35_N232",
+      "shared_benchmarks": [
+        "financebench",
+        "finagentbench",
+        "finretrieval",
+        "finsearchcomp"
+      ],
+      "n_paired": 232,
+      "micro_acc_a": 0.6207,
+      "micro_acc_b": 0.6724,
+      "micro_delta_b_minus_a": 0.0517,
+      "micro_ci95": [
+        0.0043,
+        0.0948
+      ],
+      "macro_delta_b_minus_a": 0.0548,
+      "macro_ci95": [
+        0.0041,
+        0.1073
+      ],
+      "discordant_a1_b0": 9,
+      "discordant_a0_b1": 21,
+      "mcnemar_exact_p": 0.04277394525706768,
+      "mcnemar_chi2_cc": 4.0333,
+      "mcnemar_chi2_p": 0.04460971802493963,
+      "per_benchmark": {
+        "financebench": {
+          "n": 42,
+          "acc_a": 0.7143,
+          "acc_b": 0.8333,
+          "delta_b_minus_a": 0.119,
+          "ci95": [
+            0.0,
+            0.2381
+          ],
+          "a1_b0": 1,
+          "a0_b1": 6,
+          "mcnemar_exact_p": 0.125,
+          "mcnemar_chi2_cc": 2.2857,
+          "mcnemar_chi2_p": 0.13057001811573618
+        },
+        "finagentbench": {
+          "n": 40,
+          "acc_a": 0.7,
+          "acc_b": 0.75,
+          "delta_b_minus_a": 0.05,
+          "ci95": [
+            -0.075,
+            0.175
+          ],
+          "a1_b0": 2,
+          "a0_b1": 4,
+          "mcnemar_exact_p": 0.6875,
+          "mcnemar_chi2_cc": 0.1667,
+          "mcnemar_chi2_p": 0.6830913983096087
+        },
+        "finretrieval": {
+          "n": 100,
+          "acc_a": 0.66,
+          "acc_b": 0.71,
+          "delta_b_minus_a": 0.05,
+          "ci95": [
+            -0.01,
+            0.11
+          ],
+          "a1_b0": 2,
+          "a0_b1": 7,
+          "mcnemar_exact_p": 0.1796875,
+          "mcnemar_chi2_cc": 1.7778,
+          "mcnemar_chi2_p": 0.18242243945173575
+        },
+        "finsearchcomp": {
+          "n": 50,
+          "acc_a": 0.4,
+          "acc_b": 0.4,
+          "delta_b_minus_a": 0.0,
+          "ci95": [
+            -0.1,
+            0.12
+          ],
+          "a1_b0": 4,
+          "a0_b1": 4,
+          "mcnemar_exact_p": 1.0,
+          "mcnemar_chi2_cc": 0.0,
+          "mcnemar_chi2_p": 1.0
+        }
+      }
+    },
+    {
+      "comparison": "RL-Only 4B vs Base 9B",
+      "run_a": "qwen35_4b_rl_only_v1_N232",
+      "run_b": "qwen35_9b_base_v35_N232",
+      "shared_benchmarks": [
+        "financebench",
+        "finagentbench",
+        "finretrieval",
+        "finsearchcomp"
+      ],
+      "n_paired": 232,
+      "micro_acc_a": 0.6853,
+      "micro_acc_b": 0.6724,
+      "micro_delta_b_minus_a": -0.0129,
+      "micro_ci95": [
+        -0.0647,
+        0.0388
+      ],
+      "macro_delta_b_minus_a": -0.0062,
+      "macro_ci95": [
+        -0.0656,
+        0.0533
+      ],
+      "discordant_a1_b0": 19,
+      "discordant_a0_b1": 16,
+      "mcnemar_exact_p": 0.7358788008568808,
+      "mcnemar_chi2_cc": 0.1143,
+      "mcnemar_chi2_p": 0.7353166906373406,
+      "per_benchmark": {
+        "financebench": {
+          "n": 42,
+          "acc_a": 0.7381,
+          "acc_b": 0.8333,
+          "delta_b_minus_a": 0.0952,
+          "ci95": [
+            -0.0476,
+            0.2381
+          ],
+          "a1_b0": 3,
+          "a0_b1": 7,
+          "mcnemar_exact_p": 0.34375,
+          "mcnemar_chi2_cc": 0.9,
+          "mcnemar_chi2_p": 0.3427817111479114
+        },
+        "finagentbench": {
+          "n": 40,
+          "acc_a": 0.75,
+          "acc_b": 0.75,
+          "delta_b_minus_a": 0.0,
+          "ci95": [
+            -0.15,
+            0.15
+          ],
+          "a1_b0": 4,
+          "a0_b1": 4,
+          "mcnemar_exact_p": 1.0,
+          "mcnemar_chi2_cc": 0.0,
+          "mcnemar_chi2_p": 1.0
+        },
+        "finretrieval": {
+          "n": 100,
+          "acc_a": 0.73,
+          "acc_b": 0.71,
+          "delta_b_minus_a": -0.02,
+          "ci95": [
+            -0.08,
+            0.03
+          ],
+          "a1_b0": 5,
+          "a0_b1": 3,
+          "mcnemar_exact_p": 0.7265625,
+          "mcnemar_chi2_cc": 0.125,
+          "mcnemar_chi2_p": 0.7236736098317631
+        },
+        "finsearchcomp": {
+          "n": 50,
+          "acc_a": 0.5,
+          "acc_b": 0.4,
+          "delta_b_minus_a": -0.1,
+          "ci95": [
+            -0.22,
+            0.02
+          ],
+          "a1_b0": 7,
+          "a0_b1": 2,
+          "mcnemar_exact_p": 0.1796875,
+          "mcnemar_chi2_cc": 1.7778,
+          "mcnemar_chi2_p": 0.18242243945173575
+        }
+      }
+    },
+    {
+      "comparison": "Dory 3072 vs Dory 8192",
+      "run_a": "dory10_4b_base_v35_N232",
+      "run_b": "dory10_4b_base_v35_8192_N232",
+      "shared_benchmarks": [
+        "financebench",
+        "finagentbench",
+        "finretrieval",
+        "finsearchcomp"
+      ],
+      "n_paired": 232,
+      "micro_acc_a": 0.3707,
+      "micro_acc_b": 0.4397,
+      "micro_delta_b_minus_a": 0.069,
+      "micro_ci95": [
+        0.0086,
+        0.1336
+      ],
+      "macro_delta_b_minus_a": 0.0804,
+      "macro_ci95": [
+        0.0129,
+        0.1467
+      ],
+      "discordant_a1_b0": 20,
+      "discordant_a0_b1": 36,
+      "mcnemar_exact_p": 0.04404654610215078,
+      "mcnemar_chi2_cc": 4.0179,
+      "mcnemar_chi2_p": 0.04502088100253865,
+      "per_benchmark": {
+        "financebench": {
+          "n": 42,
+          "acc_a": 0.0714,
+          "acc_b": 0.2381,
+          "delta_b_minus_a": 0.1667,
+          "ci95": [
+            0.0476,
+            0.3095
+          ],
+          "a1_b0": 1,
+          "a0_b1": 8,
+          "mcnemar_exact_p": 0.0390625,
+          "mcnemar_chi2_cc": 4.0,
+          "mcnemar_chi2_p": 0.045500263896358396
+        },
+        "finagentbench": {
+          "n": 40,
+          "acc_a": 0.3,
+          "acc_b": 0.375,
+          "delta_b_minus_a": 0.075,
+          "ci95": [
+            -0.075,
+            0.25
+          ],
+          "a1_b0": 4,
+          "a0_b1": 7,
+          "mcnemar_exact_p": 0.548828125,
+          "mcnemar_chi2_cc": 0.3636,
+          "mcnemar_chi2_p": 0.546493595406582
+        },
+        "finretrieval": {
+          "n": 100,
+          "acc_a": 0.49,
+          "acc_b": 0.53,
+          "delta_b_minus_a": 0.04,
+          "ci95": [
+            -0.06,
+            0.14
+          ],
+          "a1_b0": 10,
+          "a0_b1": 14,
+          "mcnemar_exact_p": 0.5412561893463135,
+          "mcnemar_chi2_cc": 0.375,
+          "mcnemar_chi2_p": 0.5402913746074199
+        },
+        "finsearchcomp": {
+          "n": 50,
+          "acc_a": 0.44,
+          "acc_b": 0.48,
+          "delta_b_minus_a": 0.04,
+          "ci95": [
+            -0.1,
+            0.18
+          ],
+          "a1_b0": 5,
+          "a0_b1": 7,
+          "mcnemar_exact_p": 0.7744140625,
+          "mcnemar_chi2_cc": 0.0833,
+          "mcnemar_chi2_p": 0.7728299926844475
+        }
+      }
+    },
+    {
+      "comparison": "Muse 30B Base vs Muse 30B GRPO",
+      "run_a": "muse30b_base_v35_N232",
+      "run_b": "muse30b_grpo_v35_N232",
+      "shared_benchmarks": [
+        "financebench",
+        "finagentbench",
+        "finretrieval",
+        "finsearchcomp"
+      ],
+      "n_paired": 232,
+      "micro_acc_a": 0.7629,
+      "micro_acc_b": 0.7198,
+      "micro_delta_b_minus_a": -0.0431,
+      "micro_ci95": [
+        -0.0862,
+        0.0
+      ],
+      "macro_delta_b_minus_a": -0.0494,
+      "macro_ci95": [
+        -0.1067,
+        0.0069
+      ],
+      "discordant_a1_b0": 19,
+      "discordant_a0_b1": 9,
+      "mcnemar_exact_p": 0.08715855330228806,
+      "mcnemar_chi2_cc": 2.8929,
+      "mcnemar_chi2_p": 0.08897301170181335,
+      "per_benchmark": {
+        "financebench": {
+          "n": 42,
+          "acc_a": 0.8333,
+          "acc_b": 0.7857,
+          "delta_b_minus_a": -0.0476,
+          "ci95": [
+            -0.1667,
+            0.0714
+          ],
+          "a1_b0": 4,
+          "a0_b1": 2,
+          "mcnemar_exact_p": 0.6875,
+          "mcnemar_chi2_cc": 0.1667,
+          "mcnemar_chi2_p": 0.6830913983096087
+        },
+        "finagentbench": {
+          "n": 40,
+          "acc_a": 0.775,
+          "acc_b": 0.675,
+          "delta_b_minus_a": -0.1,
+          "ci95": [
+            -0.25,
+            0.05
+          ],
+          "a1_b0": 7,
+          "a0_b1": 3,
+          "mcnemar_exact_p": 0.34375,
+          "mcnemar_chi2_cc": 0.9,
+          "mcnemar_chi2_p": 0.3427817111479114
+        },
+        "finretrieval": {
+          "n": 100,
+          "acc_a": 0.83,
+          "acc_b": 0.8,
+          "delta_b_minus_a": -0.03,
+          "ci95": [
+            -0.07,
+            0.0
+          ],
+          "a1_b0": 3,
+          "a0_b1": 0,
+          "mcnemar_exact_p": 0.25,
+          "mcnemar_chi2_cc": 1.3333,
+          "mcnemar_chi2_p": 0.24821307898992356
+        },
+        "finsearchcomp": {
+          "n": 50,
+          "acc_a": 0.56,
+          "acc_b": 0.54,
+          "delta_b_minus_a": -0.02,
+          "ci95": [
+            -0.14,
+            0.1
+          ],
+          "a1_b0": 5,
+          "a0_b1": 4,
+          "mcnemar_exact_p": 1.0,
+          "mcnemar_chi2_cc": 0.0,
+          "mcnemar_chi2_p": 1.0
+        }
+      }
+    },
+    {
+      "comparison": "Base 4B vs GLM-5.3-Flash",
+      "run_a": "qwen35_4b_base_v35_4bench",
+      "run_b": "glm53_flash_v35_N232",
+      "shared_benchmarks": [
+        "financebench",
+        "finagentbench",
+        "finretrieval",
+        "finsearchcomp"
+      ],
+      "n_paired": 232,
+      "micro_acc_a": 0.6207,
+      "micro_acc_b": 0.8276,
+      "micro_delta_b_minus_a": 0.2069,
+      "micro_ci95": [
+        0.1509,
+        0.2629
+      ],
+      "macro_delta_b_minus_a": 0.2042,
+      "macro_ci95": [
+        0.1463,
+        0.2648
+      ],
+      "discordant_a1_b0": 2,
+      "discordant_a0_b1": 50,
+      "mcnemar_exact_p": 6.123990203832363e-13,
+      "mcnemar_chi2_cc": 42.4808,
+      "mcnemar_chi2_p": 7.138060540993875e-11,
+      "per_benchmark": {
+        "financebench": {
+          "n": 42,
+          "acc_a": 0.7143,
+          "acc_b": 0.881,
+          "delta_b_minus_a": 0.1667,
+          "ci95": [
+            0.0476,
+            0.3095
+          ],
+          "a1_b0": 1,
+          "a0_b1": 8,
+          "mcnemar_exact_p": 0.0390625,
+          "mcnemar_chi2_cc": 4.0,
+          "mcnemar_chi2_p": 0.045500263896358396
+        },
+        "finagentbench": {
+          "n": 40,
+          "acc_a": 0.7,
+          "acc_b": 0.9,
+          "delta_b_minus_a": 0.2,
+          "ci95": [
+            0.075,
+            0.35
+          ],
+          "a1_b0": 1,
+          "a0_b1": 9,
+          "mcnemar_exact_p": 0.021484375,
+          "mcnemar_chi2_cc": 4.9,
+          "mcnemar_chi2_p": 0.02685669550752442
+        },
+        "finretrieval": {
+          "n": 100,
+          "acc_a": 0.66,
+          "acc_b": 0.87,
+          "delta_b_minus_a": 0.21,
+          "ci95": [
+            0.13,
+            0.29
+          ],
+          "a1_b0": 0,
+          "a0_b1": 21,
+          "mcnemar_exact_p": 9.5367431640625e-07,
+          "mcnemar_chi2_cc": 19.0476,
+          "mcnemar_chi2_p": 1.2749674921097067e-05
+        },
+        "finsearchcomp": {
+          "n": 50,
+          "acc_a": 0.4,
+          "acc_b": 0.64,
+          "delta_b_minus_a": 0.24,
+          "ci95": [
+            0.12,
+            0.36
+          ],
+          "a1_b0": 0,
+          "a0_b1": 12,
+          "mcnemar_exact_p": 0.00048828125,
+          "mcnemar_chi2_cc": 10.0833,
+          "mcnemar_chi2_p": 0.0014961642897455497
+        }
+      }
+    },
+    {
+      "comparison": "Base 4B vs SFT 4B",
+      "run_a": "qwen35_4b_base_v35_4bench",
+      "run_b": "qwen35_4b_sft_v1_N232",
+      "shared_benchmarks": [
+        "financebench",
+        "finagentbench",
+        "finretrieval",
+        "finsearchcomp"
+      ],
+      "n_paired": 232,
+      "micro_acc_a": 0.6207,
+      "micro_acc_b": 0.6552,
+      "micro_delta_b_minus_a": 0.0345,
+      "micro_ci95": [
+        -0.0259,
+        0.0948
+      ],
+      "macro_delta_b_minus_a": 0.0068,
+      "macro_ci95": [
+        -0.0564,
+        0.0713
+      ],
+      "discordant_a1_b0": 21,
+      "discordant_a0_b1": 29,
+      "mcnemar_exact_p": 0.3222363203575469,
+      "mcnemar_chi2_cc": 0.98,
+      "mcnemar_chi2_p": 0.32219880616258156,
+      "per_benchmark": {
+        "financebench": {
+          "n": 42,
+          "acc_a": 0.7143,
+          "acc_b": 0.6667,
+          "delta_b_minus_a": -0.0476,
+          "ci95": [
+            -0.1905,
+            0.0952
+          ],
+          "a1_b0": 6,
+          "a0_b1": 4,
+          "mcnemar_exact_p": 0.75390625,
+          "mcnemar_chi2_cc": 0.1,
+          "mcnemar_chi2_p": 0.7518296340458492
+        },
+        "finagentbench": {
+          "n": 40,
+          "acc_a": 0.7,
+          "acc_b": 0.625,
+          "delta_b_minus_a": -0.075,
+          "ci95": [
+            -0.225,
+            0.075
+          ],
+          "a1_b0": 7,
+          "a0_b1": 4,
+          "mcnemar_exact_p": 0.548828125,
+          "mcnemar_chi2_cc": 0.3636,
+          "mcnemar_chi2_p": 0.546493595406582
+        },
+        "finretrieval": {
+          "n": 100,
+          "acc_a": 0.66,
+          "acc_b": 0.77,
+          "delta_b_minus_a": 0.11,
+          "ci95": [
+            0.03,
+            0.2
+          ],
+          "a1_b0": 4,
+          "a0_b1": 15,
+          "mcnemar_exact_p": 0.0192108154296875,
+          "mcnemar_chi2_cc": 5.2632,
+          "mcnemar_chi2_p": 0.021781462791119494
+        },
+        "finsearchcomp": {
+          "n": 50,
+          "acc_a": 0.4,
+          "acc_b": 0.44,
+          "delta_b_minus_a": 0.04,
+          "ci95": [
+            -0.08,
+            0.16
+          ],
+          "a1_b0": 4,
+          "a0_b1": 6,
+          "mcnemar_exact_p": 0.75390625,
+          "mcnemar_chi2_cc": 0.1,
+          "mcnemar_chi2_p": 0.7518296340458492
+        }
+      }
+    },
+    {
+      "comparison": "Base 4B vs SFT+RL 4B",
+      "run_a": "qwen35_4b_base_v35_4bench",
+      "run_b": "qwen35_4b_sft_rl_v1_N232",
+      "shared_benchmarks": [
+        "financebench",
+        "finagentbench",
+        "finretrieval",
+        "finsearchcomp"
+      ],
+      "n_paired": 232,
+      "micro_acc_a": 0.6207,
+      "micro_acc_b": 0.6638,
+      "micro_delta_b_minus_a": 0.0431,
+      "micro_ci95": [
+        -0.0172,
+        0.1034
+      ],
+      "macro_delta_b_minus_a": 0.0212,
+      "macro_ci95": [
+        -0.0458,
+        0.0918
+      ],
+      "discordant_a1_b0": 21,
+      "discordant_a0_b1": 31,
+      "mcnemar_exact_p": 0.21160856876151612,
+      "mcnemar_chi2_cc": 1.5577,
+      "mcnemar_chi2_p": 0.21200343092282575,
+      "per_benchmark": {
+        "financebench": {
+          "n": 42,
+          "acc_a": 0.7143,
+          "acc_b": 0.619,
+          "delta_b_minus_a": -0.0952,
+          "ci95": [
+            -0.2619,
+            0.0714
+          ],
+          "a1_b0": 9,
+          "a0_b1": 5,
+          "mcnemar_exact_p": 0.4239501953125,
+          "mcnemar_chi2_cc": 0.6429,
+          "mcnemar_chi2_p": 0.4226780741706354
+        },
+        "finagentbench": {
+          "n": 40,
+          "acc_a": 0.7,
+          "acc_b": 0.75,
+          "delta_b_minus_a": 0.05,
+          "ci95": [
+            -0.1,
+            0.2
+          ],
+          "a1_b0": 4,
+          "a0_b1": 6,
+          "mcnemar_exact_p": 0.75390625,
+          "mcnemar_chi2_cc": 0.1,
+          "mcnemar_chi2_p": 0.7518296340458492
+        },
+        "finretrieval": {
+          "n": 100,
+          "acc_a": 0.66,
+          "acc_b": 0.77,
+          "delta_b_minus_a": 0.11,
+          "ci95": [
+            0.03,
+            0.19
+          ],
+          "a1_b0": 3,
+          "a0_b1": 14,
+          "mcnemar_exact_p": 0.012725830078125,
+          "mcnemar_chi2_cc": 5.8824,
+          "mcnemar_chi2_p": 0.015293371030198946
+        },
+        "finsearchcomp": {
+          "n": 50,
+          "acc_a": 0.4,
+          "acc_b": 0.42,
+          "delta_b_minus_a": 0.02,
+          "ci95": [
+            -0.1,
+            0.16
+          ],
+          "a1_b0": 5,
+          "a0_b1": 6,
+          "mcnemar_exact_p": 1.0,
+          "mcnemar_chi2_cc": 0.0,
+          "mcnemar_chi2_p": 1.0
+        }
+      }
+    },
+    {
+      "comparison": "SFT 4B vs SFT+RL 4B",
+      "run_a": "qwen35_4b_sft_v1_N232",
+      "run_b": "qwen35_4b_sft_rl_v1_N232",
+      "shared_benchmarks": [
+        "financebench",
+        "finagentbench",
+        "finretrieval",
+        "finsearchcomp"
+      ],
+      "n_paired": 232,
+      "micro_acc_a": 0.6552,
+      "micro_acc_b": 0.6638,
+      "micro_delta_b_minus_a": 0.0086,
+      "micro_ci95": [
+        -0.0431,
+        0.0603
+      ],
+      "macro_delta_b_minus_a": 0.0143,
+      "macro_ci95": [
+        -0.0454,
+        0.0757
+      ],
+      "discordant_a1_b0": 17,
+      "discordant_a0_b1": 19,
+      "mcnemar_exact_p": 0.8679394004284404,
+      "mcnemar_chi2_cc": 0.0278,
+      "mcnemar_chi2_p": 0.8676323347781927,
+      "per_benchmark": {
+        "financebench": {
+          "n": 42,
+          "acc_a": 0.6667,
+          "acc_b": 0.619,
+          "delta_b_minus_a": -0.0476,
+          "ci95": [
+            -0.1905,
+            0.0952
+          ],
+          "a1_b0": 6,
+          "a0_b1": 4,
+          "mcnemar_exact_p": 0.75390625,
+          "mcnemar_chi2_cc": 0.1,
+          "mcnemar_chi2_p": 0.7518296340458492
+        },
+        "finagentbench": {
+          "n": 40,
+          "acc_a": 0.625,
+          "acc_b": 0.75,
+          "delta_b_minus_a": 0.125,
+          "ci95": [
+            0.0,
+            0.275
+          ],
+          "a1_b0": 2,
+          "a0_b1": 7,
+          "mcnemar_exact_p": 0.1796875,
+          "mcnemar_chi2_cc": 1.7778,
+          "mcnemar_chi2_p": 0.18242243945173575
+        },
+        "finretrieval": {
+          "n": 100,
+          "acc_a": 0.77,
+          "acc_b": 0.77,
+          "delta_b_minus_a": 0.0,
+          "ci95": [
+            -0.06,
+            0.05
+          ],
+          "a1_b0": 4,
+          "a0_b1": 4,
+          "mcnemar_exact_p": 1.0,
+          "mcnemar_chi2_cc": 0.0,
+          "mcnemar_chi2_p": 1.0
+        },
+        "finsearchcomp": {
+          "n": 50,
+          "acc_a": 0.44,
+          "acc_b": 0.42,
+          "delta_b_minus_a": -0.02,
+          "ci95": [
+            -0.14,
+            0.1
+          ],
+          "a1_b0": 5,
+          "a0_b1": 4,
+          "mcnemar_exact_p": 1.0,
+          "mcnemar_chi2_cc": 0.0,
+          "mcnemar_chi2_p": 1.0
+        }
+      }
+    },
+    {
+      "comparison": "SFT+RL 4B vs RL-Only 4B",
+      "run_a": "qwen35_4b_sft_rl_v1_N232",
+      "run_b": "qwen35_4b_rl_only_v1_N232",
+      "shared_benchmarks": [
+        "financebench",
+        "finagentbench",
+        "finretrieval",
+        "finsearchcomp"
+      ],
+      "n_paired": 232,
+      "micro_acc_a": 0.6638,
+      "micro_acc_b": 0.6853,
+      "micro_delta_b_minus_a": 0.0216,
+      "micro_ci95": [
+        -0.0345,
+        0.0776
+      ],
+      "macro_delta_b_minus_a": 0.0398,
+      "macro_ci95": [
+        -0.0294,
+        0.1076
+      ],
+      "discordant_a1_b0": 20,
+      "discordant_a0_b1": 25,
+      "mcnemar_exact_p": 0.5514843298025198,
+      "mcnemar_chi2_cc": 0.3556,
+      "mcnemar_chi2_p": 0.5509849875850936,
+      "per_benchmark": {
+        "financebench": {
+          "n": 42,
+          "acc_a": 0.619,
+          "acc_b": 0.7381,
+          "delta_b_minus_a": 0.119,
+          "ci95": [
+            -0.0476,
+            0.2857
+          ],
+          "a1_b0": 5,
+          "a0_b1": 10,
+          "mcnemar_exact_p": 0.3017578125,
+          "mcnemar_chi2_cc": 1.0667,
+          "mcnemar_chi2_p": 0.30169958247834794
+        },
+        "finagentbench": {
+          "n": 40,
+          "acc_a": 0.75,
+          "acc_b": 0.75,
+          "delta_b_minus_a": 0.0,
+          "ci95": [
+            -0.15,
+            0.15
+          ],
+          "a1_b0": 5,
+          "a0_b1": 5,
+          "mcnemar_exact_p": 1.0,
+          "mcnemar_chi2_cc": 0.0,
+          "mcnemar_chi2_p": 1.0
+        },
+        "finretrieval": {
+          "n": 100,
+          "acc_a": 0.77,
+          "acc_b": 0.73,
+          "delta_b_minus_a": -0.04,
+          "ci95": [
+            -0.1,
+            0.02
+          ],
+          "a1_b0": 7,
+          "a0_b1": 3,
+          "mcnemar_exact_p": 0.34375,
+          "mcnemar_chi2_cc": 0.9,
+          "mcnemar_chi2_p": 0.3427817111479114
+        },
+        "finsearchcomp": {
+          "n": 50,
+          "acc_a": 0.42,
+          "acc_b": 0.5,
+          "delta_b_minus_a": 0.08,
+          "ci95": [
+            -0.04,
+            0.2
+          ],
+          "a1_b0": 3,
+          "a0_b1": 7,
+          "mcnemar_exact_p": 0.34375,
+          "mcnemar_chi2_cc": 0.9,
+          "mcnemar_chi2_p": 0.3427817111479114
+        }
+      }
+    }
+  ]
+}

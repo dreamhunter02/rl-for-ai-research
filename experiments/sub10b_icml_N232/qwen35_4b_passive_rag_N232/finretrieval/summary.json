@@ -1,0 +1,12 @@
+{
+  "n": 100,
+  "accuracy": 0.56,
+  "correct": 56,
+  "mean_E": 0.68,
+  "E_full_rate": 0.66,
+  "ticker_hit_rate": 0.74,
+  "value_hit_rate": 0.68,
+  "mean_reward": 0.582,
+  "finish_rate": 1.0,
+  "mean_tool_calls": 0.0
+}

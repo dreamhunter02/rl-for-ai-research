@@ -1,0 +1,18 @@
+{
+  "total_n": 50,
+  "macro_accuracy": 0.54,
+  "macro_reward": 0.552,
+  "macro_finish_rate": 0.78,
+  "per_benchmark": {
+    "finsearchcomp": {
+      "n": 50,
+      "accuracy": 0.54,
+      "correct": 27,
+      "finish_rate": 0.78,
+      "mean_reward": 0.552,
+      "mean_tool_calls": 16.58
+    }
+  },
+  "model": "vineethkalluru/run-4a4ce00a9e704e8688c7f7e1ea1e1267/fsc-mg-v4-step-5-2be6c663",
+  "temperature": 0.0
+}

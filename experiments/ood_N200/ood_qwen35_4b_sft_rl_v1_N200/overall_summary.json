@@ -1,0 +1,41 @@
+{
+  "model": "qwen35_4b_sft_rl_v1",
+  "mode": "v35",
+  "base_url": "http://100.120.36.51:8000/v1",
+  "temperature": 0.0,
+  "max_tokens": 3072,
+  "benchmarks": {
+    "docfinqa": {
+      "n": 100,
+      "correct": 47,
+      "accuracy": 0.47,
+      "recall_E": 0.89,
+      "finish_rate": 0.85,
+      "mean_tool_calls": 11.76,
+      "mean_wall_s": 391.63,
+      "terminations": {
+        "finish": 85,
+        "tool_call_limit": 15
+      },
+      "det_num_correct": 46,
+      "det_num_accuracy": 0.46
+    },
+    "finder": {
+      "n": 100,
+      "correct": 12,
+      "accuracy": 0.12,
+      "recall_E": 0.555,
+      "finish_rate": 0.74,
+      "mean_tool_calls": 12.22,
+      "mean_wall_s": 484.08,
+      "terminations": {
+        "generation_token_limit": 23,
+        "finish": 74,
+        "tool_call_limit": 3
+      }
+    }
+  },
+  "macro_accuracy": 0.295,
+  "macro_recall_E": 0.7225,
+  "macro_finish_rate": 0.795
+}

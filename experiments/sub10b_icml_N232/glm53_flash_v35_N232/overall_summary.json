@@ -1,0 +1,75 @@
+{
+  "model": "nvidia/zai-org/glm-5.3-flash",
+  "base_url": "https://inference-api.nvidia.com/v1",
+  "temperature": 0.0,
+  "temperature_omitted_by_provider": false,
+  "max_tokens": 4096,
+  "harness_mode": "v35",
+  "icml_eval": true,
+  "benchmarks": {
+    "financebench": {
+      "n": 42,
+      "scored": 42,
+      "unresolved": 0,
+      "accepted_finishes": 41,
+      "finish_rate": 0.9762,
+      "mean_reward": 0.9106,
+      "mean_E": 0.9762,
+      "mean_G": 0.952,
+      "mean_A": 0.881,
+      "mean_B": 0.8571,
+      "accuracy_A1": 0.881,
+      "grounded_accuracy": 0.8095,
+      "mean_tool_calls": 5.55,
+      "mean_turns": 4.45,
+      "mean_wall_s": 22.33,
+      "terminations": {
+        "finish": 41,
+        "tool_call_limit": 1
+      },
+      "mean_prompt_tokens": 18813.5,
+      "mean_completion_tokens": 752.2,
+      "mean_total_tokens": 19565.7,
+      "acc_given_finish": 0.9024
+    },
+    "finagentbench": {
+      "n": 40,
+      "accuracy": 0.9,
+      "correct": 36,
+      "finish_rate": 1.0,
+      "mean_reward": 0.905,
+      "mean_tool_calls": 5.85,
+      "mean_prompt_tokens": 15220.5,
+      "mean_completion_tokens": 714.4,
+      "mean_total_tokens": 15934.8,
+      "mean_wall_s": 22.95,
+      "acc_given_finish": 0.9
+    },
+    "finretrieval": {
+      "n": 100,
+      "accuracy": 0.87,
+      "correct": 87,
+      "finish_rate": 0.99,
+      "mean_reward": 0.876,
+      "mean_tool_calls": 5.44,
+      "mean_prompt_tokens": 8670.4,
+      "mean_completion_tokens": 596.4,
+      "mean_total_tokens": 9266.8,
+      "mean_wall_s": 17.07,
+      "acc_given_finish": 0.8788
+    },
+    "finsearchcomp": {
+      "n": 50,
+      "accuracy": 0.64,
+      "correct": 32,
+      "finish_rate": 0.92,
+      "mean_reward": 0.654,
+      "mean_tool_calls": 4.64,
+      "mean_prompt_tokens": 13271.5,
+      "mean_completion_tokens": 1042.6,
+      "mean_total_tokens": 14314.1,
+      "mean_wall_s": 19.69,
+      "acc_given_finish": 0.6957
+    }
+  }
+}

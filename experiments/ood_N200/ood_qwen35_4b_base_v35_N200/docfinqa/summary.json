@@ -1,0 +1,16 @@
+{
+  "n": 100,
+  "correct": 38,
+  "accuracy": 0.38,
+  "recall_E": 0.8833,
+  "finish_rate": 0.71,
+  "mean_tool_calls": 7.62,
+  "mean_wall_s": 212.48,
+  "terminations": {
+    "finish": 71,
+    "generation_token_limit": 6,
+    "tool_call_limit": 23
+  },
+  "det_num_correct": 38,
+  "det_num_accuracy": 0.38
+}

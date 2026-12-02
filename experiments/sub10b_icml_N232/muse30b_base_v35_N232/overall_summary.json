@@ -1,0 +1,63 @@
+{
+  "model": "accounts/fireworks/models/muse-glimmer-30b",
+  "checkpoint_map": {
+    "financebench": "accounts/fireworks/models/muse-glimmer-30b",
+    "finagentbench": "accounts/fireworks/models/muse-glimmer-30b",
+    "finretrieval": "accounts/fireworks/models/muse-glimmer-30b",
+    "finsearchcomp": "accounts/fireworks/models/muse-glimmer-30b"
+  },
+  "temperature": 0.0,
+  "max_tokens": 3072,
+  "harness_mode": "v35",
+  "manifest": "data/multibench/icml_eval_manifest.json",
+  "benchmarks": {
+    "financebench": {
+      "n": 42,
+      "scored": 41,
+      "unresolved": 1,
+      "accepted_finishes": 39,
+      "finish_rate": 0.9286,
+      "mean_reward": 0.8516,
+      "mean_E": 0.9634,
+      "mean_G": 0.8341,
+      "mean_A": 0.8537,
+      "mean_B": 0.7317,
+      "accuracy_A1": 0.8537,
+      "grounded_accuracy": 0.7073,
+      "mean_tool_calls": 8.19,
+      "mean_turns": 8.02,
+      "mean_wall_s": 89.63,
+      "terminations": {
+        "finish": 39,
+        "tool_call_limit": 2,
+        "generation_token_limit": 1
+      },
+      "model": "accounts/fireworks/models/muse-glimmer-30b",
+      "temperature": 0.0
+    },
+    "finagentbench": {
+      "n": 40,
+      "accuracy": 0.775,
+      "correct": 31,
+      "finish_rate": 1.0,
+      "mean_reward": 0.7863,
+      "mean_tool_calls": 11.28
+    },
+    "finretrieval": {
+      "n": 100,
+      "accuracy": 0.83,
+      "correct": 83,
+      "finish_rate": 0.98,
+      "mean_reward": 0.8375,
+      "mean_tool_calls": 8.08
+    },
+    "finsearchcomp": {
+      "n": 50,
+      "accuracy": 0.56,
+      "correct": 28,
+      "finish_rate": 0.88,
+      "mean_reward": 0.576,
+      "mean_tool_calls": 15.26
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "model": "muse-glimmer-30b-grpo-best",
+  "checkpoint_map": {
+    "financebench": "vineethkalluru/run-c60bd4380a564247bdfec1c22c1acc3a/mb-mg-v2-step-6-8712aaa3",
+    "finagentbench": "vineethkalluru/run-834107e63c4e4abe8946eede2d38d56c/mb-mg-v3-step-8-4febc526",
+    "finretrieval": "vineethkalluru/run-834107e63c4e4abe8946eede2d38d56c/mb-mg-v3-step-8-4febc526",
+    "finsearchcomp": "vineethkalluru/run-4a4ce00a9e704e8688c7f7e1ea1e1267/fsc-mg-v4-step-5-2be6c663"
+  },
+  "temperature": 0.0,
+  "max_tokens": 3072,
+  "harness_mode": "v35",
+  "manifest": "data/multibench/icml_eval_manifest.json",
+  "benchmarks": {
+    "financebench": {
+      "n": 42,
+      "scored": 41,
+      "unresolved": 1,
+      "accepted_finishes": 34,
+      "finish_rate": 0.8095,
+      "mean_reward": 0.8098,
+      "mean_E": 0.9756,
+      "mean_G": 0.7927,
+      "mean_A": 0.8049,
+      "mean_B": 0.6829,
+      "accuracy_A1": 0.8049,
+      "grounded_accuracy": 0.7805,
+      "mean_tool_calls": 10.71,
+      "mean_turns": 10.55,
+      "mean_wall_s": 156.53,
+      "terminations": {
+        "finish": 34,
+        "tool_call_limit": 8
+      },
+      "model": "vineethkalluru/run-c60bd4380a564247bdfec1c22c1acc3a/mb-mg-v2-step-6-8712aaa3",
+      "temperature": 0.0
+    },
+    "finagentbench": {
+      "n": 40,
+      "accuracy": 0.675,
+      "correct": 27,
+      "finish_rate": 0.775,
+      "mean_reward": 0.68,
+      "mean_tool_calls": 12.88
+    },
+    "finretrieval": {
+      "n": 100,
+      "accuracy": 0.8,
+      "correct": 80,
+      "finish_rate": 0.95,
+      "mean_reward": 0.8075,
+      "mean_tool_calls": 8.11
+    },
+    "finsearchcomp": {
+      "n": 50,
+      "accuracy": 0.54,
+      "correct": 27,
+      "finish_rate": 0.78,
+      "mean_reward": 0.552,
+      "mean_tool_calls": 16.58
+    }
+  }
+}

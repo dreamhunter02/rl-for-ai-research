@@ -1,0 +1,41 @@
+{
+  "model": "Qwen/Qwen3.5-4B",
+  "mode": "passive_rag",
+  "base_url": "http://100.120.36.51:8000/v1",
+  "temperature": 0.0,
+  "max_tokens": 3072,
+  "benchmarks": {
+    "docfinqa": {
+      "n": 100,
+      "correct": 21,
+      "accuracy": 0.21,
+      "recall_E": 0.9117,
+      "finish_rate": 0.29,
+      "mean_tool_calls": 0.0,
+      "mean_wall_s": 204.64,
+      "terminations": {
+        "error": 25,
+        "finish": 29,
+        "generation_token_limit": 46
+      },
+      "det_num_correct": 19,
+      "det_num_accuracy": 0.19
+    },
+    "finder": {
+      "n": 100,
+      "correct": 3,
+      "accuracy": 0.03,
+      "recall_E": 0.5,
+      "finish_rate": 0.06,
+      "mean_tool_calls": 0.0,
+      "mean_wall_s": 188.7,
+      "terminations": {
+        "generation_token_limit": 94,
+        "finish": 6
+      }
+    }
+  },
+  "macro_accuracy": 0.12,
+  "macro_recall_E": 0.7058,
+  "macro_finish_rate": 0.175
+}

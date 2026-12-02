@@ -1,0 +1,59 @@
+{
+  "model": "Qwen/Qwen3.5-4B",
+  "base_url": "http://127.0.0.1:8010/v1",
+  "mode": "passive_dense_rag_rerank",
+  "embed_model": "nvidia/qwen/qwen3-embedding-8b",
+  "rerank_model": "nvidia/qwen/qwen3-reranker-8b",
+  "top_k_dense": 40,
+  "top_k_rerank": 8,
+  "chunk_chars": 2400,
+  "chunk_overlap": 300,
+  "temperature": 0.0,
+  "benchmarks": {
+    "financebench": {
+      "n": 42,
+      "scored": 42,
+      "unresolved": 0,
+      "accepted_finishes": 42,
+      "finish_rate": 1.0,
+      "mean_reward": 0.4714,
+      "mean_E": 0.7619,
+      "mean_G": 0.0,
+      "mean_A": 0.5238,
+      "mean_B": 0.4762,
+      "accuracy_A1": 0.5238,
+      "grounded_accuracy": 0.0,
+      "mean_tool_calls": 0.0,
+      "mean_turns": 1.0,
+      "mean_wall_s": 130.53,
+      "terminations": {
+        "finish": 42
+      },
+      "doc_hit_rate": 1.0
+    },
+    "finagentbench": {
+      "n": 40,
+      "accuracy": 0.725,
+      "correct": 29,
+      "mean_E": 0.4875,
+      "E_full_rate": 0.45,
+      "ticker_hit_rate": 1.0,
+      "value_hit_rate": 0.15,
+      "mean_reward": 0.7388,
+      "finish_rate": 1.0,
+      "mean_tool_calls": 0.0
+    },
+    "finretrieval": {
+      "n": 100,
+      "accuracy": 0.56,
+      "correct": 56,
+      "mean_E": 0.68,
+      "E_full_rate": 0.66,
+      "ticker_hit_rate": 0.74,
+      "value_hit_rate": 0.68,
+      "mean_reward": 0.582,
+      "finish_rate": 1.0,
+      "mean_tool_calls": 0.0
+    }
+  }
+}

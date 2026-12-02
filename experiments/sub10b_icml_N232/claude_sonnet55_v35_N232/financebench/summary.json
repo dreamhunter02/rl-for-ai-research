@@ -1,0 +1,25 @@
+{
+  "n": 42,
+  "scored": 42,
+  "unresolved": 0,
+  "accepted_finishes": 34,
+  "finish_rate": 0.8095,
+  "mean_reward": 0.7525,
+  "mean_E": 0.9524,
+  "mean_G": 0.7388,
+  "mean_A": 0.7143,
+  "mean_B": 0.6667,
+  "accuracy_A1": 0.7143,
+  "grounded_accuracy": 0.5952,
+  "mean_tool_calls": 3.76,
+  "mean_turns": 3.43,
+  "mean_wall_s": 12.25,
+  "terminations": {
+    "assistant_without_finish": 8,
+    "finish": 34
+  },
+  "mean_prompt_tokens": 19206.3,
+  "mean_completion_tokens": 683.5,
+  "mean_total_tokens": 19889.8,
+  "acc_given_finish": 0.8824
+}

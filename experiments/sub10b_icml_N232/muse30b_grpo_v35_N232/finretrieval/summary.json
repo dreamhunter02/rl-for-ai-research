@@ -1,0 +1,18 @@
+{
+  "total_n": 100,
+  "macro_accuracy": 0.8,
+  "macro_reward": 0.8075,
+  "macro_finish_rate": 0.95,
+  "per_benchmark": {
+    "finretrieval": {
+      "n": 100,
+      "accuracy": 0.8,
+      "correct": 80,
+      "finish_rate": 0.95,
+      "mean_reward": 0.8075,
+      "mean_tool_calls": 8.11
+    }
+  },
+  "model": "vineethkalluru/run-834107e63c4e4abe8946eede2d38d56c/mb-mg-v3-step-8-4febc526",
+  "temperature": 0.0
+}

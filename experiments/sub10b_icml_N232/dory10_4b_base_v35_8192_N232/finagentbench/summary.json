@@ -1,0 +1,16 @@
+{
+  "total_n": 40,
+  "macro_accuracy": 0.375,
+  "macro_reward": 0.3775,
+  "macro_finish_rate": 0.425,
+  "per_benchmark": {
+    "finagentbench": {
+      "n": 40,
+      "accuracy": 0.375,
+      "correct": 15,
+      "finish_rate": 0.425,
+      "mean_reward": 0.3775,
+      "mean_tool_calls": 6.53
+    }
+  }
+}

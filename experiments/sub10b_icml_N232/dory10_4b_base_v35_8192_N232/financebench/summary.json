@@ -1,0 +1,22 @@
+{
+  "n": 42,
+  "scored": 41,
+  "unresolved": 1,
+  "accepted_finishes": 10,
+  "finish_rate": 0.2381,
+  "mean_reward": 0.3359,
+  "mean_E": 0.9024,
+  "mean_G": 0.2285,
+  "mean_A": 0.2439,
+  "mean_B": 0.2195,
+  "accuracy_A1": 0.2439,
+  "grounded_accuracy": 0.1707,
+  "mean_tool_calls": 4.67,
+  "mean_turns": 4.93,
+  "mean_wall_s": 541.14,
+  "terminations": {
+    "assistant_without_finish": 22,
+    "error": 10,
+    "finish": 10
+  }
+}

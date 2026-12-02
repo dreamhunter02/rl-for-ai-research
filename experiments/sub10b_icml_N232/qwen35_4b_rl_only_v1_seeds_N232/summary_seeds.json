@@ -1,0 +1,280 @@
+{
+  "model": "qwen35_4b_rl_only_v1",
+  "temperature": 0.6,
+  "seeds": [
+    101,
+    202,
+    303
+  ],
+  "macro_acc": {
+    "mean": 0.6499,
+    "std": 0.0254,
+    "values": [
+      0.6317,
+      0.639,
+      0.6789
+    ]
+  },
+  "macro_finish_rate": {
+    "mean": 0.9114,
+    "std": 0.0248,
+    "values": [
+      0.8849,
+      0.9153,
+      0.934
+    ]
+  },
+  "per_benchmark_acc": {
+    "financebench": {
+      "mean": 0.7344,
+      "std": 0.0599,
+      "values": [
+        0.6667,
+        0.7561,
+        0.7805
+      ]
+    },
+    "finagentbench": {
+      "mean": 0.6917,
+      "std": 0.0144,
+      "values": [
+        0.7,
+        0.7,
+        0.675
+      ]
+    },
+    "finretrieval": {
+      "mean": 0.7467,
+      "std": 0.0416,
+      "values": [
+        0.76,
+        0.7,
+        0.78
+      ]
+    },
+    "finsearchcomp": {
+      "mean": 0.4267,
+      "std": 0.0462,
+      "values": [
+        0.4,
+        0.4,
+        0.48
+      ]
+    }
+  },
+  "per_benchmark_finish_rate": {
+    "financebench": {
+      "mean": 0.8572,
+      "std": 0.0413,
+      "values": [
+        0.8095,
+        0.881,
+        0.881
+      ]
+    },
+    "finagentbench": {
+      "mean": 0.9917,
+      "std": 0.0144,
+      "values": [
+        1.0,
+        1.0,
+        0.975
+      ]
+    },
+    "finretrieval": {
+      "mean": 0.9567,
+      "std": 0.0321,
+      "values": [
+        0.97,
+        0.92,
+        0.98
+      ]
+    },
+    "finsearchcomp": {
+      "mean": 0.84,
+      "std": 0.0721,
+      "values": [
+        0.76,
+        0.86,
+        0.9
+      ]
+    }
+  },
+  "financebench_grounded_acc": {
+    "mean": 0.6291,
+    "std": 0.0259,
+    "values": [
+      0.619,
+      0.6098,
+      0.6585
+    ]
+  },
+  "financebench_mean_E": {
+    "mean": 0.9277,
+    "std": 0.0353,
+    "values": [
+      0.8929,
+      0.9268,
+      0.9634
+    ]
+  },
+  "per_seed": {
+    "seed_101": {
+      "macro_acc": 0.6317,
+      "macro_finish_rate": 0.8849,
+      "benchmarks": {
+        "financebench": {
+          "n": 42,
+          "scored": 42,
+          "unresolved": 0,
+          "accepted_finishes": 34,
+          "finish_rate": 0.8095,
+          "mean_reward": 0.7109,
+          "mean_E": 0.8929,
+          "mean_G": 0.7359,
+          "mean_A": 0.6667,
+          "mean_B": 0.5952,
+          "accuracy_A1": 0.6667,
+          "grounded_accuracy": 0.619,
+          "mean_tool_calls": 7.29,
+          "mean_turns": 7.5,
+          "mean_wall_s": 175.43,
+          "terminations": {
+            "finish": 34,
+            "tool_call_limit": 8
+          }
+        },
+        "finagentbench": {
+          "n": 40,
+          "accuracy": 0.7,
+          "correct": 28,
+          "finish_rate": 1.0,
+          "mean_reward": 0.715,
+          "mean_tool_calls": 7.28
+        },
+        "finretrieval": {
+          "n": 100,
+          "accuracy": 0.76,
+          "correct": 76,
+          "finish_rate": 0.97,
+          "mean_reward": 0.7705,
+          "mean_tool_calls": 6.0
+        },
+        "finsearchcomp": {
+          "n": 50,
+          "accuracy": 0.4,
+          "correct": 20,
+          "finish_rate": 0.76,
+          "mean_reward": 0.418,
+          "mean_tool_calls": 7.96
+        }
+      }
+    },
+    "seed_202": {
+      "macro_acc": 0.639,
+      "macro_finish_rate": 0.9153,
+      "benchmarks": {
+        "financebench": {
+          "n": 42,
+          "scored": 41,
+          "unresolved": 1,
+          "accepted_finishes": 37,
+          "finish_rate": 0.881,
+          "mean_reward": 0.7807,
+          "mean_E": 0.9268,
+          "mean_G": 0.7937,
+          "mean_A": 0.7561,
+          "mean_B": 0.6585,
+          "accuracy_A1": 0.7561,
+          "grounded_accuracy": 0.6098,
+          "mean_tool_calls": 6.9,
+          "mean_turns": 7.12,
+          "mean_wall_s": 172.75,
+          "terminations": {
+            "assistant_without_finish": 1,
+            "finish": 37,
+            "tool_call_limit": 2,
+            "generation_token_limit": 2
+          }
+        },
+        "finagentbench": {
+          "n": 40,
+          "accuracy": 0.7,
+          "correct": 28,
+          "finish_rate": 1.0,
+          "mean_reward": 0.715,
+          "mean_tool_calls": 7.92
+        },
+        "finretrieval": {
+          "n": 100,
+          "accuracy": 0.7,
+          "correct": 70,
+          "finish_rate": 0.92,
+          "mean_reward": 0.711,
+          "mean_tool_calls": 6.0
+        },
+        "finsearchcomp": {
+          "n": 50,
+          "accuracy": 0.4,
+          "correct": 20,
+          "finish_rate": 0.86,
+          "mean_reward": 0.423,
+          "mean_tool_calls": 7.08
+        }
+      }
+    },
+    "seed_303": {
+      "macro_acc": 0.6789,
+      "macro_finish_rate": 0.934,
+      "benchmarks": {
+        "financebench": {
+          "n": 42,
+          "scored": 41,
+          "unresolved": 1,
+          "accepted_finishes": 37,
+          "finish_rate": 0.881,
+          "mean_reward": 0.7945,
+          "mean_E": 0.9634,
+          "mean_G": 0.8168,
+          "mean_A": 0.7805,
+          "mean_B": 0.6098,
+          "accuracy_A1": 0.7805,
+          "grounded_accuracy": 0.6585,
+          "mean_tool_calls": 6.19,
+          "mean_turns": 6.26,
+          "mean_wall_s": 149.34,
+          "terminations": {
+            "finish": 37,
+            "assistant_without_finish": 2,
+            "tool_call_limit": 2,
+            "generation_token_limit": 1
+          }
+        },
+        "finagentbench": {
+          "n": 40,
+          "accuracy": 0.675,
+          "correct": 27,
+          "finish_rate": 0.975,
+          "mean_reward": 0.69,
+          "mean_tool_calls": 8.55
+        },
+        "finretrieval": {
+          "n": 100,
+          "accuracy": 0.78,
+          "correct": 78,
+          "finish_rate": 0.98,
+          "mean_reward": 0.79,
+          "mean_tool_calls": 5.77
+        },
+        "finsearchcomp": {
+          "n": 50,
+          "accuracy": 0.48,
+          "correct": 24,
+          "finish_rate": 0.9,
+          "mean_reward": 0.501,
+          "mean_tool_calls": 6.98
+        }
+      }
+    }
+  }
+}
