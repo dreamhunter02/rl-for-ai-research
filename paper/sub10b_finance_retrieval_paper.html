@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Exploring the Agentic Retrieval Capabilities of Sub-10B Parameter Models via Harness Engineering</title>
+<style>
+  :root {
+    --ink: #1a1d21;
+    --muted: #4b5563;
+    --border: #d1d5db;
+    --bg: #ffffff;
+    --paper-bg: #f8fafc;
+    --accent: #1d4ed8;
+    --accent-soft: #eff6ff;
+    --teal: #0f766e;
+    --amber: #b45309;
+    --crimson: #b91c1c;
+    --table-stripe: #f9fafb;
+    --code-bg: #f3f4f6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 2rem 1rem 4rem;
+    background: var(--paper-bg);
+    color: var(--ink);
+    font-family: "Georgia", "Times New Roman", "Liberation Serif", serif;
+    font-size: 10.5pt;
+    line-height: 1.58;
+  }
+  .paper {
+    max-width: 980px;
+    margin: 0 auto;
+    background: var(--bg);
+    padding: 3rem 3.5rem;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
+    border-radius: 4px;
+  }
+  header.title-block {
+    text-align: center;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 1.5rem;
+    margin-bottom: 1.8rem;
+  }
+  .venue-badge {
+    display: inline-block;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid #bfdbfe;
+    padding: 0.22rem 0.7rem;
+    border-radius: 999px;
+    margin-bottom: 0.85rem;
+  }
+  h1.paper-title {
+    font-size: 1.82rem;
+    line-height: 1.24;
+    margin: 0 0 0.55rem;
+    font-weight: 700;
+    color: #0f172a;
+  }
+  .paper-subtitle {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 0.96rem;
+    font-weight: 500;
+    color: #334155;
+    margin: 0 0 0.8rem;
+  }
+  .authors {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-bottom: 0.35rem;
+  }
+  .meta-line {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 0.79rem;
+    color: #6b7280;
+  }
+  .abstract {
+    background: #f8fafc;
+    border-left: 4px solid var(--accent);
+    padding: 1.15rem 1.4rem;
+    margin: 0 0 1.8rem;
+    border-radius: 0 4px 4px 0;
+  }
+  .abstract h2 {
+    margin: 0 0 0.5rem;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--accent);
+    border: none;
+    padding: 0;
+  }
+  .abstract p { margin: 0; text-align: justify; }
+  h2 {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 2.15rem 0 0.75rem;
+    padding-bottom: 0.3rem;
+    border-bottom: 1px solid #e5e7eb;
+  }
+  h3 {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 1.0rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 1.4rem 0 0.5rem;
+  }
+  p { margin: 0 0 0.85rem; text-align: justify; }
+  ul, ol { margin: 0.3rem 0 1rem 1.35rem; padding: 0; }
+  li { margin-bottom: 0.44rem; text-align: justify; }
+  code {
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 0.85em;
+    background: var(--code-bg);
+    padding: 0.1em 0.35em;
+    border-radius: 3px;
+  }
+  .callout {
+    background: #fefce8;
+    border: 1px solid #fde68a;
+    border-left: 4px solid var(--amber);
+    padding: 0.9rem 1.15rem;
+    margin: 1.2rem 0;
+    border-radius: 0 4px 4px 0;
+    font-size: 0.95rem;
+  }
+  .callout.teal {
+    background: #f0fdfa;
+    border-color: #99f6e4;
+    border-left-color: var(--teal);
+  }
+  .callout.blue {
+    background: #eff6ff;
+    border-color: #bfdbfe;
+    border-left-color: var(--accent);
+  }
+  .equation {
+    font-family: "Georgia", "Times New Roman", serif;
+    font-style: italic;
+    text-align: center;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 0.7rem 1rem;
+    margin: 1rem 0;
+    border-radius: 4px;
+    font-size: 1.02rem;
+  }
+  .table-wrap {
+    margin: 1.35rem 0 1.65rem;
+  }
+  .table-caption {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 0.85rem;
+    color: #334155;
+    margin-bottom: 0.45rem;
+    line-height: 1.4;
+  }
+  .table-scroll {
+    overflow: auto;
+    max-inline-size: 100%;
+    container-type: inline-size;
+    border-bottom: 1.5px solid #64748b;
+  }
+  .table-scroll:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 0.77rem;
+    line-height: 1.35;
+  }
+  thead th {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+    background: #f1f5f9;
+    color: #0f172a;
+    font-weight: 700;
+    text-align: right;
+    padding: 0.48rem 0.5rem;
+    border-top: 2px solid #0f172a;
+    border-bottom: 1.5px solid #64748b;
+    white-space: nowrap;
+  }
+  thead th:first-child {
+    text-align: left;
+    inset-inline-start: 0;
+    z-index: 3;
+    border-right: 1px solid #cbd5e1;
+  }
+  tbody th[scope="row"] {
+    position: sticky;
+    inset-inline-start: 0;
+    z-index: 1;
+    background: #ffffff;
+    font-weight: 500;
+    text-align: left;
+    padding: 0.42rem 0.55rem 0.42rem 0.45rem;
+    border-bottom: 1px solid #e2e8f0;
+    border-right: 1px solid #e2e8f0;
+    min-width: 170px;
+  }
+  tbody td {
+    padding: 0.42rem 0.5rem;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: right;
+    white-space: nowrap;
+  }
+  tbody tr:nth-child(even) { background: var(--table-stripe); }
+  tbody tr:nth-child(even) th[scope="row"] { background: var(--table-stripe); }
+  tbody tr.highlight {
+    background: #eff6ff;
+    font-weight: 600;
+  }
+  tbody tr.highlight th[scope="row"] {
+    background: #eff6ff;
+    font-weight: 700;
+  }
+  tbody tr.pending-row {
+    background: #fafafa;
+    color: #475569;
+    font-style: italic;
+  }
+  tbody tr.pending-row th[scope="row"] {
+    background: #fafafa;
+    color: #334155;
+    font-style: italic;
+  }
+  tbody tr.section-sep th[scope="row"],
+  tbody tr.section-sep td {
+    border-top: 1.5px solid #94a3b8;
+  }
+  .pending-pill {
+    display: inline-block;
+    font-style: normal;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #92400e;
+    background: #fef3c7;
+    border: 1px solid #fcd34d;
+    border-radius: 3px;
+    padding: 0.06rem 0.32rem;
+    margin-left: 0.25rem;
+  }
+  .table-note {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-top: 0.45rem;
+    line-height: 1.42;
+  }
+  figure {
+    margin: 1.6rem 0 1.8rem;
+    padding: 1rem 1rem 0.85rem;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+  }
+  figure svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  figcaption {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 0.82rem;
+    color: #334155;
+    margin-top: 0.75rem;
+    line-height: 1.45;
+  }
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.8rem;
+    margin: 1.2rem 0 1.6rem;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  }
+  .kpi-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-top: 3px solid var(--accent);
+    border-radius: 4px;
+    padding: 0.75rem 0.85rem;
+  }
+  .kpi-card.teal { border-top-color: var(--teal); }
+  .kpi-card.amber { border-top-color: var(--amber); }
+  .kpi-card.crimson { border-top-color: var(--crimson); }
+  .kpi-val {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.2;
+  }
+  .kpi-lbl {
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-top: 0.25rem;
+    line-height: 1.32;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.9rem;
+    margin: 1rem 0 1.3rem;
+  }
+  .mini-panel {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    padding: 0.85rem 1rem;
+    font-size: 0.92rem;
+  }
+  .mini-panel h4 {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 0.84rem;
+    margin: 0 0 0.45rem;
+    color: #0f172a;
+  }
+  .refs ol {
+    font-size: 0.86rem;
+    line-height: 1.46;
+  }
+  .refs li { margin-bottom: 0.45rem; }
+  @media (max-width: 760px) {
+    .paper { padding: 1.5rem 1.25rem; }
+    .kpi-strip, .grid-2 { grid-template-columns: 1fr; }
+  }
+  @media print {
+    body { background: #fff; padding: 0; font-size: 9.5pt; }
+    .paper { box-shadow: none; border: none; padding: 0; max-width: 100%; }
+    .table-scroll { overflow: visible; }
+    thead th, tbody th[scope="row"] { position: static; }
+    figure, .table-wrap, .callout { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<article class="paper">
+
+  <header class="title-block">
+    <div class="venue-badge">SIGIR 2027 Working Draft &bull; Full Papers Track (ACM sigconf 9-Page Target) &bull; Locked Zero-Leakage Study</div>
+    <h1 class="paper-title">Exploring the Agentic Retrieval Capabilities of Sub-10B Parameter Models via Harness Engineering</h1>
+    <div class="paper-subtitle">A Four-Factor Causal Failure Decomposition and Cross-Architecture Study in Evidence-Grounded Financial Retrieval</div>
+    <div class="authors">Anonymous Authors</div>
+    <div class="meta-line">Locked Holdout: N=232 (4 Multi-Source Benchmarks) &bull; Zero-Shot OOD: N=200 (DocFinQA + FinDER) &bull; Inter-Judge Audit: N=928 (&kappa;=0.931)</div>
+  </header>
+
+  <section class="abstract">
+    <h2>Abstract</h2>
+    <p>
+      Deploying sub-10B parameter language models for evidence-grounded, multi-turn agentic retrieval is widely assumed to be bottlenecked by dense vector retrieval or raw parameter scale. We test this assumption in an under-reported, high-precision IR stress-test domain—<strong>institutional financial retrieval</strong> over long SEC filings (up to 550k+ characters), dense numerical tables, exact arithmetic, and mandatory citation provenance—across locked, zero-leakage configurations spanning four multi-source benchmarks (<code>N=232</code>: FinanceBench, FinAgentBench, FinRetrieval, FinSearchComp) and two zero-shot out-of-distribution (OOD) corpora (<code>N=200</code>: DocFinQA, FinDER). Formalizing grounded accuracy via a <strong>four-factor causal decomposition</strong>—<em>Retrieval</em> <code>P(E)</code>, <em>Budget/Termination</em> <code>P(F|E)</code>, <em>Execution/Reasoning</em> <code>P(A|E,F)</code>, and <em>Provenance</em> <code>P(G|E,F,A)</code>—we establish four findings. First, <strong>retrieval is rarely the bottleneck</strong>: even Passive Dense RAG + 8B Cross-Encoder Reranking achieves high evidence recall (<code>E</code> = 76.2%&ndash;91.2%), yet collapses on downstream grounding (0.0% FinanceBench <code>G-Acc</code>) and long-horizon OOD (21.0% DocFinQA). Replacing it with <strong>Financeharness v3.5</strong>—a CPU-only, zero-vector-DB active harness combining deterministic BM25/page search, sandboxed <code>run_python</code>, and receipt-tracked memory—lifts <code>Qwen3.5-4B</code> by <strong>+9.3 pp</strong> micro on shared items (<code>N=182</code>, exact McNemar <em>p</em> = 0.0241; FinanceBench <code>G-Acc</code> 0.0% &rarr; 73.2%) and <strong>2.04&times;</strong> on zero-shot OOD (12.0% &rarr; 24.5%). Second, drop-one ablations demonstrate <strong>causal orthogonality</strong>: removing <code>run_python</code> drops macro accuracy by <code>&minus;4.9 pp</code> and doubles truncations (23 &rarr; 51), whereas removing receipt tracking leaves raw micro accuracy unchanged (<em>p</em> = 1.0000) while collapsing grounded accuracy by <code>&minus;13.7 pp</code>. Third, evaluating four sub-10B architectures (<code>Qwen3.5-4B</code>, <code>Gemma-4-E4B</code>, <code>LFM2.5-8B-A1B</code>, and the Looped Transformer <code>Dory-1.0-4B</code>) reveals distinct factor bottlenecks—and yields a complete <strong>2&times;2 causal factorial</strong> (<code>Base vs. RL-Only</code> &times; <code>v3.5 vs. Step A Harness</code>) on <code>Dory-1.0-4B</code>: intervening purely on <code>P(F|E)</code> with <em>zero weight updates</em> (expanding <code>max_tokens</code> 3,072 &rarr; 8,192 [+8.04 pp, <em>p</em> = 0.0440] plus Step A forced-<code>finish</code> recovery and scaled timeouts) surges accuracy from <strong>32.5% &rarr; 40.6% &rarr; 67.8% macro / 71.1% micro</strong> (+27.2 pp over 8192, <em>p</em> = 1.29&times;10<sup>&minus;12</sup>); adding 4-round capacity-matched <strong>RL-Only GRPO (Step B)</strong> internalizes native finish discipline (<code>NoFinish</code> 74 &rarr; 13, &minus;27.9% reasoning tokens, &minus;22.4% wall latency) while Step A remains statistically essential even after RL (+7.1 pp, <em>p</em> = 0.0070), lifting <code>Dory-1.0-4B (Step B+A)</code> to <strong>70.8% macro / 73.3% micro</strong>—significantly beating 2.25&times;-larger <code>Qwen3.5-9B Base</code> (<em>p</em> = 0.0436) and matching 7.5&times;-larger <code>Muse-Glimmer-30B GRPO</code> (70.0%, <em>p</em> = 0.7428). Fourth, on <code>Qwen3.5-4B</code>, downstream <strong>RL-Only (GRPO)</strong> reaches <strong>68.0%</strong> in-domain macro (+6.5 pp micro over Base, <em>p</em> = 0.0081) and <code>SFT &rarr; RL</code> reaches <strong>47.0%</strong> zero-shot OOD on <code>DocFinQA</code> (<strong>2.46&times;</strong> Passive RAG on OOD macro), while isolating an irreducible 11.5&ndash;14.3 pp frontier gap (<code>GLM-5.3-Flash</code>, <code>Claude Sonnet 5.5</code>) on open-web query formulation. An independent second-judge audit (<code>azure/openai/gpt-5-mini</code>, <code>N=928</code>) confirms <strong>97.1% raw agreement</strong> and <strong>Cohen's &kappa; = 0.931</strong>.
+    </p>
+  </section>
+
+  <div class="kpi-strip">
+    <div class="kpi-card">
+      <div class="kpi-val">68.0%</div>
+      <div class="kpi-lbl"><strong>Qwen3.5-4B RL-Only</strong> Macro Acc (N=232), beating 9B Base (67.3%); +6.5pp micro vs Base 4B (<em>p</em>=0.0081)</div>
+    </div>
+    <div class="kpi-card teal">
+      <div class="kpi-val">2.46&times;</div>
+      <div class="kpi-lbl"><strong>Zero-Shot OOD Gain</strong>: SFT&rarr;RL 29.5% vs Passive RAG 12.0% (DocFinQA 47.0% vs 21.0%)</div>
+    </div>
+    <div class="kpi-card amber">
+      <div class="kpi-val">70.8%</div>
+      <div class="kpi-lbl"><strong>Dory-1.0-4B (Step B+A)</strong> Macro / <strong>73.3%</strong> Micro (+38.3pp vs 3072; beats 9B Base, <em>p</em>=0.0436)</div>
+    </div>
+    <div class="kpi-card crimson">
+      <div class="kpi-val">&kappa; = 0.931</div>
+      <div class="kpi-lbl"><strong>Independent Judge Audit</strong> (GPT-5-mini vs DeepSeek-V4.1-Flash, N=928; 97.1% raw agreement)</div>
+    </div>
+  </div>
+
+  <h2>1. Introduction &amp; Research Framing</h2>
+  <p>
+    A central question in modern machine learning systems is whether sub-10B parameter models—deployable on a single workstation GPU with zero external data egress—can achieve reliable, high-precision agentic retrieval without frontier-scale parameter counts or heavyweight dense vector infrastructure (Belcak et al., 2025). Following DeepSeek-R1 (DeepSeek-AI, 2025), a surge of reinforcement-learning retrieval methods—including Search-R1 (Jin et al., 2025), R1-Searcher (Song et al., 2025), ReSearch (Chen et al., 2025), and DeepResearcher (Zheng et al., 2025)—has demonstrated that outcome-driven RL teaches language models to interleave chain-of-thought reasoning with multi-turn search queries. Simultaneously, two opposing engineering philosophies have emerged around agent scaffolding: one line demonstrates that automated harness adaptation, role orchestration, and harness-aware distillation can dramatically boost small language models (SLMs) (Yang et al., 2026; McClendon et al., 2026; Choi et al., 2026), whereas recent "Bitter Lesson" critiques such as <em>Freehand</em> (Zeng et al., 2026) and <em>JAZ</em> (Li et al., 2026) argue that prescriptive tool suites and memory managers act as a "cage" that frontier models should discard in favor of a bare shell loop.
+  </p>
+  <p>
+    Yet most evaluations powering both debates rely on Wikipedia multi-hop QA (HotpotQA, 2WikiMultiHopQA, MuSiQue) or open-web trivia, where approximate entity matches succeed, numeric verification is rare, and source provenance is ungraded. Those benchmarks conceal critical failure modes of small models. In this paper, we use <strong>institutional financial retrieval</strong> as an <strong>under-reported, high-precision, adversarial stress-test sub-domain</strong> to isolate what genuinely governs sub-10B agentic retrieval across architectures, harnesses, and post-training regimes. Financial retrieval stresses five failure axes simultaneously: (i) multi-hundred-thousand-character filings (averaging 550k+ characters in DocFinQA), (ii) dense multi-column numerical tables, (iii) exact unit/sign arithmetic, (iv) mandatory receipt-level citation grounding, and (v) heterogeneous dispatch across local lexical search, EDGAR APIs, structured SQL series, and live web/market endpoints.
+  </p>
+
+  <div class="callout blue">
+    <strong>Terminology Discipline:</strong> Throughout this study, <strong>"frontier model accuracy"</strong> and <strong>"frontier references"</strong> refer exclusively to top-tier frontier models of unconstrained parameter count (<code>GLM-5.3-Flash</code> [320B total / 18B active MoE], <code>Claude Sonnet 5.5</code>, and published frontier SOTA). <strong><code>Muse-Glimmer-30B</code></strong> (Base and GRPO) is framed strictly as our <strong>30B open RL teacher</strong>, never as a frontier model.
+  </div>
+
+  <p>
+    Under a locked, zero-leakage protocol spanning 17 model/harness configurations, four sub-10B model families, an in-family <code>4B &rarr; 9B</code> scaling control, our 30B open RL teacher, and two frontier references, we make four general contributions to agentic ML systems:
+  </p>
+  <ol>
+    <li><strong>Causal Failure Decomposition &amp; Scale Boundary of Minimalist Harnesses:</strong> Using a four-factor causal factorization of grounded accuracy—<code>P(E) &middot; P(F|E) &middot; P(A|E,F) &middot; P(G|E,F,A)</code>—we prove that replacing single-shot dense-vector RAG + 8B cross-encoder reranking with <code>Financeharness v3.5</code> (zero-vector-DB BM25/regex + iterative inspection + sandboxed <code>run_python</code> + receipt-tracked <code>UniformResearchMemory</code>) raises <code>Qwen3.5-4B</code> accuracy by <strong>+9.3 pp</strong> micro on shared in-domain items (<code>N=182</code>, <em>p</em> = 0.0241; FinanceBench grounded accuracy 0.0% &rarr; 73.2%) and <strong>2.04&times;</strong> on zero-shot OOD (12.0% &rarr; 24.5%). Drop-one ablations show causal orthogonality: removing <code>run_python</code> (<code>-PythonExec</code>) degrades <code>P(A|E,F)</code> (<strong>&minus;4.9 pp</strong> macro, truncations 23 &rarr; 51), whereas removing <code>UniformResearchMemory</code> (<code>-ReceiptLedger</code>) leaves raw micro accuracy unchanged (<em>p</em> = 1.0000) while collapsing <code>P(G|E,F,A)</code> (<strong>&minus;13.7 pp</strong> <code>G-Acc</code>, 73.2% &rarr; 59.5%). At sub-10B scale, execution sandboxes and receipt ledgers act as an essential cognitive scaffold rather than a cage.</li>
+    <li><strong>Retrieval Is Solved; Cross-Architecture Failure Profiles &amp; +35.3 pp Zero-Training Causal Harness Proof:</strong> Across every architecture and harness, evidence recall <code>P(E)</code> is already high (84.5%&ndash;97.6% on FinanceBench; 88.3%&ndash;91.2% on DocFinQA). Evaluating four distinct sub-10B paradigms—hybrid Gated DeltaNet + attention (<code>Qwen3.5-4B</code>), multimodal dense (<code>Gemma-4-E4B-it</code>), 1B-active MoE (<code>LFM2.5-8B-A1B</code>), and the NVIDIA Nemotron Looped Transformer (<code>Dory-1.0-4B</code>; Fishman et al., 2026)—exposes orthogonal bottleneck profiles. On <code>Dory-1.0-4B</code>, our two-stage causal intervention on <code>P(F|E)</code> (first expanding <code>max_tokens</code> 3,072 &rarr; 8,192 [+8.04 pp, <em>p</em> = 0.0440, truncations 86 &rarr; 1], then adding forced-<code>finish</code> recovery on <code>assistant_without_finish</code> plus scaled per-turn timeouts in <strong>Step A, zero weight updates</strong>) lifts macro accuracy from <strong>32.5% &rarr; 40.6% &rarr; 67.8%</strong> (<strong>71.1% micro</strong>, +27.2 pp over 8192, <em>p</em> = 1.29&times;10<sup>&minus;12</sup>), beating <code>Qwen3.5-4B Base</code> (+9.0 pp micro, <em>p</em> = 0.0055), matching 2.25&times;-larger <code>Qwen3.5-9B Base</code> (67.3%) and RL-trained <code>Qwen3.5-4B</code> (68.0%), tying <code>Muse-Glimmer-30B Base</code> on FinRetrieval (83.0%), and ranking #1 among all 4B/9B models on FinSearchComp (54.0%).</li>
+    <li><strong>Quantifying Residual Recovery via Post-Training &amp; Hard Sub-10B Ceilings:</strong> Treating post-training strictly as a downstream improvement lever after harness engineering, capacity-matched on-policy GRPO (<strong>RL-Only</strong>) on <code>Qwen3.5-4B</code> lifts in-domain macro accuracy to <strong>68.0%</strong> (+6.5 pp micro over Base, <em>p</em> = 0.0081; 6.47 mean calls, 146.3s), matching 2.25&times;-larger <code>Qwen3.5-9B Base</code> (67.3%, <em>p</em> = 0.7359) and outperforming cross-scale <code>SFT &rarr; RL</code> (64.0%, 9.50 calls) from our 30B open RL teacher (<code>Muse-Glimmer-30B</code>), while on long-horizon zero-shot OOD <code>DocFinQA</code> (<code>N=100</code>), <code>SFT &rarr; RL</code> reaches <strong>47.0%</strong> (46.0% deterministic numeric, 0 truncations; <strong>2.46&times;</strong> Passive RAG on OOD macro). Crucially, this also isolates the irreducible 14.3 pp frontier gap on open-web multi-hop query formulation (<code>FinSearchComp</code>).</li>
+    <li><strong>SIGIR-Grade Evaluation, Attribution &amp; Multi-Judge Rigor:</strong> We report exact two-sided McNemar <em>p</em>-values, 10,000-sample paired bootstrap 95% CIs, 3-seed stochastic variance (<code>T=0.6</code>), deterministic numeric tolerance checks, and an independent second-judge audit (<code>azure/openai/gpt-5-mini</code> vs. <code>DeepSeek-V4.1-Flash</code>) across <code>N=928</code> items achieving <strong>97.1% raw agreement</strong> and <strong>Cohen's &kappa; = 0.931</strong> with 100% model rank-order invariance.</li>
+  </ol>
+
+  <h2>2. Four-Factor Causal Failure Decomposition in Evidence-Grounded Retrieval</h2>
+  <p>
+    Evaluating agentic retrieval solely on encyclopedic QA obscures the structural breakpoints of sub-10B models. In evidence-grounded, verifiable domains—such as institutional financial retrieval over SEC filings, structured fundamental series, and live market records—end-to-end grounded success factorizes cleanly into four sequential conditional events:
+  </p>
+  <div class="equation">
+    P(Grounded Correct) = P(E) &middot; P(F | E) &middot; P(A | E, F) &middot; P(G | E, F, A)
+  </div>
+  <p>
+    Here <code>P(E)</code> measures <em>Evidence Recall</em>, <code>P(F | E)</code> measures <em>Budget &amp; Termination Compliance</em> given retrieved evidence, <code>P(A | E, F)</code> measures <em>Execution &amp; Reasoning Accuracy</em> conditioned on finishing, and <code>P(G | E, F, A)</code> measures <em>Verifiable Citation Provenance</em>. Each factor corresponds to a distinct, testable stressor that generalizes across high-stakes financial, legal, biomedical, and scientific retrieval:
+  </p>
+  <div class="grid-2">
+    <div class="mini-panel">
+      <h4>1. Long-Horizon Context &amp; Single-Shot Collapse</h4>
+      <p style="margin-bottom:0;">
+        Full SEC 10-K filings average <code>550,493</code> characters in DocFinQA. Even when a strong dense retriever + cross-encoder reranker surfaces the gold evidence (<code>E = 91.2%</code> on DocFinQA; <code>E = 76.2%</code> on FinanceBench), forcing a 4B model to parse multi-page financial tables in one passive pass produces 46/100 token truncations, 25/100 timeouts, and <strong>0.0% grounded accuracy</strong> on FinanceBench.
+      </p>
+    </div>
+    <div class="mini-panel">
+      <h4>2. Exact Numeric Verification vs. Mental Math</h4>
+      <p style="margin-bottom:0;">
+        Financial questions demand ratios, YoY growth rates, working-capital adjustments, and strict unit/sign scaling (thousands vs. millions vs. billions). When sub-10B models perform multi-step arithmetic in raw text instead of an execution sandbox (Gou et al., 2024; Feng et al., 2025), chain-of-thought length explodes and triggers <code>generation_token_limit</code> failures before emitting an answer.
+      </p>
+    </div>
+    <div class="mini-panel">
+      <h4>3. Auditable Provenance &amp; Receipt Grounding</h4>
+      <p style="margin-bottom:0;">
+        High-precision deployments cannot accept unverified parametric guesses. Every claim must bind to an exact retrieved source span or tool observation. Without immutable receipt tracking, small models either drop citation metadata during context compaction or hallucinate plausible figures—causing ungrounded accuracy and grounded accuracy to diverge sharply.
+      </p>
+    </div>
+    <div class="mini-panel">
+      <h4>4. Architecture-Dependent Budget &amp; Tool Contracts</h4>
+      <p style="margin-bottom:0;">
+        Sub-10B families allocate tokens very differently between internal reasoning (<code>&lt;think&gt;</code>) and structured tool schemas. A looped transformer or small MoE can attain 85%&ndash;100% precision whenever it invokes <code>finish</code>, yet fail on &gt;50% of episodes if verbose latent/CoT traces exhaust per-turn token limits or emit prose answers without calling the terminal submission tool.
+      </p>
+    </div>
+  </div>
+
+  <h2>3. Harness Engineering: Financeharness v3.5 Architecture</h2>
+  <p>
+    Recent work on agent scaffolding bifurcates between complex multi-role inference pipelines for SLMs (McClendon et al., 2026; Yang et al., 2026) and ultra-minimal shell loops motivated by Sutton's Bitter Lesson for frontier models (Zeng et al., 2026; Li et al., 2026; Ning et al., 2026). <strong>Financeharness v3.5</strong> occupies an engineered middle ground specifically tuned for sub-10B agents: a lightweight, CPU-only, <strong>zero-vector-DB active retrieval environment</strong> that replaces approximate embedding retrieval and unbounded prose reasoning with three deterministic mechanisms:
+  </p>
+  <ol>
+    <li><strong>Deterministic Multi-Source Tool Suite (No Vector Database):</strong> Rather than pre-indexing dense embeddings, the agent dispatches uniform tool calls across domain-native backends: full-text BM25 and regex filing search with targeted page/table inspection over SEC 10-K/10-Q filings (FinanceBench, DocFinQA, FinDER); SEC EDGAR company facts and filing queries (FinAgentBench); structured SQL/fundamental time-series lookup (FinRetrieval); live web search, URL extraction, FRED macroeconomic series, and Yahoo Finance tools (FinSearchComp); alongside a sandboxed <code>run_python</code> / <code>calculate</code> interpreter and a mandatory <code>finish</code> submission tool.</li>
+    <li><strong>Receipt-Tracked Research Memory (<code>UniformResearchMemory</code>):</strong> Every tool return is automatically stamped with an immutable receipt ID (<code>[receipt_id=r1]</code>, <code>r2</code>, &hellip;) and indexed in an append-only working ledger. When conversation history approaches the context ceiling, older verbose raw passages are compacted while retaining the receipt ledger and recent turns—preserving exact citation provenance without exhausting small-model context budgets.</li>
+    <li><strong>Explicit Budget Cues &amp; Forced Synthesis Recovery:</strong> When &le;3 tool calls remain in the episode cap (15 calls for FB/FAB/FR; 24 for FSC), the harness injects a budget warning prompting synthesis. If an episode reaches <code>tool_call_limit</code> without calling <code>finish</code>, a single forced final synthesis turn restricts tool choice to <code>finish</code> so retrieved evidence is converted into a graded submission. (As Section 6.2 diagnoses, extending this same recovery hook to <code>assistant_without_finish</code> prose terminations is a key architectural opportunity for looped transformers.)</li>
+  </ol>
+
+  <!-- FIGURE 1: Harness Architecture Comparison -->
+  <figure>
+    <svg viewBox="0 0 860 285" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Architecture comparison between Passive Dense RAG and Financeharness v3.5">
+      <defs>
+        <style>
+          .fa-title { font: 700 12.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #0f172a; }
+          .fa-lane { font: 700 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+          .fa-box { font: 700 10px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #0f172a; }
+          .fa-sub { font: 500 9px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #475569; }
+          .fa-res { font: 700 9.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+        </style>
+        <marker id="arr-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8" />
+        </marker>
+        <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8" />
+        </marker>
+        <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e" />
+        </marker>
+      </defs>
+      <rect x="0" y="0" width="860" height="285" fill="#ffffff" />
+      <text x="16" y="22" class="fa-title">Figure 1: Passive Single-Shot Dense RAG vs. Financeharness v3.5 (Zero-Vector-DB Active Loop)</text>
+
+      <!-- Top Lane: Passive Dense RAG -->
+      <rect x="16" y="36" width="828" height="86" rx="6" fill="#fffbeb" stroke="#fde68a" stroke-width="1.2" />
+      <text x="28" y="54" class="fa-lane" fill="#b45309">BASELINE: SINGLE-SHOT PASSIVE DENSE RAG + 8B RERANKER (0 tool calls, no Python, no receipt ledger)</text>
+
+      <rect x="28" y="64" width="145" height="46" rx="4" fill="#ffffff" stroke="#fcd34d" />
+      <text x="100.5" y="83" text-anchor="middle" class="fa-box">SEC Corpus / Tables</text>
+      <text x="100.5" y="98" text-anchor="middle" class="fa-sub">Chunked 10-Ks (up to 550k ch)</text>
+
+      <line x1="173" y1="87" x2="195" y2="87" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arr-gray)" />
+
+      <rect x="197" y="64" width="168" height="46" rx="4" fill="#ffffff" stroke="#fcd34d" />
+      <text x="281" y="83" text-anchor="middle" class="fa-box">Dense Embed + Rerank</text>
+      <text x="281" y="98" text-anchor="middle" class="fa-sub">qwen3-emb-8b → rerank-8b (top-8)</text>
+
+      <line x1="365" y1="87" x2="387" y2="87" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arr-gray)" />
+
+      <rect x="389" y="64" width="195" height="46" rx="4" fill="#ffffff" stroke="#fcd34d" />
+      <text x="486.5" y="83" text-anchor="middle" class="fa-box">Single-Pass 4B Synthesis</text>
+      <text x="486.5" y="98" text-anchor="middle" class="fa-sub">High recall (E=76.2–91.2%), mental math</text>
+
+      <line x1="584" y1="87" x2="606" y2="87" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arr-gray)" />
+
+      <rect x="608" y="64" width="224" height="46" rx="4" fill="#fef2f2" stroke="#fca5a5" />
+      <text x="720" y="83" text-anchor="middle" class="fa-res" fill="#b91c1c">Grounding &amp; Horizon Collapse</text>
+      <text x="720" y="98" text-anchor="middle" class="fa-sub">0.0% FB G-Acc; 21.0% DocFinQA (46 trunc)</text>
+
+      <!-- Bottom Lane: Financeharness v3.5 -->
+      <rect x="16" y="134" width="828" height="138" rx="6" fill="#f0f9ff" stroke="#bae6fd" stroke-width="1.2" />
+      <text x="28" y="152" class="fa-lane" fill="#1d4ed8">FINANCEHARNESS v3.5: AUDITABLE ACTIVE RETRIEVAL &amp; EXECUTION HARNESS (CPU-only, Zero Vector DB)</text>
+
+      <!-- Left: Domain-Native Tools -->
+      <rect x="28" y="164" width="180" height="94" rx="5" fill="#ffffff" stroke="#93c5fd" />
+      <text x="118" y="182" text-anchor="middle" class="fa-box">1. Domain-Native Tools</text>
+      <text x="118" y="198" text-anchor="middle" class="fa-sub">• BM25 / Regex 10-K Search</text>
+      <text x="118" y="212" text-anchor="middle" class="fa-sub">• Page &amp; Table Inspector</text>
+      <text x="118" y="226" text-anchor="middle" class="fa-sub">• SEC EDGAR &amp; SQL Series</text>
+      <text x="118" y="240" text-anchor="middle" class="fa-sub">• Live Web / FRED / Yahoo Fin</text>
+
+      <!-- Arrows between Tools and Policy -->
+      <line x1="208" y1="196" x2="236" y2="196" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#arr-blue)" />
+      <line x1="236" y1="224" x2="208" y2="224" stroke="#0f766e" stroke-width="1.6" marker-end="url(#arr-teal)" />
+
+      <!-- Center: Sub-10B Agent Policy + Python Sandbox -->
+      <rect x="238" y="164" width="188" height="52" rx="5" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.4" />
+      <text x="332" y="184" text-anchor="middle" class="fa-box">Sub-10B Agent Policy</text>
+      <text x="332" y="199" text-anchor="middle" class="fa-sub">Base / RL-Only / SFT→RL / Looped</text>
+
+      <line x1="312" y1="216" x2="312" y2="230" stroke="#1d4ed8" stroke-width="1.4" marker-end="url(#arr-blue)" />
+      <line x1="352" y1="230" x2="352" y2="216" stroke="#0f766e" stroke-width="1.4" marker-end="url(#arr-teal)" />
+
+      <rect x="238" y="232" width="188" height="32" rx="4" fill="#ffffff" stroke="#0f766e" />
+      <text x="332" y="246" text-anchor="middle" class="fa-box" fill="#0f766e">2. run_python Sandbox</text>
+      <text x="332" y="258" text-anchor="middle" class="fa-sub">Exact math (−4.9pp ID if removed)</text>
+
+      <line x1="426" y1="190" x2="452" y2="190" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#arr-blue)" />
+
+      <!-- Middle-Right: Receipt Ledger + Budget Control -->
+      <rect x="454" y="164" width="188" height="94" rx="5" fill="#ffffff" stroke="#0f766e" />
+      <text x="548" y="182" text-anchor="middle" class="fa-box" fill="#0f766e">3. Receipt Ledger &amp; Budget</text>
+      <text x="548" y="198" text-anchor="middle" class="fa-sub">UniformResearchMemory:</text>
+      <text x="548" y="212" text-anchor="middle" class="fa-sub">[receipt_id=r1..rk] + compaction</text>
+      <text x="548" y="226" text-anchor="middle" class="fa-sub">(−13.7pp FB G-Acc if removed)</text>
+      <text x="548" y="242" text-anchor="middle" class="fa-sub">Cue at ≤3 calls + forced finish</text>
+
+      <line x1="642" y1="211" x2="666" y2="211" stroke="#0f766e" stroke-width="1.6" marker-end="url(#arr-teal)" />
+
+      <!-- Far Right: Audited Outcome -->
+      <rect x="668" y="164" width="164" height="94" rx="5" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.4" />
+      <text x="750" y="183" text-anchor="middle" class="fa-res" fill="#0f766e">Verified Output</text>
+      <text x="750" y="200" text-anchor="middle" class="fa-sub">Base 4B: +9.3pp ID (p=0.0241)</text>
+      <text x="750" y="214" text-anchor="middle" class="fa-sub">FB G-Acc: 0.0% → 73.2%</text>
+      <text x="750" y="228" text-anchor="middle" class="fa-sub">RL-Only 4B: 68.0% ID Macro</text>
+      <text x="750" y="242" text-anchor="middle" class="fa-sub">SFT→RL 4B: 2.46× OOD Macro</text>
+    </svg>
+    <figcaption>
+      <strong>Figure 1:</strong> Structural comparison between single-shot <strong>Passive Dense RAG + 8B Cross-Encoder Reranker</strong> (top) and <strong>Financeharness v3.5</strong> (bottom). Even when dense retrieval attains 76.2%&ndash;91.2% evidence recall, single-shot synthesis collapses on tabular arithmetic and grounding. <code>Financeharness v3.5</code> eliminates the vector DB entirely and pairs domain-native search with executable Python, receipt-tracked memory, and budget-cued termination.
+    </figcaption>
+  </figure>
+
+  <div class="equation">
+    R<sub>FB</sub> = 0.20&thinsp;E + 0.20&thinsp;G + 0.45&thinsp;A + 0.10&thinsp;B + 0.05&thinsp;F &nbsp;&nbsp;(additive, bounded in [0, 1])
+  </div>
+  <p>
+    To decouple <em>search failure</em> from <em>reasoning/execution failure</em>, FinanceBench uses an additive component rubric isolating Evidence Recall (<code>E</code>), Grounded Citation Support (<code>G</code>), Answer Correctness (<code>A</code>), Completeness (<code>B</code>), and Format/Finish Compliance (<code>F</code>), where <em>Grounded Accuracy</em> (<code>G-Acc</code>) requires both <code>A = 1</code> and verified receipt grounding. On MultiBench (FAB, FR, FSC), episodes receive <code>R = 1.0</code> for a correct finished submission, <code>0.05</code> for a valid finish with an incorrect answer, and <code>0.0</code> for non-finishing episodes. We also track conditional precision-on-finished (<code>Acc|F</code>), isolating reasoning accuracy conditioned on successful tool termination.
+  </p>
+
+  <h2>4. Experimental Setup</h2>
+  <h3>4.1 Locked Zero-Leakage Holdout (N=232) &amp; Zero-Shot OOD Suite (N=200)</h3>
+  <p>
+    All in-domain comparisons are locked to a single manifest (<code>data/multibench/icml_eval_manifest.json</code>, <strong>N=232</strong>): <strong>FinanceBench</strong> (FB, 42 filings-based QA items; Islam et al., 2023), <strong>FinAgentBench</strong> (FAB, 40 EDGAR/fundamental tool-use items; Choi et al., 2025b), <strong>FinRetrieval</strong> (FR, 100 structured financial database queries; Kim &amp; Huang, 2026), and <strong>FinSearchComp</strong> (FSC, 50 multi-hop market/web investigations; Hu et al., 2025). All SFT and RL post-training data is drawn strictly from the disjoint 740-item training pool after programmatic deduplication verifying <strong>0% ID overlap and 0% normalized-question overlap</strong> against every evaluation item.
+  </p>
+  <p>
+    To measure true out-of-distribution transfer without task-specific adaptation, we evaluate a locked zero-shot OOD suite (<code>data/ood/ood_manifest.json</code>, <strong>N=200</strong>, <code>seed=42</code>): 100 items from <strong>DocFinQA</strong> (Reddy et al., 2024) spanning 71 unique full SEC 10-K filings averaging <code>550,493</code> characters, and 100 items from <strong>FinDER</strong> (Choi et al., 2025a) spanning <code>5,832</code> deduplicated SEC filing passages, again verified at strictly 0% overlap with all 740 train and 232 in-domain evaluation items.
+  </p>
+
+  <h3>4.2 Baselines, Architectural Cohort, Post-Training Ladder &amp; Statistical Protocol</h3>
+  <ul>
+    <li><strong>Passive Dense-Vector RAG + Cross-Encoder Reranker:</strong> Implemented on <code>Qwen3.5-4B</code> with chunked indexing, dense embeddings via <code>nvidia/qwen/qwen3-embedding-8b</code> (top-40), and cross-encoder reranking via <code>nvidia/qwen/qwen3-reranker-8b</code> (top-8) in single-shot synthesis mode (no iterative search, no <code>run_python</code>, no receipt ledger) across FB (42), FAB (40), and FR (100) (<code>N=182</code>; FinSearchComp requires live web search), plus OOD DocFinQA (100) and FinDER (100).</li>
+    <li><strong>Four Sub-10B Architectures + Scaling Control:</strong> <code>Qwen/Qwen3.5-4B</code> (hybrid 3:1 Gated DeltaNet + full attention; primary student), <code>Qwen/Qwen3.5-9B</code> (2.25&times; in-family scaling control), <code>Gemma-4-E4B-it</code> (multimodal dense; Gemma Team, 2026), <code>Dory-1.0-4B</code> (Looped Normalized-GPT evaluated at both <code>max_tokens=3072</code> and <code>8192</code>; Fishman et al., 2026), and <code>LFM2.5-8B-A1B</code> (1B-active MoE; Liquid AI, 2025).</li>
+    <li><strong>30B Open RL Teacher &amp; Frontier References:</strong> <code>Muse-Glimmer-30B</code> (Base and GRPO checkpoints) serves strictly as our <strong>30B open RL teacher</strong> used to harvest 566 verified <code>R=1.0</code> train trajectories formatted into native Qwen3.5 chat/tool schema. <code>GLM-5.3-Flash</code> (320B total / 18B active MoE) and <code>Claude Sonnet 5.5</code> (via NVIDIA Inference Hub) provide locked <strong>frontier reference</strong> upper bounds.</li>
+    <li><strong>Post-Training Ladder on <code>Qwen3.5-4B</code>:</strong> (i) <em>SFT-Only</em>: 3-epoch LoRA SFT on the 566 verified <code>Muse-Glimmer-30B</code> <code>R=1.0</code> train traces with strict assistant-token-only loss masking; (ii) <em>RL-Only (Shaped GRPO)</em>: 4 rounds &times; 24 stratified zero-leakage train prompts &times; <code>G=4</code> rollouts at <code>T=0.7</code> using assistant-token-only clipped GRPO (Shao et al., 2024) with KL penalty (<code>kl_coef=0.02</code>, LoRA <code>r=32, &alpha;=64</code>, <code>lr=2e-5</code>); (iii) <em>SFT &rarr; On-Policy RL</em>: identical 4-round GRPO initialized from the merged <code>SFT-Only</code> checkpoint.</li>
+    <li><strong>Decoding, Dual-Judge &amp; Statistical Protocol:</strong> All headline evaluations use greedy decoding (<code>T=0.0</code>; Azure/Anthropic deprecates the <code>temperature</code> parameter on <code>Claude Sonnet 5.5</code>, logged transparently as <code>temperature_omitted_by_provider=true</code>). Primary scoring uses <code>DeepSeek-V4.1-Flash</code>; an independent second-judge audit uses <code>azure/openai/gpt-5-mini</code> across <code>N=928</code> items plus deterministic numeric-tolerance verification (&le;1.5% relative tolerance, unit/sign-aware). All headline deltas report <strong>exact two-sided paired McNemar <em>p</em>-values</strong> and <strong>10,000-sample paired bootstrap 95% CIs</strong>, supplemented by 3-seed stochastic stability at <code>T=0.6</code>.</li>
+  </ul>
+
+  <h2>5. Main Results &amp; Causal Harness Ablations</h2>
+  <p>
+    Table 1 summarizes the locked <code>N=232</code> scoreboard across all 10 primary configurations, and Table 2 reports exact paired significance tests across all 14 headline comparisons.
+  </p>
+
+  <div class="table-wrap">
+    <div id="t1-caption" class="table-caption"><strong>Table 1:</strong> Main Locked <code>N=232</code> Scoreboard (<code>Financeharness v3.5</code>, <code>T=0.0</code>). Manifest: 42 FB, 40 FAB, 100 FR, 50 FSC (<code>N=182</code> for Passive RAG). <code>Muse-Glimmer-30B</code> is our 30B open RL teacher; <code>Claude Sonnet 5.5</code> and <code>GLM-5.3-Flash</code> are frontier references.</div>
+    <div tabindex="0" role="region" aria-labelledby="t1-caption" class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Model / Regime</th>
+            <th>FB Acc</th>
+            <th>FB G-Acc</th>
+            <th>FB E</th>
+            <th>FAB Acc</th>
+            <th>FR Acc</th>
+            <th>FSC Acc</th>
+            <th>Macro Acc</th>
+            <th>Micro Acc [95% CI]</th>
+            <th>Macro F</th>
+            <th>Calls</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Qwen3.5-4B Passive Dense RAG + Reranker (N=182)</th>
+            <td>52.4%</td><td>0.0%</td><td>76.2%</td><td>72.5%</td><td>56.0%</td><td>&mdash;</td>
+            <td><strong>60.3%</strong></td><td>58.8% [51.6, 65.9]</td><td>100.0%</td><td>0.00</td>
+          </tr>
+          <tr>
+            <th scope="row">Qwen3.5-4B Base (v3.5)</th>
+            <td>73.2%</td><td>73.2%</td><td>85.4%</td><td>70.0%</td><td>66.0%</td><td>40.0%</td>
+            <td><strong>61.9%</strong></td><td>62.1% [55.6, 68.1]</td><td>84.0%</td><td>5.81</td>
+          </tr>
+          <tr>
+            <th scope="row">Qwen3.5-4B SFT (566 R=1.0 Teacher Traces)</th>
+            <td>68.3%</td><td>63.4%</td><td>86.6%</td><td>62.5%</td><td>77.0%</td><td>44.0%</td>
+            <td><strong>62.5%</strong></td><td>65.5% [59.1, 71.5]</td><td>79.9%</td><td>8.66</td>
+          </tr>
+          <tr>
+            <th scope="row">Qwen3.5-4B SFT &rarr; On-Policy RL (GRPO)</th>
+            <td>61.9%</td><td>52.4%</td><td>86.9%</td><td>75.0%</td><td>77.0%</td><td>42.0%</td>
+            <td><strong>64.0%</strong></td><td>66.4% [59.9, 72.4]</td><td>85.4%</td><td>9.50</td>
+          </tr>
+          <tr class="highlight">
+            <th scope="row">Qwen3.5-4B RL-Only (Shaped GRPO)</th>
+            <td>73.8%</td><td>66.7%</td><td>84.5%</td><td>75.0%</td><td>73.0%</td><td>50.0%</td>
+            <td><strong>68.0%</strong></td><td>68.5% [62.5, 74.6]</td><td>91.2%</td><td>6.47</td>
+          </tr>
+          <tr class="section-sep">
+            <th scope="row">Qwen3.5-9B Base (v3.5, 2.25&times; In-Family)</th>
+            <td>83.3%</td><td>78.6%</td><td>94.0%</td><td>75.0%</td><td>71.0%</td><td>40.0%</td>
+            <td><strong>67.3%</strong></td><td>67.2% [61.2, 73.3]</td><td>87.2%</td><td>6.10</td>
+          </tr>
+          <tr>
+            <th scope="row">Muse-Glimmer-30B GRPO (30B Open RL Teacher)</th>
+            <td>80.5%</td><td>78.0%</td><td>97.6%</td><td>67.5%</td><td>80.0%</td><td>54.0%</td>
+            <td><strong>70.0%</strong></td><td>72.0% [66.0, 77.6]</td><td>82.9%</td><td>11.23</td>
+          </tr>
+          <tr>
+            <th scope="row">Muse-Glimmer-30B Base (30B Open Teacher Base)</th>
+            <td>85.4%</td><td>70.7%</td><td>96.3%</td><td>77.5%</td><td>83.0%</td><td>56.0%</td>
+            <td><strong>75.0%</strong></td><td>76.3% [70.7, 81.5]</td><td>94.7%</td><td>10.20</td>
+          </tr>
+          <tr class="section-sep">
+            <th scope="row">Claude Sonnet 5.5* (Frontier Reference)</th>
+            <td>71.4%</td><td>59.5%</td><td>95.2%</td><td>90.0%</td><td>90.0%</td><td>66.0%</td>
+            <td><strong>79.4%</strong></td><td>81.5% [76.3, 86.2]</td><td>94.2%</td><td>4.43</td>
+          </tr>
+          <tr>
+            <th scope="row">GLM-5.3-Flash (Frontier Reference)</th>
+            <td>88.1%</td><td>81.0%</td><td>97.6%</td><td>90.0%</td><td>87.0%</td><td>64.0%</td>
+            <td><strong>82.3%</strong></td><td>82.8% [78.0, 87.5]</td><td>97.2%</td><td>5.36</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="table-note">*<code>Claude Sonnet 5.5</code> omits <code>temperature</code> per Azure/Anthropic API deprecation (<code>temperature_omitted_by_provider=true</code>) and exhibits 8 <code>assistant_without_finish</code> prose responses on FB (FB <code>Acc|F</code> = 88.2%). Macro/Micro Acc uses the uniform <code>N=42</code> FB denominator for exact paired testing across all 17 runs.</div>
+  </div>
+
+  <div class="table-wrap">
+    <div id="t2-caption" class="table-caption"><strong>Table 2:</strong> Headline Paired Significance Tests (Exact Two-Sided McNemar <em>p</em>-values and 10,000-Sample Paired Bootstrap 95% CIs).</div>
+    <div tabindex="0" role="region" aria-labelledby="t2-caption" class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Comparison (A &rarr; B)</th>
+            <th>N</th>
+            <th>Micro &Delta; (B&minus;A) [95% CI]</th>
+            <th>Macro &Delta; (B&minus;A) [95% CI]</th>
+            <th>Discordant (A1B0 / A0B1)</th>
+            <th>McNemar Exact <em>p</em></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Base 4B vs Passive RAG (N=182)</th><td>182</td><td>&minus;9.3pp [&minus;17.0, &minus;2.2]</td><td>&minus;8.8pp [&minus;17.6, &minus;0.2]</td><td>34 / 17</td><td><strong>0.0241 *</strong></td></tr>
+          <tr><th scope="row">Base 4B vs Minimal Harness</th><td>232</td><td>+0.0pp [&minus;3.9, +3.9]</td><td>&minus;0.0pp [&minus;4.8, +4.6]</td><td>11 / 11</td><td>1.0000</td></tr>
+          <tr><th scope="row">Base 4B vs &minus;PythonExec</th><td>232</td><td>&minus;3.9pp [&minus;8.2, +0.0]</td><td>&minus;4.9pp [&minus;9.7, &minus;0.3]</td><td>16 / 7</td><td>0.0931</td></tr>
+          <tr><th scope="row">Base 4B vs &minus;ReceiptLedger</th><td>232</td><td>&minus;0.4pp [&minus;4.7, +3.9]</td><td>+1.4pp [&minus;3.1, +6.1]</td><td>14 / 13</td><td>1.0000</td></tr>
+          <tr class="highlight"><th scope="row">Base 4B vs RL-Only 4B</th><td>232</td><td>+6.5pp [+2.2, +10.8]</td><td>+6.1pp [+0.9, +11.5]</td><td>7 / 22</td><td><strong>0.0081 **</strong></td></tr>
+          <tr><th scope="row">Base 4B vs Base 9B</th><td>232</td><td>+5.2pp [+0.4, +9.5]</td><td>+5.5pp [+0.4, +10.7]</td><td>9 / 21</td><td><strong>0.0428 *</strong></td></tr>
+          <tr><th scope="row">RL-Only 4B vs Base 9B</th><td>232</td><td>&minus;1.3pp [&minus;6.5, +3.9]</td><td>&minus;0.6pp [&minus;6.6, +5.3]</td><td>19 / 16</td><td>0.7359</td></tr>
+          <tr class="highlight"><th scope="row">Dory 3072 vs Dory 8192</th><td>232</td><td>+6.9pp [+0.9, +13.4]</td><td>+8.0pp [+1.3, +14.7]</td><td>20 / 36</td><td><strong>0.0440 *</strong></td></tr>
+          <tr><th scope="row">Muse 30B Base vs Muse 30B GRPO</th><td>232</td><td>&minus;4.3pp [&minus;8.6, +0.0]</td><td>&minus;4.9pp [&minus;10.7, +0.7]</td><td>19 / 9</td><td>0.0872</td></tr>
+          <tr><th scope="row">Base 4B vs GLM-5.3-Flash</th><td>232</td><td>+20.7pp [+15.1, +26.3]</td><td>+20.4pp [+14.6, +26.5]</td><td>2 / 50</td><td><strong>6.12e-13 ***</strong></td></tr>
+          <tr class="section-sep"><th scope="row">Base 4B vs SFT 4B</th><td>232</td><td>+3.5pp [&minus;2.6, +9.5]</td><td>+0.7pp [&minus;5.6, +7.1]</td><td>21 / 29</td><td>0.3222</td></tr>
+          <tr><th scope="row">Base 4B vs SFT+RL 4B</th><td>232</td><td>+4.3pp [&minus;1.7, +10.3]</td><td>+2.1pp [&minus;4.6, +9.2]</td><td>21 / 31</td><td>0.2116</td></tr>
+          <tr><th scope="row">SFT 4B vs SFT+RL 4B</th><td>232</td><td>+0.9pp [&minus;4.3, +6.0]</td><td>+1.4pp [&minus;4.5, +7.6]</td><td>17 / 19</td><td>0.8679</td></tr>
+          <tr><th scope="row">SFT+RL 4B vs RL-Only 4B</th><td>232</td><td>+2.2pp [&minus;3.5, +7.8]</td><td>+4.0pp [&minus;2.9, +10.8]</td><td>20 / 25</td><td>0.5515</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <h3>5.1 Drop-One Harness Ablations: What Is Actually Load-Bearing at 4B?</h3>
+  <p>
+    Table 3 isolates the causal role of each harness module on <code>Qwen3.5-4B</code> and directly informs the current debate over minimal versus structured harnesses (Zeng et al., 2026; Li et al., 2026):
+  </p>
+  <ol>
+    <li><strong>Active Lexical/Page Search Beats Dense RAG + 8B Reranking:</strong> On shared items (<code>N=182</code>), <code>Financeharness v3.5</code> beats <code>qwen3-embedding-8b + qwen3-reranker-8b</code> by <strong>+9.3 pp</strong> micro accuracy (<em>p</em> = 0.0241)—lifting FinanceBench from 52.4% &rarr; 73.2% (+20.8 pp) and FinRetrieval from 56.0% &rarr; 66.0% (+10.0 pp), while moving grounded accuracy from 0.0% to 73.2%.</li>
+    <li><strong>Sandboxed Python Execution Drives Correctness &amp; Budget Control:</strong> Dropping <code>run_python</code> (<code>-PythonExec</code>) reduces macro accuracy by <strong>&minus;4.9 pp</strong> (61.9% &rarr; 57.0%, 95% CI [&minus;9.7, &minus;0.3]), crashes FinAgentBench from 70.0% to 57.5%, cuts finish rate from 84.0% to 75.5%, and more than doubles <code>generation_token_limit</code> truncations (23 &rarr; 51). Without executable code, 4B models spend their token budget on error-prone mental arithmetic.</li>
+    <li><strong>Receipt Ledgers Govern Provenance, Not Raw Ungrounded Score:</strong> Disabling <code>UniformResearchMemory</code> (<code>-ReceiptLedger</code>) leaves raw micro accuracy statistically indistinguishable from Base (61.6% vs. 62.1%, <em>p</em> = 1.0000), yet collapses FinanceBench <strong>Grounded Accuracy (G-Acc) by &minus;13.7 pp</strong> (73.2% &rarr; 59.5%) and raises truncations (23 &rarr; 36). Similarly, <code>Minimal Active Harness</code> ties <code>Full v3.5</code> on micro accuracy (62.1%, <em>p</em> = 1.0000) while losing finish rate (81.1% vs. 84.0%) and grounded citation fidelity (70.7% vs. 73.2%). Thus, minimalism looks adequate only if provenance and completion reliability are ignored; in high-precision settings, execution sandboxes drive accuracy and receipt ledgers enforce auditability.</li>
+  </ol>
+
+  <div class="table-wrap">
+    <div id="t3-caption" class="table-caption"><strong>Table 3:</strong> Drop-One Harness Component Ablation on <code>Qwen/Qwen3.5-4B</code> (<code>T=0.0</code>, <code>max_tokens=3072</code>).</div>
+    <div tabindex="0" role="region" aria-labelledby="t3-caption" class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Harness Configuration</th>
+            <th>FB Acc</th>
+            <th>FB G-Acc</th>
+            <th>FB E</th>
+            <th>FAB Acc</th>
+            <th>FR Acc</th>
+            <th>FSC Acc</th>
+            <th>Macro Acc</th>
+            <th>Micro Acc [95% CI]</th>
+            <th>Macro F</th>
+            <th>GenTokLim</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Passive Dense RAG + Reranker (N=182)</th><td>52.4%</td><td>0.0%</td><td>76.2%</td><td>72.5%</td><td>56.0%</td><td>&mdash;</td><td><strong>60.3%</strong></td><td>58.8% [51.6, 65.9]</td><td>100.0%</td><td>0</td></tr>
+          <tr><th scope="row">v3.5 &minus; PythonExec (<code>run_python</code> removed)</th><td>71.4%</td><td>66.7%</td><td>91.7%</td><td>57.5%</td><td>65.0%</td><td>34.0%</td><td><strong>57.0%</strong></td><td>58.2% [51.7, 64.7]</td><td>75.5%</td><td>51</td></tr>
+          <tr><th scope="row">v3.5 &minus; ReceiptLedger (<code>UniformResearchMemory</code> off)</th><td>66.7%</td><td>59.5%</td><td>89.3%</td><td>82.5%</td><td>60.0%</td><td>44.0%</td><td><strong>63.3%</strong></td><td>61.6% [55.6, 68.1]</td><td>83.6%</td><td>36</td></tr>
+          <tr><th scope="row">Minimal Active Harness</th><td>75.6%</td><td>70.7%</td><td>92.7%</td><td>67.5%</td><td>66.0%</td><td>40.0%</td><td><strong>61.8%</strong></td><td>62.1% [55.6, 68.1]</td><td>81.1%</td><td>22</td></tr>
+          <tr class="highlight"><th scope="row">Full Financeharness v3.5</th><td>73.2%</td><td>73.2%</td><td>85.4%</td><td>70.0%</td><td>66.0%</td><td>40.0%</td><td><strong>61.9%</strong></td><td>62.1% [55.6, 68.1]</td><td>84.0%</td><td>23</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- FIGURE 2: Evidence Recall (E) vs End-to-End Accuracy (Acc) -->
+  <figure>
+    <svg viewBox="0 0 860 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Evidence Recall versus End-to-End Accuracy on FinanceBench">
+      <defs>
+        <style>
+          .f1-title { font: 700 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #0f172a; }
+          .f1-lbl { font: 500 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1e293b; }
+          .f1-axis { font: 500 10px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #64748b; }
+          .f1-val { font: 700 10px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+          .f1-leg { font: 600 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #334155; }
+        </style>
+      </defs>
+      <rect x="0" y="0" width="860" height="360" fill="#ffffff" />
+      <text x="20" y="24" class="f1-title">Figure 2: Evidence Recall (E) vs. End-to-End Accuracy (Acc) &amp; Grounded Accuracy (G-Acc) on FinanceBench (N=42)</text>
+      <circle cx="520" cy="40" r="5" fill="#0f766e" />
+      <text x="530" y="44" class="f1-leg">Evidence Recall (E)</text>
+      <circle cx="650" cy="40" r="5" fill="#1d4ed8" />
+      <text x="660" y="44" class="f1-leg">End-to-End Acc</text>
+      <rect x="758" y="35" width="9" height="9" fill="#d97706" rx="1.5" />
+      <text x="772" y="44" class="f1-leg">G-Acc</text>
+
+      <g stroke="#e2e8f0" stroke-width="1">
+        <line x1="220" y1="54" x2="220" y2="322" />
+        <line x1="340" y1="54" x2="340" y2="322" stroke-dasharray="3,3" />
+        <line x1="460" y1="54" x2="460" y2="322" stroke-dasharray="3,3" />
+        <line x1="580" y1="54" x2="580" y2="322" stroke-dasharray="3,3" />
+        <line x1="700" y1="54" x2="700" y2="322" stroke-dasharray="3,3" />
+        <line x1="820" y1="54" x2="820" y2="322" />
+      </g>
+      <text x="220" y="340" text-anchor="middle" class="f1-axis">0%</text>
+      <text x="340" y="340" text-anchor="middle" class="f1-axis">20%</text>
+      <text x="460" y="340" text-anchor="middle" class="f1-axis">40%</text>
+      <text x="580" y="340" text-anchor="middle" class="f1-axis">60%</text>
+      <text x="700" y="340" text-anchor="middle" class="f1-axis">80%</text>
+      <text x="820" y="340" text-anchor="middle" class="f1-axis">100%</text>
+      <text x="520" y="355" text-anchor="middle" class="f1-axis">Percentage of FinanceBench Holdout Items (N=42)</text>
+
+      <rect x="670" y="54" width="150" height="268" fill="#f0fdfa" opacity="0.55" />
+      <text x="745" y="67" text-anchor="middle" class="f1-axis" fill="#0f766e">High-Recall Zone (E ≥ 76%)</text>
+
+      <!-- 1. Dory-1.0-4B (3072): E=90.5, Acc=7.1 -->
+      <text x="210" y="84" text-anchor="end" class="f1-lbl">Dory-1.0-4B (3072 tok)</text>
+      <line x1="262.6" y1="80" x2="763.0" y2="80" stroke="#fca5a5" stroke-width="3" />
+      <circle cx="262.6" cy="80" r="5.5" fill="#1d4ed8" />
+      <circle cx="763.0" cy="80" r="5.5" fill="#0f766e" />
+      <text x="271" y="84" class="f1-val" fill="#1d4ed8">7.1%</text>
+      <text x="771" y="84" class="f1-val" fill="#0f766e">90.5%</text>
+      <text x="515" y="75" text-anchor="middle" class="f1-axis" fill="#b91c1c">83.4 pp truncation gap</text>
+
+      <!-- 2. Dory-1.0-4B (8192): E=90.2, Acc=24.4 -->
+      <text x="210" y="114" text-anchor="end" class="f1-lbl">Dory-1.0-4B (8192 tok)</text>
+      <line x1="366.4" y1="110" x2="761.2" y2="110" stroke="#cbd5e1" stroke-width="2.5" />
+      <circle cx="366.4" cy="110" r="5.5" fill="#1d4ed8" />
+      <circle cx="761.2" cy="110" r="5.5" fill="#0f766e" />
+      <text x="375" y="114" class="f1-val" fill="#1d4ed8">24.4%</text>
+      <text x="770" y="114" class="f1-val" fill="#0f766e">90.2%</text>
+
+      <!-- 3. Qwen3.5-4B Passive RAG -->
+      <text x="210" y="144" text-anchor="end" class="f1-lbl">Qwen3.5-4B Passive RAG</text>
+      <line x1="220" y1="140" x2="677.2" y2="140" stroke="#fde68a" stroke-width="2.5" />
+      <rect x="216" y="135.5" width="9" height="9" fill="#d97706" rx="1.5" />
+      <circle cx="534.4" cy="140" r="5.5" fill="#1d4ed8" />
+      <circle cx="677.2" cy="140" r="5.5" fill="#0f766e" />
+      <text x="230" y="144" class="f1-val" fill="#b45309">0.0% G-Acc</text>
+      <text x="543" y="144" class="f1-val" fill="#1d4ed8">52.4%</text>
+      <text x="686" y="144" class="f1-val" fill="#0f766e">76.2%</text>
+
+      <!-- 4. Qwen3.5-4B Base (v3.5) -->
+      <text x="210" y="174" text-anchor="end" class="f1-lbl">Qwen3.5-4B Base (v3.5)</text>
+      <line x1="659.2" y1="170" x2="732.4" y2="170" stroke="#93c5fd" stroke-width="2.5" />
+      <rect x="654.7" y="165.5" width="9" height="9" fill="#d97706" rx="1.5" />
+      <circle cx="659.2" cy="170" r="5" fill="#1d4ed8" />
+      <circle cx="732.4" cy="170" r="5.5" fill="#0f766e" />
+      <text x="650" y="174" text-anchor="end" class="f1-val" fill="#1d4ed8">73.2% (G=73.2%)</text>
+      <text x="741" y="174" class="f1-val" fill="#0f766e">85.4%</text>
+
+      <!-- 5. Qwen3.5-4B RL-Only -->
+      <text x="210" y="204" text-anchor="end" class="f1-lbl" font-weight="700">Qwen3.5-4B RL-Only</text>
+      <line x1="620.2" y1="200" x2="727.0" y2="200" stroke="#93c5fd" stroke-width="2.5" />
+      <rect x="615.7" y="195.5" width="9" height="9" fill="#d97706" rx="1.5" />
+      <circle cx="662.8" cy="200" r="5.5" fill="#1d4ed8" />
+      <circle cx="727.0" cy="200" r="5.5" fill="#0f766e" />
+      <text x="611" y="204" text-anchor="end" class="f1-val" fill="#b45309">66.7%</text>
+      <text x="671" y="204" class="f1-val" fill="#1d4ed8">73.8%</text>
+      <text x="736" y="204" class="f1-val" fill="#0f766e">84.5%</text>
+
+      <!-- 6. Qwen3.5-9B Base -->
+      <text x="210" y="234" text-anchor="end" class="f1-lbl">Qwen3.5-9B Base (2.25×)</text>
+      <line x1="691.6" y1="230" x2="784.0" y2="230" stroke="#cbd5e1" stroke-width="2.5" />
+      <rect x="687.1" y="225.5" width="9" height="9" fill="#d97706" rx="1.5" />
+      <circle cx="719.8" cy="230" r="5.5" fill="#1d4ed8" />
+      <circle cx="784.0" cy="230" r="5.5" fill="#0f766e" />
+      <text x="682" y="234" text-anchor="end" class="f1-val" fill="#b45309">78.6%</text>
+      <text x="729" y="234" class="f1-val" fill="#1d4ed8">83.3%</text>
+      <text x="793" y="234" class="f1-val" fill="#0f766e">94.0%</text>
+
+      <!-- 7. Claude Sonnet 5.5 -->
+      <text x="210" y="264" text-anchor="end" class="f1-lbl">Claude Sonnet 5.5 (Frontier)</text>
+      <line x1="577.0" y1="260" x2="791.2" y2="260" stroke="#cbd5e1" stroke-width="2.5" />
+      <rect x="572.5" y="255.5" width="9" height="9" fill="#d97706" rx="1.5" />
+      <circle cx="648.4" cy="260" r="5.5" fill="#1d4ed8" />
+      <circle cx="791.2" cy="260" r="5.5" fill="#0f766e" />
+      <text x="568" y="264" text-anchor="end" class="f1-val" fill="#b45309">59.5%</text>
+      <text x="657" y="264" class="f1-val" fill="#1d4ed8">71.4%</text>
+      <text x="800" y="264" class="f1-val" fill="#0f766e">95.2%</text>
+
+      <!-- 8. Muse-Glimmer-30B Base (Teacher) -->
+      <text x="210" y="294" text-anchor="end" class="f1-lbl">Muse-Glimmer-30B (Teacher)</text>
+      <line x1="644.2" y1="290" x2="797.8" y2="290" stroke="#cbd5e1" stroke-width="2.5" />
+      <rect x="639.7" y="285.5" width="9" height="9" fill="#d97706" rx="1.5" />
+      <circle cx="732.4" cy="290" r="5.5" fill="#1d4ed8" />
+      <circle cx="797.8" cy="290" r="5.5" fill="#0f766e" />
+      <text x="635" y="294" text-anchor="end" class="f1-val" fill="#b45309">70.7%</text>
+      <text x="741" y="294" class="f1-val" fill="#1d4ed8">85.4%</text>
+      <text x="806" y="294" class="f1-val" fill="#0f766e">96.3%</text>
+
+      <!-- 9. GLM-5.3-Flash (Frontier) -->
+      <text x="210" y="320" text-anchor="end" class="f1-lbl">GLM-5.3-Flash (Frontier)</text>
+      <line x1="706.0" y1="316" x2="805.6" y2="316" stroke="#93c5fd" stroke-width="2.5" />
+      <rect x="701.5" y="311.5" width="9" height="9" fill="#d97706" rx="1.5" />
+      <circle cx="748.6" cy="316" r="5.5" fill="#1d4ed8" />
+      <circle cx="805.6" cy="316" r="5.5" fill="#0f766e" />
+      <text x="697" y="320" text-anchor="end" class="f1-val" fill="#b45309">81.0%</text>
+      <text x="757" y="320" class="f1-val" fill="#1d4ed8">88.1%</text>
+      <text x="813" y="320" class="f1-val" fill="#0f766e">97.6%</text>
+    </svg>
+    <figcaption>
+      <strong>Figure 2:</strong> Evidence Recall (<code>E</code>, teal) vs. End-to-End Accuracy (<code>Acc</code>, blue) and Grounded Accuracy (<code>G-Acc</code>, amber) on FinanceBench (<code>N=42</code>). Across every model—from 4B Passive RAG (<code>E=76.2%</code>) and <code>Dory-1.0-4B</code> (<code>E=90.5%</code>) to frontier <code>GLM-5.3-Flash</code> (<code>E=97.6%</code>)—evidence discovery is largely solved; the retrieval-to-accuracy gap is governed by execution discipline, token budgets, and receipt grounding.
+    </figcaption>
+  </figure>
+
+  <h2>6. Cross-Architecture Failure Regimes &amp; Looped Transformer Analysis</h2>
+  <h3>6.1 Orthogonal Failure Modes Across Four Sub-10B Paradigms</h3>
+  <p>
+    Testing four distinct sub-10B architectural paradigms under the identical <code>Financeharness v3.5</code> environment reveals that model families fail for fundamentally different mechanistic reasons (Table 4):
+  </p>
+  <ul>
+    <li><strong><code>Qwen3.5-4B</code> (Hybrid 3:1 Gated DeltaNet + Full Attention; 61.9% Macro, 84.0% F, 73.4% Acc|F):</strong> Strongest balanced base sub-10B agent; 0 <code>assistant_without_finish</code> errors and moderate 23 <code>GenTokLim</code> truncations.</li>
+    <li><strong><code>Gemma-4-E4B-it</code> (Dense Multimodal; 53.2% Macro, 92.5% F, 57.8% Acc|F):</strong> Highest base finish compliance (0 truncations, 4.47 calls, 41.5s latency) but lower conditional precision (57.8% <code>Acc|F</code>), reflecting weaker multi-step quantitative synthesis despite clean tool syntax.</li>
+    <li><strong><code>LFM2.5-8B-A1B</code> (1B-Active Sparse MoE; 23.6% Macro, 53.4% F, 47.3% Acc|F):</strong> Suffers acute termination breakdown (79 <code>assistant_without_finish</code> + 14 <code>tool_call_limit</code>, 8.53 mean calls), looping over search queries without committing to a terminal <code>finish</code> call.</li>
+    <li><strong><code>Dory-1.0-4B</code> (Looped Normalized-GPT; 32.5% &rarr; 40.6% Macro, 85.0% &rarr; 84.9% Acc|F):</strong> Exhibits frontier-level precision conditioned on finishing, yet is severely penalized by uncalibrated reasoning length and tool-termination mismatches under standard harness defaults—analyzed in depth below.</li>
+  </ul>
+
+  <div class="table-wrap">
+    <div id="t4-caption" class="table-caption"><strong>Table 4:</strong> Sub-10B Cross-Architecture Diagnostic on Locked <code>N=232</code> (<code>Financeharness v3.5</code>, <code>T=0.0</code>).</div>
+    <div tabindex="0" role="region" aria-labelledby="t4-caption" class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Model (Architectural Family)</th>
+            <th>Max Tok</th>
+            <th>FB Acc</th>
+            <th>FAB Acc</th>
+            <th>FR Acc</th>
+            <th>FSC Acc</th>
+            <th>Macro Acc</th>
+            <th>Macro F</th>
+            <th>Acc|F</th>
+            <th>GenTokLim</th>
+            <th>NoFinish</th>
+            <th>Calls</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="highlight"><th scope="row">Qwen3.5-4B Base (Hybrid GDN)</th><td>3072</td><td>73.2%</td><td>70.0%</td><td>66.0%</td><td>40.0%</td><td><strong>61.9%</strong></td><td>84.0%</td><td>73.4%</td><td>23</td><td>0</td><td>5.81</td></tr>
+          <tr><th scope="row">Gemma-4-E4B-it (Multimodal Dense)</th><td>3072</td><td>50.0%</td><td>55.0%</td><td>68.0%</td><td>40.0%</td><td><strong>53.2%</strong></td><td>92.5%</td><td>57.8%</td><td>0</td><td>15</td><td>4.47</td></tr>
+          <tr><th scope="row">Dory-1.0-4B (Looped nGPT, 3072 tok)</th><td>3072</td><td>7.1%</td><td>30.0%</td><td>49.0%</td><td>44.0%</td><td><strong>32.5%</strong></td><td>40.3%</td><td>85.0%</td><td>86</td><td>43</td><td>4.68</td></tr>
+          <tr class="highlight"><th scope="row">Dory-1.0-4B (Looped nGPT, 8192 tok)</th><td>8192</td><td>24.4%</td><td>37.5%</td><td>53.0%</td><td>48.0%</td><td><strong>40.6%</strong></td><td>50.1%</td><td>84.9%</td><td>1</td><td>74</td><td>5.27</td></tr>
+          <tr><th scope="row">LFM2.5-8B-A1B (1B-Active MoE)</th><td>3072</td><td>9.8%</td><td>20.0%</td><td>49.0%</td><td>16.0%</td><td><strong>23.6%</strong></td><td>53.4%</td><td>47.3%</td><td>0</td><td>79</td><td>8.53</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <h3>6.2 Looped Transformers in Agentic Harnesses: Causal Token-Budget Proof &amp; Bottleneck Diagnosis on Dory-1.0-4B</h3>
+  <p>
+    Recurrent-depth and looped transformers—formalized theoretically by Saunshi et al. (2025) and scaled empirically in Huginn (Geiping et al., 2025) and NVIDIA Nemotron Labs' <code>Dory-1.0-4B</code> (Fishman et al., 2026)—are explicitly built to substitute iterative latent depth (8 input layers + 20 shared recurrent layers iterated $k \in \{1..4\}$ times + 8 output layers, with last-loop KV caching) for parameter count and verbose chain-of-thought. Yet little prior work has tested how looped transformers behave inside multi-turn tool-use agent harnesses.
+  </p>
+  <p>
+    Our locked <code>N=232</code> evaluation reveals a striking systems paradox. Whenever <code>Dory-1.0-4B</code> completes a valid <code>finish</code> submission, its reasoning quality rivals models an order of magnitude larger: it achieves <strong>85.0%</strong> macro conditional precision (<code>Acc|F</code>) at <code>3072</code> tokens and <strong>84.9%</strong> at <code>8192</code> tokens—matching <code>GLM-5.3-Flash</code> (84.4%) and <code>Claude Sonnet 5.5</code> (84.2%), hitting <strong>100.0% (10/10)</strong> on finished FinanceBench items and <strong>88.2% (15/17)</strong> on FinAgentBench, and ranking <strong>#1 among all evaluated base sub-10B (4B &amp; 9B) models on open-web multi-hop FinSearchComp (48.0%</strong> vs. 40.0% for <code>Qwen3.5-4B Base</code>, <code>Qwen3.5-9B Base</code>, and <code>Gemma-4-E4B-it</code>). Despite high evidence recall (<code>E = 90.2%&ndash;90.5%</code> on FinanceBench), raw accuracy at <code>max_tokens=3072</code> collapses to <strong>32.54%</strong> (7.1% FB) because <strong>86/232 (37.1%)</strong> episodes hit <code>generation_token_limit</code> mid-thought.
+  </p>
+  <p>
+    <strong>Causal Intervention I — Token Budget (<code>3072 &rarr; 8192</code>):</strong> Re-evaluating the identical checkpoint under identical greedy decoding (<code>T=0.0</code>) at <code>max_tokens=8192</code> causes <code>generation_token_limit</code> truncations to collapse by 98.8% (<strong>86 &rarr; 1</strong>), lifts macro finish rate by +9.8 pp (40.29% &rarr; 50.08%), more than triples FinanceBench accuracy (7.1% [3/42] &rarr; 23.8% [10/42]; 24.4% of 41 scored), and boosts macro accuracy by <strong>+8.04 pp</strong> (32.54% &rarr; 40.58%; micro +6.9 pp, exact McNemar <strong><em>p</em> = 0.0440*</strong>) while holding <code>Acc|F</code> virtually constant (<strong>85.05% vs. 84.90%</strong>). Eliminating CoT truncation exposed two exact residual harness bottlenecks at <code>8192</code>: <strong>74/232 <code>assistant_without_finish</code></strong> prose answers (22 FB, 15 FAB, 29 FR, 8 FSC)—because standard <code>v3.5</code> only triggered forced-<code>finish</code> on <code>tool_call_limit</code>—and <strong>31/232 <code>TimeoutError</code></strong>s (10 FB, 8 FAB, 6 FR, 7 FSC) from recurrent passes exceeding the 480s per-turn client timeout.
+  </p>
+  <p>
+    <strong>Causal Intervention II — Step A Harness Recovery (Zero Weight Updates):</strong> Testing our four-factor prediction directly, we add a single forced-<code>finish</code> recovery turn on <code>assistant_without_finish</code> and raise the per-turn client timeout to accommodate 8,192-token looped passes, keeping model weights and greedy decoding (<code>T=0.0</code>) 100% unchanged. Forced-<code>finish</code> recovery triggers 83 times and succeeds <strong>78/83 (94.0%)</strong>; <code>TimeoutError</code> drops <strong>31 &rarr; 0</strong>, <code>NoFinish</code> drops <strong>74 &rarr; 4</strong> (100% eliminated on MultiBench), and macro finish rate jumps from <strong>50.1% &rarr; 85.1%</strong> (204/232 finished). As a direct result, <code>Dory-1.0-4B Base (Step A)</code> surges to <strong>67.8% macro / 71.1% micro</strong> [65.1, 76.7]—a <strong>+27.2 pp</strong> jump over <code>8192 v3.5</code> (discordant 11/74, exact McNemar <strong><em>p</em> = 1.29&times;10<sup>&minus;12</sup> ***</strong>) and a <strong>+35.3 pp macro (+34.1 pp micro)</strong> gain over <code>3072 v3.5</code> with zero training! Every benchmark surges: FinanceBench 23.8% &rarr; <strong>64.3%</strong> (+40.5 pp, <em>p</em> = 0.00049; <code>E=93.9%</code>, <code>Acc|F=93.1%</code>, <code>G-Acc=59.5%</code>), FinAgentBench 37.5% &rarr; <strong>70.0%</strong> (+32.5 pp, <em>p</em> = 0.0044), FinRetrieval 53.0% &rarr; <strong>83.0%</strong> (+30.0 pp, 0/30 discordant, <em>p</em> = 1.86&times;10<sup>&minus;9</sup>—tying 30B teacher <code>Muse-Glimmer-30B Base</code> and beating <code>Qwen3.5-9B Base</code> 71.0%, <em>p</em> = 0.0042), and FinSearchComp 48.0% &rarr; <strong>54.0%</strong> (#1 among all 4B/9B models). Across locked <code>N=232</code>, untuned <code>Dory-1.0-4B (Step A)</code> significantly outperforms <code>Qwen3.5-4B Base</code> (+9.0 pp micro, <em>p</em> = 0.0055) and matches both 2.25&times;-larger <code>Qwen3.5-9B Base</code> (<em>p</em> = 0.2430) and RL-trained <code>Qwen3.5-4B RL-Only</code> (<em>p</em> = 0.4799).
+  </p>
+
+  <!-- FIGURE 3: Dory-1.0-4B Causal Budget Shift & Step A Harness Recovery -->
+  <figure>
+    <svg viewBox="0 0 860 355" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dory-1.0-4B Causal CoT-Budget and Step A Harness Recovery Proof">
+      <defs>
+        <style>
+          .fd-title { font: 700 12.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #0f172a; }
+          .fd-subt { font: 700 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1e293b; }
+          .fd-lbl { font: 600 10px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1e293b; }
+          .fd-val { font: 700 9px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+          .fd-axis { font: 500 9.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #64748b; }
+        </style>
+      </defs>
+      <rect x="0" y="0" width="860" height="355" fill="#ffffff" />
+      <text x="16" y="23" class="fd-title">Figure 3: Looped Transformer (Dory-1.0-4B) Two-Stage Zero-Training Causal Harness Proof (N=232, T=0.0)</text>
+
+      <!-- Left Panel: Outcome Partition -->
+      <rect x="16" y="38" width="406" height="304" rx="6" fill="#f8fafc" stroke="#e2e8f0" />
+      <text x="28" y="57" class="fd-subt">A. Episode Outcome Partition (N=232 Items)</text>
+
+      <!-- Legend for Panel A -->
+      <rect x="28" y="67" width="10" height="10" fill="#1d4ed8" rx="1.5" />
+      <text x="42" y="76" class="fd-axis">Finish (Acc=1)</text>
+      <rect x="114" y="67" width="10" height="10" fill="#93c5fd" rx="1.5" />
+      <text x="128" y="76" class="fd-axis">Finish (Wrong)</text>
+      <rect x="198" y="67" width="10" height="10" fill="#b91c1c" rx="1.5" />
+      <text x="212" y="76" class="fd-axis">GenTokLim</text>
+      <rect x="270" y="67" width="10" height="10" fill="#d97706" rx="1.5" />
+      <text x="284" y="76" class="fd-axis">NoFinish</text>
+      <rect x="334" y="67" width="10" height="10" fill="#64748b" rx="1.5" />
+      <text x="348" y="76" class="fd-axis">Timeout</text>
+
+      <!-- Width = 360px => 1.5517 px per item -->
+      <!-- Bar 1: @3072: Correct=86 (133.4), Wrong=16 (24.8), GenTokLim=86 (133.4), NoFinish+1=44 (68.4) -->
+      <text x="28" y="103" class="fd-lbl">1. v3.5 @3072 tok — 32.5% Macro (37.1% Micro | 85.0% Acc|F)</text>
+      <rect x="28" y="110" width="133.4" height="26" fill="#1d4ed8" />
+      <text x="94.7" y="127" text-anchor="middle" class="fd-val" fill="#ffffff">86</text>
+      <rect x="161.4" y="110" width="24.8" height="26" fill="#93c5fd" />
+      <text x="173.8" y="127" text-anchor="middle" class="fd-val" fill="#1e3a8a">16</text>
+      <rect x="186.2" y="110" width="133.4" height="26" fill="#b91c1c" />
+      <text x="252.9" y="127" text-anchor="middle" class="fd-val" fill="#ffffff">86 (37.1%)</text>
+      <rect x="319.6" y="110" width="68.4" height="26" fill="#d97706" />
+      <text x="353.8" y="127" text-anchor="middle" class="fd-val" fill="#ffffff">43+1</text>
+
+      <text x="208" y="153" text-anchor="middle" class="fd-val" fill="#0f766e">↓ Stage 1: max_tokens 3072 → 8192 (+8.04pp, p=0.044*)</text>
+
+      <!-- Bar 2: @8192: Correct=102 (158.3), Wrong=24 (37.2), GenTokLim=1 (2.0), NoFinish=74 (114.4), Timeout=31 (48.1) -->
+      <text x="28" y="172" class="fd-lbl">2. v3.5 @8192 tok — 40.6% Macro (44.0% Micro | 84.9% Acc|F)</text>
+      <rect x="28" y="179" width="158.3" height="26" fill="#1d4ed8" />
+      <text x="107.1" y="196" text-anchor="middle" class="fd-val" fill="#ffffff">102</text>
+      <rect x="186.3" y="179" width="37.2" height="26" fill="#93c5fd" />
+      <text x="204.9" y="196" text-anchor="middle" class="fd-val" fill="#1e3a8a">24</text>
+      <rect x="223.5" y="179" width="2.0" height="26" fill="#b91c1c" />
+      <rect x="225.5" y="179" width="114.4" height="26" fill="#d97706" />
+      <text x="282.7" y="196" text-anchor="middle" class="fd-val" fill="#ffffff">74 NoFinish</text>
+      <rect x="339.9" y="179" width="48.1" height="26" fill="#64748b" />
+      <text x="364.0" y="196" text-anchor="middle" class="fd-val" fill="#ffffff">31</text>
+
+      <text x="208" y="222" text-anchor="middle" class="fd-val" fill="#1d4ed8">↓ Stage 2 (Step A): Forced-finish + Timeout (+27.2pp, p=1.29e-12***)</text>
+
+      <!-- Bar 3: Step A: Correct=165 (256.0), Wrong=39 (60.5), GenTokLim=23 (35.7), NoFinish+ToolLim=5 (7.8) -->
+      <text x="28" y="241" class="fd-lbl" font-weight="700">3. Step A @8192 — 67.8% Macro (71.1% Micro | 80.2% Acc|F)</text>
+      <rect x="28" y="248" width="256.0" height="28" fill="#1d4ed8" />
+      <text x="156.0" y="266" text-anchor="middle" class="fd-val" fill="#ffffff">165 Correct (71.1% Micro)</text>
+      <rect x="284.0" y="248" width="60.5" height="28" fill="#93c5fd" />
+      <text x="314.2" y="266" text-anchor="middle" class="fd-val" fill="#1e3a8a">39</text>
+      <rect x="344.5" y="248" width="35.7" height="28" fill="#b91c1c" />
+      <text x="362.3" y="266" text-anchor="middle" class="fd-val" fill="#ffffff">23</text>
+      <rect x="380.2" y="248" width="7.8" height="28" fill="#d97706" />
+
+      <!-- Summary pill -->
+      <rect x="28" y="286" width="380" height="44" rx="4" fill="#eff6ff" stroke="#bfdbfe" />
+      <text x="38" y="303" class="fd-val" fill="#1d4ed8">Zero Weight Updates: +35.3pp Macro / +34.1pp Micro vs. 3072</text>
+      <text x="38" y="319" class="fd-axis" fill="#1e3a8a">Timeout 31→0; NoFinish 74→4; Forced-finish 78/83 (94.0%); matches 9B Base</text>
+
+      <!-- Right Panel: Per-Benchmark Accuracy Progression -->
+      <rect x="434" y="38" width="410" height="304" rx="6" fill="#ffffff" stroke="#e2e8f0" />
+      <text x="446" y="57" class="fd-subt">B. Per-Benchmark Progression (@3072 → @8192 → Step A)</text>
+
+      <rect x="446" y="67" width="10" height="10" fill="#cbd5e1" rx="1.5" />
+      <text x="460" y="76" class="fd-axis">@3072</text>
+      <rect x="506" y="67" width="10" height="10" fill="#60a5fa" rx="1.5" />
+      <text x="520" y="76" class="fd-axis">@8192</text>
+      <rect x="566" y="67" width="10" height="10" fill="#1d4ed8" rx="1.5" />
+      <text x="580" y="76" class="fd-axis">Step A (0 training)</text>
+      <rect x="688" y="63" width="144" height="18" rx="9" fill="#f0fdfa" stroke="#99f6e4" />
+      <text x="760" y="75" text-anchor="middle" class="fd-val" fill="#0f766e">FR 83% ties 30B Base</text>
+
+      <!-- Grid: y=292 is 0%, y=92 is 100% => 2.0px per 1% -->
+      <g stroke="#e2e8f0" stroke-width="1">
+        <line x1="472" y1="292" x2="830" y2="292" stroke="#94a3b8" />
+        <line x1="472" y1="252" x2="830" y2="252" stroke-dasharray="3,3" />
+        <line x1="472" y1="212" x2="830" y2="212" stroke-dasharray="3,3" />
+        <line x1="472" y1="172" x2="830" y2="172" stroke-dasharray="3,3" />
+        <line x1="472" y1="132" x2="830" y2="132" stroke-dasharray="3,3" />
+        <line x1="472" y1="92" x2="830" y2="92" stroke-dasharray="3,3" />
+      </g>
+      <text x="466" y="296" text-anchor="end" class="fd-axis">0%</text>
+      <text x="466" y="256" text-anchor="end" class="fd-axis">20%</text>
+      <text x="466" y="216" text-anchor="end" class="fd-axis">40%</text>
+      <text x="466" y="176" text-anchor="end" class="fd-axis">60%</text>
+      <text x="466" y="136" text-anchor="end" class="fd-axis">80%</text>
+      <text x="466" y="96" text-anchor="end" class="fd-axis">100%</text>
+
+      <!-- FB: 7.1 (14.2) -> 23.8 (47.6) -> 64.3 (128.6) -->
+      <rect x="480" y="277.8" width="16" height="14.2" fill="#cbd5e1" rx="1.5" />
+      <rect x="498" y="244.4" width="16" height="47.6" fill="#60a5fa" rx="1.5" />
+      <rect x="516" y="163.4" width="16" height="128.6" fill="#1d4ed8" rx="1.5" />
+      <text x="524" y="158" text-anchor="middle" class="fd-val" fill="#1d4ed8">64.3</text>
+      <text x="506" y="307" text-anchor="middle" class="fd-lbl">FB</text>
+
+      <!-- FAB: 30.0 (60) -> 37.5 (75) -> 70.0 (140) -->
+      <rect x="550" y="232.0" width="16" height="60.0" fill="#cbd5e1" rx="1.5" />
+      <rect x="568" y="217.0" width="16" height="75.0" fill="#60a5fa" rx="1.5" />
+      <rect x="586" y="152.0" width="16" height="140.0" fill="#1d4ed8" rx="1.5" />
+      <text x="594" y="147" text-anchor="middle" class="fd-val" fill="#1d4ed8">70.0</text>
+      <text x="576" y="307" text-anchor="middle" class="fd-lbl">FAB</text>
+
+      <!-- FR: 49.0 (98) -> 53.0 (106) -> 83.0 (166) -->
+      <rect x="620" y="194.0" width="16" height="98.0" fill="#cbd5e1" rx="1.5" />
+      <rect x="638" y="186.0" width="16" height="106.0" fill="#60a5fa" rx="1.5" />
+      <rect x="656" y="126.0" width="16" height="166.0" fill="#0f766e" rx="1.5" />
+      <text x="664" y="121" text-anchor="middle" class="fd-val" fill="#0f766e">83.0</text>
+      <text x="646" y="307" text-anchor="middle" class="fd-lbl">FR</text>
+
+      <!-- FSC: 44.0 (88) -> 48.0 (96) -> 54.0 (108) -->
+      <rect x="690" y="204.0" width="16" height="88.0" fill="#cbd5e1" rx="1.5" />
+      <rect x="708" y="196.0" width="16" height="96.0" fill="#60a5fa" rx="1.5" />
+      <rect x="726" y="184.0" width="16" height="108.0" fill="#0f766e" rx="1.5" />
+      <text x="734" y="179" text-anchor="middle" class="fd-val" fill="#0f766e">54.0</text>
+      <text x="716" y="307" text-anchor="middle" class="fd-lbl">FSC</text>
+      <text x="716" y="319" text-anchor="middle" class="fd-axis" fill="#0f766e">#1 4B/9B</text>
+
+      <!-- Macro: 32.5 (65.1) -> 40.6 (81.2) -> 67.8 (135.6) -->
+      <rect x="762" y="226.9" width="16" height="65.1" fill="#cbd5e1" rx="1.5" />
+      <rect x="780" y="210.8" width="16" height="81.2" fill="#60a5fa" rx="1.5" />
+      <rect x="798" y="156.4" width="16" height="135.6" fill="#1d4ed8" rx="1.5" />
+      <text x="806" y="151" text-anchor="middle" class="fd-val" fill="#1d4ed8">67.8</text>
+      <text x="788" y="307" text-anchor="middle" class="fd-lbl" font-weight="700">Macro</text>
+      <text x="788" y="319" text-anchor="middle" class="fd-axis" fill="#1d4ed8">+35.3pp</text>
+
+      <text x="446" y="335" class="fd-axis">Uniform N=42 FB denominator (FB Step A: 27/42=64.3%; 27/41=65.9% scored).</text>
+    </svg>
+    <figcaption>
+      <strong>Figure 3:</strong> Two-stage causal harness proof on the looped transformer <code>Dory-1.0-4B</code> (<code>N=232</code>, <code>T=0.0</code>, zero weight updates). Intervening strictly on <code>P(F|E)</code>—first relaxing <code>max_tokens</code> (3,072 &rarr; 8,192: +8.04 pp, <em>p</em> = 0.0440), then adding forced-<code>finish</code> recovery + scaled turn timeouts (Step A: +27.2 pp, <em>p</em> = 1.29&times;10<sup>&minus;12</sup>)—lifts macro accuracy from <strong>32.5% &rarr; 40.6% &rarr; 67.8%</strong> (71.1% micro), matching <code>Qwen3.5-9B Base</code> (67.3%) and <code>Qwen3.5-4B RL-Only</code> (68.0%).
+    </figcaption>
+  </figure>
+
+  <p>
+    Table 5 reports the complete <strong>2&times;2 causal factorial</strong> (<code>Base vs. RL-Only</code> &times; <code>Standard v3.5 vs. Step A Harness</code>) on <code>Dory-1.0-4B</code> (<code>N=232</code>, <code>T=0.0</code>). Four-round capacity-matched <strong>RL-Only Shaped GRPO (Step B)</strong> on the disjoint 740-item training pool (<code>T=0.7</code>, <code>max_tokens=6144</code>, LoRA <code>r=32, &alpha;=64</code>, <code>lr=2e-5</code>, <code>kl_coef=0.02</code>, final <code>mean_kl=0.3076</code>) proves that harness engineering and RL are strictly complementary: (1) RL internalizes native <code>finish</code> discipline—cutting <code>NoFinish</code> from 74 &rarr; 13 (&minus;82.4%) under unmodified v3.5 (+23.1 pp, <em>p</em> = 1.00&times;10<sup>&minus;9</sup>), raising native <code>finish</code> (without recovery) from 54.3% &rarr; 76.7%, cutting recovery triggers 74 &rarr; 30, compressing reasoning tokens by <strong>&minus;27.9%</strong> (5,633 &rarr; 4,061), and reducing wall latency by <strong>&minus;22.4%</strong> (527.2s &rarr; 409.1s); (2) Step A remains statistically essential even after RL (+7.1 pp macro, <em>p</em> = 0.0070) because unmodified v3.5's 480s timeout still drops 36/232 looped turns; and (3) combined <strong>Step B+A</strong> reaches <strong>70.8% macro / 73.3% micro [67.7, 78.9]</strong> (80.0% FAB #1 among all open models; 84.0% FR tied with frontier <code>GLM-5.3-Flash</code>), significantly outperforming 2.25&times;-larger <code>Qwen3.5-9B Base</code> (+6.0 pp micro, <em>p</em> = 0.0436) and matching 7.5&times;-larger <code>Muse-Glimmer-30B GRPO</code> (70.0%, <em>p</em> = 0.7428).
+  </p>
+
+  <div class="table-wrap">
+    <div id="t5-caption" class="table-caption"><strong>Table 5:</strong> Complete 2&times;2 Causal Factorial on Looped Transformer (<code>Dory-1.0-4B</code>, Verified Locked <code>N=232</code>, <code>T=0.0</code>, Uniform <code>N=42</code> FB Denominator).</div>
+    <div tabindex="0" role="region" aria-labelledby="t5-caption" class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Dory-1.0-4B Configuration</th>
+            <th>Max Tok</th>
+            <th>FB Acc</th>
+            <th>FAB Acc</th>
+            <th>FR Acc</th>
+            <th>FSC Acc</th>
+            <th>Macro Acc</th>
+            <th>Micro [95% CI]</th>
+            <th>Macro F</th>
+            <th>GenTokLim</th>
+            <th>NoFinish</th>
+            <th>Timeout</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Base (Financeharness v3.5)</th>
+            <td>3072</td>
+            <td>7.1%</td>
+            <td>30.0%</td>
+            <td>49.0%</td>
+            <td>44.0%</td>
+            <td><strong>32.5%</strong></td>
+            <td>37.1% [31.0, 43.5]</td>
+            <td>40.3%</td>
+            <td>86</td>
+            <td>43</td>
+            <td>0</td>
+          </tr>
+          <tr>
+            <th scope="row">Base (Financeharness v3.5)*</th>
+            <td>8192</td>
+            <td>23.8%</td>
+            <td>37.5%</td>
+            <td>53.0%</td>
+            <td>48.0%</td>
+            <td><strong>40.6%</strong></td>
+            <td>44.0% [37.5, 50.4]</td>
+            <td>50.1%</td>
+            <td>1</td>
+            <td>74</td>
+            <td>31</td>
+          </tr>
+          <tr>
+            <th scope="row">Base + Step A: Forced-Finish + Timeout (0 training)*</th>
+            <td>8192</td>
+            <td>64.3%</td>
+            <td>70.0%</td>
+            <td>83.0%</td>
+            <td><strong>54.0%</strong></td>
+            <td><strong>67.8%</strong></td>
+            <td>71.1% [65.1, 76.7]</td>
+            <td>85.1%</td>
+            <td>23</td>
+            <td>4</td>
+            <td><strong>0</strong></td>
+          </tr>
+          <tr class="section-sep">
+            <th scope="row">Step B: RL-Only GRPO (standard v3.5)</th>
+            <td>8192</td>
+            <td>57.1%</td>
+            <td>72.5%</td>
+            <td>77.0%</td>
+            <td>48.0%</td>
+            <td><strong>63.7%</strong></td>
+            <td>66.4% [59.9, 72.4]</td>
+            <td>76.7%</td>
+            <td><strong>0</strong></td>
+            <td>13</td>
+            <td>36</td>
+          </tr>
+          <tr class="highlight">
+            <th scope="row">Step B + Step A: RL-Only GRPO + Forced-Finish + Timeout*</th>
+            <td>8192</td>
+            <td><strong>69.0%</strong></td>
+            <td><strong>80.0%</strong></td>
+            <td><strong>84.0%</strong></td>
+            <td>50.0%</td>
+            <td><strong>70.8%</strong></td>
+            <td><strong>73.3% [67.7, 78.9]</strong></td>
+            <td><strong>89.2%</strong></td>
+            <td>15</td>
+            <td><strong>4</strong></td>
+            <td><strong>0</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="table-note">*All rows use the uniform <code>N=42</code> FB denominator for exact paired testing (<code>Step A</code> FB: 27/42 = 64.3% [65.9% on 41 scored]; <code>Step B+A</code> FB: 29/42 = 69.0% [70.7% on 41 scored], <code>FB E = 93.9%</code>, <code>G-Acc = 61.0%</code> scored / 59.5% on 42). Paired McNemar tests: <code>8192 &rarr; Step A</code> (+27.2 pp, <em>p</em>=1.29&times;10<sup>&minus;12</sup>); <code>8192 &rarr; Step B (v3.5)</code> (+23.1 pp, <em>p</em>=1.00&times;10<sup>&minus;9</sup>); <code>8192 &rarr; Step B+A</code> (+30.2 pp, <em>p</em>=1.73&times;10<sup>&minus;15</sup>); <code>Step B (v3.5) &rarr; Step B+A</code> (+7.1 pp, <em>p</em>=0.0070); <code>Qwen3.5-9B Base &rarr; Step B+A</code> (+6.0 pp micro, <em>p</em>=0.0436).</div>
+  </div>
+
+  <h2>7. Closing Residual Errors via Post-Training (SFT &amp; On-Policy GRPO)</h2>
+  <p>
+    Once harness engineering addresses retrieval access, executable arithmetic, and receipt provenance, a natural systems question remains: <em>how much of the residual gap in <code>P(F | E)</code> and <code>P(A | E, F)</code> can lightweight weight updates close at 4B scale, and where do hard parameter ceilings persist?</em> Treating SFT and on-policy GRPO as downstream improvement mechanisms rather than architectural changes, we evaluate four post-training rungs on <code>Qwen3.5-4B</code> across both our locked in-domain suite (<code>N=232</code>) and unseen zero-shot OOD filings (<code>N=200</code>), observing a notable regime split (consistent with recent SFT-vs-RL analyses by Chu et al., 2025; Rajani et al., 2025; Shenfeld et al., 2025; Ren et al., 2026; Hou et al., 2026).
+  </p>
+
+  <div class="callout teal">
+    <strong>Post-Training Recovery Summary:</strong> On in-domain agentic retrieval (<code>N=232</code>), capacity-matched <strong>RL-Only (Shaped GRPO)</strong> delivers the strongest residual recovery—reaching <strong>68.0%</strong> macro Acc (+6.5 pp micro over Base, <em>p</em> = 0.0081), matching 2.25&times;-larger <code>Qwen3.5-9B Base</code> (67.3%) with compact 6.47-call trajectories (146.3s). On zero-shot long-horizon OOD filings (<code>DocFinQA N=100</code>), however, <strong>SFT &rarr; On-Policy RL</strong> achieves the highest transfer—reaching <strong>47.0%</strong> (46.0% deterministic numeric, 0 truncations) and <strong>29.5%</strong> OOD macro (<strong>2.46&times;</strong> Passive RAG).
+  </div>
+
+  <h3>7.1 In-Domain (N=232): Cross-Scale Trajectory Anchoring vs. Capacity-Matched RL</h3>
+  <p>
+    Our 30B open RL teacher (<code>Muse-Glimmer-30B</code>) solves tasks via long, exploratory 10.2&ndash;11.2 call traces. Distilling 566 verified <code>R=1.0</code> teacher trajectories into <code>Qwen3.5-4B</code> via SFT induces <strong>trajectory-length anchoring</strong>: mean calls jump from <strong>5.81 &rarr; 8.66</strong>, mean wall time nearly triples (<strong>120.2s &rarr; 316.5s</strong>), and macro finish rate drops from 84.0% to 79.9% (<code>GenTokLim</code> 23 &rarr; 27; <code>ToolLim</code> 7 &rarr; 15). Although SFT boosts structured FinRetrieval (66.0% &rarr; 77.0%), it regresses on FinanceBench (73.2% &rarr; 68.3%) and FinAgentBench (70.0% &rarr; 62.5%), yielding a non-significant +0.7 pp macro delta (<em>p</em> = 0.3222). Running GRPO from the SFT checkpoint (<code>SFT &rarr; RL</code>) restores FinAgentBench (+12.5 pp &rarr; 75.0%) and finish rate (+5.5 pp &rarr; 85.4%), yet KL regularization (<code>kl_coef=0.02</code>) anchors the policy to long <strong>9.50-call</strong> trajectories (364.9s), capping in-domain macro accuracy at 64.0% (<em>p</em> = 0.2116 vs. Base).
+  </p>
+  <p>
+    By contrast, running Shaped GRPO directly from <code>Qwen3.5-4B Base</code> (<strong>RL-Only</strong>) preserves the base model's capacity-matched planning horizon—consistent with <em>RL's Razor</em> (Shenfeld et al., 2025) and "scalpel" amplification (Rajani et al., 2025): mean calls remain compact at <strong>6.47</strong> (146.3s), <code>GenTokLim</code> drops 61% (23 &rarr; 9), all 9 base <code>TimeoutError</code>s vanish, macro finish rate climbs to <strong>91.2%</strong>, and accuracy improves across every benchmark (FB 73.8%, FAB 75.0%, FR 73.0%, FSC 50.0% &rarr; <strong>68.0% macro</strong>, <em>p</em> = 0.0081), achieving statistical parity with 2.25&times;-larger <code>Qwen3.5-9B Base</code> (67.3%, <em>p</em> = 0.7359).
+  </p>
+
+  <h3>7.2 Zero-Shot Long-Horizon OOD (DocFinQA + FinDER, N=200): Why SFT &rarr; RL Flips to #1</h3>
+  <p>
+    Table 6 reveals the exact mirror image under zero-shot distribution shift (<code>DocFinQA N=100</code> + <code>FinDER N=100</code>). Passive Dense RAG + 8B Reranker collapses to <strong>12.0%</strong> OOD macro accuracy (21.0% DocFinQA with 25 timeouts and 46 truncations; 3.0% FinDER), despite achieving <strong>91.2%</strong> retrieval recall on DocFinQA. Moving to <code>Financeharness v3.5</code> immediately doubles OOD macro accuracy to <strong>24.5%</strong> (2.04&times; Passive RAG). <code>RL-Only</code> raises OOD macro further to <strong>26.5%</strong> and attains the highest OOD evidence recall (<strong>74.8%</strong>; FinDER 14.0%, <code>E=60.5%</code>). Crucially, on unseen 550k-character 10-K filings in <code>DocFinQA</code>—where deeper multi-step search is rewarded rather than penalized—the exploration habits inherited from the 30B teacher, now paired with GRPO's termination control (<code>F</code> = 85.0%, 0 truncations), drive <code>SFT &rarr; RL</code> to <strong>47.0%</strong> accuracy (46.0% deterministic numeric match) and the top OOD macro accuracy of <strong>29.5%</strong> (<strong>2.46&times;</strong> Passive RAG, +5.0 pp over Base).
+  </p>
+
+  <div class="table-wrap">
+    <div id="t6-caption" class="table-caption"><strong>Table 6:</strong> Zero-Shot Out-of-Distribution (OOD) Retrieval Transfer (<code>DocFinQA N=100</code> + <code>FinDER N=100</code>, <code>T=0.0</code>, <code>max_tokens=3072</code>, strictly 0% overlap with all train/eval items).</div>
+    <div tabindex="0" role="region" aria-labelledby="t6-caption" class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Model (<code>Qwen/Qwen3.5-4B</code>)</th>
+            <th>DocFinQA Acc (Det-Num)</th>
+            <th>DocFinQA E</th>
+            <th>DocFinQA F</th>
+            <th>FinDER Acc</th>
+            <th>FinDER E</th>
+            <th>FinDER F</th>
+            <th>OOD Macro Acc</th>
+            <th>OOD Macro E</th>
+            <th>OOD Macro F</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Passive Dense RAG + Reranker*</th><td>21.0% (19.0%)</td><td>91.2%</td><td>29.0%</td><td>3.0%</td><td>50.0%</td><td>6.0%</td><td><strong>12.0%</strong></td><td>70.6%</td><td>17.5%</td></tr>
+          <tr><th scope="row">Base (Financeharness v3.5)</th><td>38.0% (38.0%)</td><td>88.3%</td><td>71.0%</td><td>11.0%</td><td>56.5%</td><td>66.0%</td><td><strong>24.5%</strong></td><td>72.4%</td><td>68.5%</td></tr>
+          <tr><th scope="row">RL-Only (Shaped GRPO, v3.5)</th><td>39.0% (38.0%)</td><td>89.2%</td><td>69.0%</td><td><strong>14.0%</strong></td><td><strong>60.5%</strong></td><td>55.0%</td><td><strong>26.5%</strong></td><td><strong>74.8%</strong></td><td>62.0%</td></tr>
+          <tr class="highlight"><th scope="row">SFT &rarr; On-Policy RL (v3.5)</th><td><strong>47.0% (46.0%)</strong></td><td>89.0%</td><td><strong>85.0%</strong></td><td>12.0%</td><td>55.5%</td><td><strong>74.0%</strong></td><td><strong>29.5%</strong></td><td>72.2%</td><td><strong>79.5%</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="table-note">*Passive Dense RAG on DocFinQA incurred 25 <code>TimeoutError</code>s and 46 <code>generation_token_limit</code>s; even excluding all 25 timeouts, Passive RAG DocFinQA is 21/75 = 28.0% vs. 47.0% (0 truncations) for <code>SFT &rarr; On-Policy RL</code>.</div>
+  </div>
+
+  <!-- FIGURE 4: In-Domain vs Zero-Shot OOD Post-Training Comparison -->
+  <figure>
+    <svg viewBox="0 0 860 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="In-Domain versus Zero-Shot OOD Post-Training Comparison">
+      <defs>
+        <style>
+          .f2-title { font: 700 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #0f172a; }
+          .f2-lbl { font: 600 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1e293b; }
+          .f2-sub { font: 500 9.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #64748b; }
+          .f2-axis { font: 500 10px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #64748b; }
+          .f2-val { font: 700 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+          .f2-leg { font: 600 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #334155; }
+        </style>
+      </defs>
+      <rect x="0" y="0" width="860" height="330" fill="#ffffff" />
+      <text x="20" y="24" class="f2-title">Figure 4: Dual-Regime Post-Training Trade-Off on Qwen3.5-4B — In-Domain (N=232) vs. Zero-Shot OOD (N=200)</text>
+
+      <rect x="425" y="38" width="12" height="10" fill="#1d4ed8" rx="1.5" />
+      <text x="442" y="47" class="f2-leg">In-Domain Macro Acc (N=232)</text>
+      <rect x="615" y="38" width="12" height="10" fill="#0f766e" rx="1.5" />
+      <text x="632" y="47" class="f2-leg">DocFinQA OOD (N=100)</text>
+      <rect x="765" y="38" width="12" height="10" fill="#d97706" rx="1.5" />
+      <text x="782" y="47" class="f2-leg">OOD Macro</text>
+
+      <g stroke="#e2e8f0" stroke-width="1">
+        <line x1="65" y1="275" x2="835" y2="275" stroke="#94a3b8" />
+        <line x1="65" y1="225" x2="835" y2="225" stroke-dasharray="3,3" />
+        <line x1="65" y1="175" x2="835" y2="175" stroke-dasharray="3,3" />
+        <line x1="65" y1="125" x2="835" y2="125" stroke-dasharray="3,3" />
+        <line x1="65" y1="75" x2="835" y2="75" stroke-dasharray="3,3" />
+      </g>
+      <text x="55" y="279" text-anchor="end" class="f2-axis">0%</text>
+      <text x="55" y="229" text-anchor="end" class="f2-axis">20%</text>
+      <text x="55" y="179" text-anchor="end" class="f2-axis">40%</text>
+      <text x="55" y="129" text-anchor="end" class="f2-axis">60%</text>
+      <text x="55" y="79" text-anchor="end" class="f2-axis">80%</text>
+
+      <!-- Group 1: Passive RAG -->
+      <rect x="92" y="124.25" width="30" height="150.75" fill="#1d4ed8" rx="2" />
+      <text x="107" y="119" text-anchor="middle" class="f2-val" fill="#1d4ed8">60.3%</text>
+      <rect x="125" y="222.5" width="30" height="52.5" fill="#0f766e" rx="2" />
+      <text x="140" y="217" text-anchor="middle" class="f2-val" fill="#0f766e">21.0%</text>
+      <rect x="158" y="245" width="30" height="30" fill="#d97706" rx="2" />
+      <text x="173" y="240" text-anchor="middle" class="f2-val" fill="#b45309">12.0%</text>
+      <text x="140" y="295" text-anchor="middle" class="f2-lbl">Passive RAG</text>
+      <text x="140" y="309" text-anchor="middle" class="f2-sub">(N=182 ID)</text>
+
+      <!-- Group 2: Base 4B -->
+      <rect x="247" y="120.25" width="30" height="154.75" fill="#1d4ed8" rx="2" />
+      <text x="262" y="115" text-anchor="middle" class="f2-val" fill="#1d4ed8">61.9%</text>
+      <rect x="280" y="180" width="30" height="95" fill="#0f766e" rx="2" />
+      <text x="295" y="175" text-anchor="middle" class="f2-val" fill="#0f766e">38.0%</text>
+      <rect x="313" y="213.75" width="30" height="61.25" fill="#d97706" rx="2" />
+      <text x="328" y="208" text-anchor="middle" class="f2-val" fill="#b45309">24.5%</text>
+      <text x="295" y="295" text-anchor="middle" class="f2-lbl">Base 4B (v3.5)</text>
+      <text x="295" y="309" text-anchor="middle" class="f2-sub">5.81 calls</text>
+
+      <!-- Group 3: SFT 4B -->
+      <rect x="435" y="118.75" width="30" height="156.25" fill="#1d4ed8" rx="2" />
+      <text x="450" y="113" text-anchor="middle" class="f2-val" fill="#1d4ed8">62.5%</text>
+      <text x="450" y="295" text-anchor="middle" class="f2-lbl">SFT-Only 4B</text>
+      <text x="450" y="309" text-anchor="middle" class="f2-sub">8.66 calls (ID only)</text>
+
+      <!-- Group 4: RL-Only 4B -->
+      <rect x="557" y="105" width="30" height="170" fill="#1d4ed8" rx="2" />
+      <text x="572" y="99" text-anchor="middle" class="f2-val" fill="#1d4ed8">68.0%*</text>
+      <rect x="590" y="177.5" width="30" height="97.5" fill="#0f766e" rx="2" />
+      <text x="605" y="172" text-anchor="middle" class="f2-val" fill="#0f766e">39.0%</text>
+      <rect x="623" y="208.75" width="30" height="66.25" fill="#d97706" rx="2" />
+      <text x="638" y="203" text-anchor="middle" class="f2-val" fill="#b45309">26.5%</text>
+      <text x="605" y="295" text-anchor="middle" class="f2-lbl">RL-Only 4B</text>
+      <text x="605" y="309" text-anchor="middle" class="f2-sub">Best In-Domain (p=0.0081)</text>
+
+      <!-- Group 5: SFT -> RL 4B -->
+      <rect x="712" y="115" width="30" height="160" fill="#1d4ed8" rx="2" />
+      <text x="727" y="110" text-anchor="middle" class="f2-val" fill="#1d4ed8">64.0%</text>
+      <rect x="745" y="157.5" width="30" height="117.5" fill="#0f766e" rx="2" />
+      <text x="760" y="152" text-anchor="middle" class="f2-val" fill="#0f766e">47.0%</text>
+      <rect x="778" y="201.25" width="30" height="73.75" fill="#d97706" rx="2" />
+      <text x="793" y="196" text-anchor="middle" class="f2-val" fill="#b45309">29.5%</text>
+      <text x="760" y="295" text-anchor="middle" class="f2-lbl">SFT → RL 4B</text>
+      <text x="760" y="309" text-anchor="middle" class="f2-sub">Best Zero-Shot OOD (2.46×)</text>
+    </svg>
+    <figcaption>
+      <strong>Figure 4:</strong> Post-training trade-off on <code>Qwen3.5-4B</code> across in-domain (<code>N=232</code>) and zero-shot OOD (<code>DocFinQA N=100</code>, <code>OOD Macro N=200</code>). Capacity-matched <code>RL-Only</code> wins in-domain (68.0%, <em>p</em>=0.0081 vs. Base) with compact 6.47-call trajectories, whereas <code>SFT &rarr; RL</code> wins zero-shot long-horizon OOD (47.0% DocFinQA, 29.5% OOD macro = 2.46&times; Passive RAG).
+    </figcaption>
+  </figure>
+
+  <h2>8. Evaluation Rigor, Serving Efficiency &amp; Honest Limitations</h2>
+  <h3>8.1 Independent Second-Judge Reliability Audit (N=928)</h3>
+  <p>
+    To verify that neither primary scoring nor model ranking depends on judge idiosyncrasies, we re-scored all <code>N=928</code> items across four headline runs (<code>Qwen3.5-4B Base</code>, <code>SFT &rarr; RL</code>, <code>RL-Only</code>, and frontier reference <code>GLM-5.3-Flash</code>) using a completely independent model family (<code>azure/openai/gpt-5-mini</code>) alongside a deterministic numeric-tolerance verifier (&le;1.5% relative tolerance, unit/sign-aware) on all 211 unambiguous numeric-gold submitted items. As Table 7 reports, inter-judge agreement reaches <strong>97.1% raw / Cohen's &kappa; = 0.931</strong> pooled (<strong>96.8% / &kappa; = 0.906</strong> on submitted <code>F=1</code> items), FinanceBench deterministic numeric agreement is <strong>100.0% (&kappa; = 1.000)</strong>, and model rank order is 100% invariant (<code>Base 4B</code> 61.9%/62.2% &lt; <code>SFT+RL 4B</code> 64.0%/64.6% &lt; <code>RL-Only 4B</code> 68.0%/67.0% &lt; <code>GLM-5.3-Flash</code> 82.3%/82.3%).
+  </p>
+
+  <div class="table-wrap">
+    <div id="t7-caption" class="table-caption"><strong>Table 7:</strong> Independent Second-Judge Reliability Audit (<code>DeepSeek-V4.1-Flash</code> vs. <code>azure/openai/gpt-5-mini</code>, 4 Runs, <code>N=928</code>).</div>
+    <div tabindex="0" role="region" aria-labelledby="t7-caption" class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Benchmark / Slice</th>
+            <th>N</th>
+            <th>Primary Acc</th>
+            <th>2nd-Judge Acc</th>
+            <th>Raw Agreement</th>
+            <th>Cohen's &kappa;</th>
+            <th>Numeric Sub (n)</th>
+            <th>Primary vs Det-Num Agr (&kappa;)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">FinanceBench</th><td>168</td><td>73.8%</td><td>72.6%</td><td>97.6%</td><td>0.939</td><td>64</td><td>100.0% (1.000)</td></tr>
+          <tr><th scope="row">FinAgentBench</th><td>160</td><td>77.5%</td><td>73.8%</td><td>95.0%</td><td>0.865</td><td>47</td><td>91.5% (0.669)</td></tr>
+          <tr><th scope="row">FinRetrieval</th><td>400</td><td>75.8%</td><td>75.2%</td><td>99.0%</td><td>0.973</td><td>0</td><td>&mdash;</td></tr>
+          <tr><th scope="row">FinSearchComp</th><td>200</td><td>49.0%</td><td>54.5%</td><td>94.5%</td><td>0.890</td><td>100</td><td>88.0% (0.735)</td></tr>
+          <tr class="highlight"><th scope="row">Pooled (All Items)</th><td>928</td><td>69.9%</td><td>70.0%</td><td><strong>97.1%</strong></td><td><strong>0.931</strong></td><td>211</td><td>92.4% (0.774)</td></tr>
+          <tr><th scope="row">Pooled (Submitted F=1 Only)</th><td>833</td><td>77.9%</td><td>78.0%</td><td><strong>96.8%</strong></td><td><strong>0.906</strong></td><td>211</td><td>&mdash;</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <h3>8.2 Stochastic Multi-Seed Stability (T=0.6) &amp; Serving Efficiency</h3>
+  <p>
+    Table 8 confirms that <code>RL-Only</code> improvements hold under stochastic decoding across 3 independent random seeds (<code>101, 202, 303</code> at <code>T=0.6</code>): <code>Qwen3.5-4B RL-Only</code> averages <strong>65.0 &plusmn; 2.5%</strong> macro accuracy vs. <strong>63.3 &plusmn; 2.2%</strong> for <code>Base 4B</code>, led by large stochastic gains on FinRetrieval (74.7 &plusmn; 4.2% vs. 66.3 &plusmn; 2.3%) and FinSearchComp (42.7 &plusmn; 4.6% vs. 36.0 &plusmn; 5.3%).
+  </p>
+
+  <div class="table-wrap">
+    <div id="t8-caption" class="table-caption"><strong>Table 8:</strong> Post-Training Ladder Greedy (<code>T=0.0</code>) and 3-Seed Stochastic (<code>T=0.6</code>, <code>mean &plusmn; std</code>) Performance &amp; Serving Efficiency.</div>
+    <div tabindex="0" role="region" aria-labelledby="t8-caption" class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Model (<code>Qwen/Qwen3.5-4B</code>)</th>
+            <th>Greedy <code>T=0.0</code> Macro</th>
+            <th>3-Seed <code>T=0.6</code> Macro</th>
+            <th>FB (<code>T=0.6</code>)</th>
+            <th>FAB (<code>T=0.6</code>)</th>
+            <th>FR (<code>T=0.6</code>)</th>
+            <th>FSC (<code>T=0.6</code>)</th>
+            <th>Calls (<code>T=0.0</code>)</th>
+            <th>Wall s (<code>T=0.0</code>)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Qwen3.5-4B Base (v3.5)</th><td>61.9%</td><td>63.3 &plusmn; 2.2%</td><td>79.2 &plusmn; 1.6%</td><td>71.7 &plusmn; 1.4%</td><td>66.3 &plusmn; 2.3%</td><td>36.0 &plusmn; 5.3%</td><td>5.81</td><td>120.2s</td></tr>
+          <tr><th scope="row">Qwen3.5-4B SFT</th><td>62.5%</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>8.66</td><td>316.5s</td></tr>
+          <tr><th scope="row">Qwen3.5-4B SFT &rarr; RL</th><td>64.0%</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>9.50</td><td>364.9s</td></tr>
+          <tr class="highlight"><th scope="row">Qwen3.5-4B RL-Only (GRPO)</th><td><strong>68.0%</strong></td><td><strong>65.0 &plusmn; 2.5%</strong></td><td>73.4 &plusmn; 6.0%</td><td>69.2 &plusmn; 1.4%</td><td>74.7 &plusmn; 4.2%</td><td>42.7 &plusmn; 4.6%</td><td><strong>6.47</strong></td><td><strong>146.3s</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <p>
+    On deployment efficiency, cloud frontier references achieve 17.3s&ndash;19.6s mean wall-clock latency (13,369 mean total tokens for <code>GLM-5.3-Flash</code>; 16,024 tokens for <code>Claude Sonnet 5.5</code>), whereas <code>Qwen3.5-4B RL-Only</code> serves entirely locally on a single workstation GPU (7.9 GB bf16 weights, zero API fees, zero external data egress) at 146.3s mean wall time—<strong>2.5&times; faster</strong> than <code>SFT &rarr; RL</code> (364.9s) and <strong>1.27&times; faster</strong> than <code>Qwen3.5-9B Base</code> (186.3s) while achieving higher macro accuracy than both.
+  </p>
+
+  <h3>8.3 Honest Limitations</h3>
+  <ul>
+    <li><strong>Remaining Frontier Gap on Open-Web Multi-Hop Search:</strong> Although <code>Qwen3.5-4B RL-Only</code> closes 30% of the macro gap from Base 4B to frontier <code>GLM-5.3-Flash</code> (61.9% &rarr; 68.0% vs. 82.3%) and surpasses <code>Qwen3.5-9B</code>, a 14.3 pp gap remains—concentrated in open-web multi-hop <code>FinSearchComp</code> (50.0% vs. 64.0%&ndash;66.0%) where broader world knowledge assists query reformulation.</li>
+    <li><strong>Finite Holdout Power for Intermediate Deltas:</strong> At <code>N=232</code>, primary causal effects (<code>RL-Only</code> vs. Base, <em>p</em>=0.0081; Active vs. Passive RAG, <em>p</em>=0.0241; Dory 3072 vs. 8192, <em>p</em>=0.0440) reach statistical significance, whereas smaller intermediate contrasts (<code>SFT+RL</code> vs. <code>RL-Only</code>, +4.0 pp macro, <em>p</em>=0.5515) have wide CIs. Our disjoint <code>N=200</code> zero-shot OOD evaluation mitigates this by separating their long-horizon behavior.</li>
+    <li><strong>Single-Domain Scope &amp; Follow-Up Extensions:</strong> Although financial retrieval spans four heterogeneous tool environments plus two disjoint OOD SEC corpora (<code>N=432</code> total), evaluating zero-shot OOD transfer on <code>Dory-1.0-4B</code> and extending the four-factor diagnostic to a non-financial verifiable long-document benchmark (e.g., scientific or legal QA) remain active follow-up items. In addition, Azure/Anthropic deprecates the <code>temperature</code> parameter on <code>Claude Sonnet 5.5</code>, which we log transparently (<code>temperature_omitted_by_provider=true</code>).</li>
+  </ul>
+
+  <h2>9. Related Work, Conclusion &amp; References</h2>
+  <p>
+    <strong>Active Retrieval &amp; RL-Trained Search Agents.</strong> Moving beyond single-shot dense RAG (Lewis et al., 2020), earlier test-time methods interleaved retrieval with chain-of-thought or confidence triggers, including ReAct (Yao et al., 2023), IRCoT (Trivedi et al., 2023), FLARE (Jiang et al., 2023), and Self-RAG (Asai et al., 2024). Following GRPO in DeepSeekMath (Shao et al., 2024) and DeepSeek-R1 (DeepSeek-AI, 2025), Search-R1 (Jin et al., 2025), R1-Searcher / R1-Searcher++ (Song et al., 2025), ReSearch (Chen et al., 2025), DeepResearcher (Zheng et al., 2025), and Xu et al. (2026) optimize multi-turn search queries via outcome RL, while ToRA (Gou et al., 2024), ReTool (Feng et al., 2025), and ToolRL (Qian et al., 2025) integrate code execution into RL reasoning. Our work extends this literature to sub-10B models in high-precision financial verification, isolating via drop-one ablations why retrieval recall (<code>E</code>) is rarely the limiting factor compared to Python execution and receipt provenance.
+  </p>
+  <p>
+    <strong>Harness Engineering for Sub-10B SLMs.</strong> Belcak et al. (2025) argue that SLMs are the economical substrate for agentic workloads; recent systems explore automated harness adaptation (Yang et al., 2026), single-model multi-role orchestration (McClendon et al., 2026), harness-aware distillation (Choi et al., 2026), and code-as-harness paradigms (Ning et al., 2026). Conversely, <em>Freehand</em> (Zeng et al., 2026) and <em>JAZ</em> (Li et al., 2026) contend that prescriptive harnesses constrain frontier models. Our controlled ablations reveal the scale-dependent boundary between these views: at 4B parameters, a deterministic zero-vector-DB harness with execution and receipts acts as an essential cognitive scaffold rather than a cage.
+  </p>
+  <p>
+    <strong>Off-Policy SFT vs. On-Policy RL &amp; Looped Architectures.</strong> Prior analyses contrast SFT memorization against RL generalization (Chu et al., 2025), show GRPO amplifies existing capabilities while SFT overwrites them (Rajani et al., 2025), establish KL-minimal forgetting under <em>RL's Razor</em> (Shenfeld et al., 2025), and refine the conditions under which SFT data generalizes (Ren et al., 2026; Hou et al., 2026). Our dual-regime finding bridges both observations in multi-turn tool agents: cross-scale SFT induces trajectory-length anchoring that hurts in-domain efficiency yet enables deeper exploration on unseen 550k-character OOD filings when stabilized by RL. Architecturally, we evaluate Qwen3/3.5 (Yang et al., 2025), Gemma 4 (Gemma Team, 2026), LFM2/2.5 (Liquid AI, 2025), and recurrent-depth looped transformers (Saunshi et al., 2025; Geiping et al., 2025; Fishman et al., 2026) on stress-test benchmarks including FinanceBench (Islam et al., 2023), DocFinQA (Reddy et al., 2024), FinDER (Choi et al., 2025a), FinAgentBench (Choi et al., 2025b), FinSearchComp (Hu et al., 2025), and FinRetrieval (Kim &amp; Huang, 2026).
+  </p>
+  <p>
+    <strong>Conclusion:</strong> Sub-10B parameter models do not require dense vector databases or frontier parameter budgets to perform accurate, auditable multi-step retrieval. Decomposing grounded accuracy into <code>P(E) &middot; P(F|E) &middot; P(A|E,F) &middot; P(G|E,F,A)</code> reveals that retrieval recall is rarely the limiting factor: pairing a 4B model with deterministic lexical/page tools, sandboxed Python, and receipt-tracked memory (<code>Financeharness v3.5</code>) beats passive dense RAG + 8B reranking by +9.3 pp in-domain (<em>p</em> = 0.0241) and 2.04&times; on zero-shot OOD benchmarks, while orthogonally isolating execution accuracy from citation provenance. Most strikingly, a full 2&times;2 causal factorial on the looped transformer <code>Dory-1.0-4B</code> shows that zero-training harness recovery (Step A) drives a <strong>+35.3 pp macro</strong> jump from 32.5% &rarr; <strong>67.8%</strong> (<em>p</em> = 1.29&times;10<sup>&minus;12</sup> vs. 8192), while adding capacity-matched RL-Only GRPO (Step B+A) compresses reasoning tokens by &minus;27.9% and reaches <strong>70.8% macro / 73.3% micro</strong>—significantly beating 2.25&times;-larger <code>Qwen3.5-9B Base</code> (<em>p</em> = 0.0436) and matching 7.5&times;-larger <code>Muse-Glimmer-30B GRPO</code>, with Step A remaining essential even after RL (+7.1 pp, <em>p</em> = 0.0070). Applying post-training as a downstream lever further lifts <code>Qwen3.5-4B</code> to <strong>68.0%</strong> in-domain macro via <code>RL-Only</code> (<em>p</em> = 0.0081) and <strong>47.0%</strong> zero-shot OOD on <code>DocFinQA</code> via <code>SFT &rarr; RL</code> (2.46&times; Passive RAG overall OOD). Together with our <code>N=928</code> multi-judge audit (&kappa; = 0.931), these results establish a reproducible IR blueprint for building small, verifiable retrieval agents.
+  </p>
+
+  <section class="refs">
+    <h3>References</h3>
+    <ol>
+      <li>Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., K&uuml;ttler, H., Lewis, M., Yih, W.-t., Rockt&auml;schel, T., Riedel, S., &amp; Kiela, D. (2020). <em>Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</em>. NeurIPS 2020 / arXiv:2005.11401.</li>
+      <li>Yao, S., Zhao, J., Yu, D., Du, N., Shafran, I., Narasimhan, K., &amp; Cao, Y. (2023). <em>ReAct: Synergizing Reasoning and Acting in Language Models</em>. ICLR 2023 / arXiv:2210.03629.</li>
+      <li>Trivedi, H., Balasubramanian, N., Khot, T., &amp; Sabharwal, A. (2023). <em>Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions (IRCoT)</em>. ACL 2023 / arXiv:2212.10509.</li>
+      <li>Jiang, Z., Xu, F. F., Gao, L., Sun, Z., Liu, Q., Dwivedi-Yu, J., Yang, Y., Callan, J., &amp; Neubig, G. (2023). <em>Active Retrieval Augmented Generation (FLARE)</em>. EMNLP 2023 / arXiv:2305.06983.</li>
+      <li>Asai, A., Wu, Z., Wang, Y., Sil, A., &amp; Hajishirzi, H. (2024). <em>Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection</em>. ICLR 2024 / arXiv:2310.11511.</li>
+      <li>Gou, Z., Shao, Z., Gong, Y., Shen, Y., Yang, Y., Huang, M., Duan, N., &amp; Chen, W. (2024). <em>ToRA: A Tool-Integrated Reasoning Agent for Mathematical Problem Solving</em>. arXiv:2309.17452.</li>
+      <li>Shao, Z., Wang, P., Zhu, Q., Xu, R., Song, J., Zhang, M., Li, Y. K., Wu, Y., &amp; Guo, D. (2024). <em>DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models</em>. arXiv:2402.03300.</li>
+      <li>DeepSeek-AI (Guo, D., Yang, D., Zhang, H., Song, J., Wang, P., Zhu, Q., et al.) (2025). <em>DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning</em>. arXiv:2501.12948.</li>
+      <li>Jin, B., Zeng, H., Yue, Z., Wang, D., Zamani, H., &amp; Han, J. (2025). <em>Search-R1: Training LLMs to Reason and Leverage Search Engines with Reinforcement Learning</em>. arXiv:2503.09516.</li>
+      <li>Song, H., Jiang, J., Zhao, W. X., Wen, J.-R., et al. (2025). <em>R1-Searcher: Incentivizing the Search Capability in LLMs via Reinforcement Learning</em>. arXiv:2503.05592 (and <em>R1-Searcher++</em>, arXiv:2505.17005).</li>
+      <li>Chen, M., Sun, L.-Z., Zhang, W., Chen, H., Yang, F., et al. (2025). <em>ReSearch: Learning to Reason with Search for LLMs via Reinforcement Learning</em>. arXiv:2503.19470.</li>
+      <li>Zheng, Y., Fu, D., Hu, X., Cai, X., Ye, L., Lu, P., &amp; Liu, P. (2025). <em>DeepResearcher: Scaling Deep Research via Reinforcement Learning in Real-world Environments</em>. EMNLP 2025 / arXiv:2504.03160.</li>
+      <li>Feng, J., Huang, S., Qu, X., Zhang, G., Qin, Y., Zhong, B., Jiang, C., Chi, J., &amp; Zhong, W. (2025). <em>ReTool: Reinforcement Learning for Strategic Tool Use in LLMs</em>. arXiv:2504.11536.</li>
+      <li>Qian, C., Acikgoz, E. C., He, Q., Wang, H., Chen, X., Hakkani-T&uuml;r, D., Tur, G., &amp; Ji, H. (2025). <em>ToolRL: Reward is All Tool Learning Needs</em>. arXiv:2504.13958.</li>
+      <li>Xu, Y., Lu, S., Cheng, J., Wang, M., Xie, Q., Wang, X., He, R., &amp; Liang, J. (2026). <em>How to Train Your Deep Research Agent? Prompt, Reward, and Policy Optimization in Search-R1</em>. arXiv:2602.19526.</li>
+      <li>Belcak, P., Heinrich, G., Diao, S., Fu, Y., Dong, X., Muralidharan, S., Lin, Y. C., &amp; Molchanov, P. (2025). <em>Small Language Models are the Future of Agentic AI</em>. arXiv:2506.02153.</li>
+      <li>McClendon, S. A., Gallego-Feliciano, J., Zervoudakis, S., &amp; Saravanos, A. (2026). <em>Three Roles, One Model: Role Orchestration at Inference Time to Close the Performance Gap Between Small and Large Agents</em>. arXiv:2604.11465.</li>
+      <li>Ning, X., Tieu, K., Fu, D., Wei, T., Li, Z., et al. (2026). <em>Code as Agent Harness</em>. arXiv:2605.18747.</li>
+      <li>Yang, C., Zhao, X., Wu, T., &amp; K&auml;stner, C. (2026). <em>Better Harnesses, Smaller Models: Building 90% Cheaper Agents via Automated Harness Adaptation</em>. arXiv:2607.08938.</li>
+      <li>Li, Z., Liu, J., Vukelic, M., Shen, N., Lall, S., Thakur, A., Zhang, A., Khattab, O., Light, J., &amp; Solar-Lezama, A. (2026). <em>Harness as a Language: A Minimalist Agent Framework With Maximal Expressivity</em>. arXiv:2609.26891.</li>
+      <li>Choi, M., Moon, T., Nam, G., &amp; Lee, J. (2026). <em>Harness-Aware Distillation for Small Language Model Agents</em>. arXiv:2610.02858.</li>
+      <li>Zeng, Z., Zhao, Y., Tian, M., Yang, Y., Dai, Q., Liu, B., Qiu, K., Zhuang, B., Zhu, J., &amp; Luo, C. (2026). <em>Freehand: The Bitter Lesson Comes to Agent Harnesses</em>. arXiv:2612.02442.</li>
+      <li>Chu, T., Zhai, Y., Yang, J., Tong, S., Xie, S., Schuurmans, D., Le, Q. V., Levine, S., &amp; Ma, Y. (2025). <em>SFT Memorizes, RL Generalizes: A Comparative Study of Foundation Model Post-training</em>. arXiv:2501.17161.</li>
+      <li>Rajani, N., Gema, A. P., Goldfarb-Tarrant, S., &amp; Titov, I. (2025). <em>Scalpel vs. Hammer: GRPO Amplifies Existing Capabilities, SFT Replaces Them</em>. arXiv:2507.10616.</li>
+      <li>Shenfeld, I., Pari, J., &amp; Agrawal, P. (2025). <em>RL's Razor: Why Online Reinforcement Learning Forgets Less</em>. arXiv:2509.04259.</li>
+      <li>Ren, Q., Wang, P., Cai, R., Shao, S., Guo, D., Xie, Y., Li, Y., Zhang, Q., Hu, X., Shao, J., &amp; Liu, D. (2026). <em>Rethinking Generalization in Reasoning SFT: A Conditional Analysis on Optimization, Data, and Model Capability</em>. arXiv:2604.06628.</li>
+      <li>Hou, Y., Zhang, F., Cheng, Y., Pan, J., Li, X., &amp; Yang, Z. (2026). <em>Rethinking &ldquo;RL Generalizes, SFT Memorizes&rdquo;: The Role of SFT Data</em>. NeurIPS 2026 / arXiv:2611.14912.</li>
+      <li>Saunshi, N., Dikkala, N., Li, Z., Kumar, S., &amp; Reddi, S. J. (2025). <em>Reasoning with Latent Thoughts: On the Power of Looped Transformers</em>. ICLR 2025 / arXiv:2502.17416.</li>
+      <li>Geiping, J., McLeish, S., Jain, N., Kirchenbauer, J., Singh, S., Bartoldson, B., Kailkhura, B., Bhatele, A., &amp; Goldstein, T. (2025). <em>Scaling up Test-Time Compute with Latent Reasoning: A Recurrent Depth Approach</em>. NeurIPS 2025 / arXiv:2502.05171.</li>
+      <li>Fishman, M., Sun, S., Acharya, S., Ladhak, F., Chmiel, B., Serano, S. A., Banner, R., Ginsburg, B., &amp; Puvvada, K. C. (2026). <em>Dory1.0-4B: A Looped Normalized-GPT</em>. arXiv:2611.03998.</li>
+      <li>Yang, A., Li, A., Yang, B., Zhang, B., Hui, B., et al. (Qwen Team) (2025). <em>Qwen3 Technical Report</em>. arXiv:2505.09388.</li>
+      <li>Gemma Team, Google DeepMind (2026). <em>Gemma 4 Technical Report</em>. arXiv:2607.02770.</li>
+      <li>Liquid AI (2025). <em>LFM2 Technical Report</em>. arXiv:2511.23404.</li>
+      <li>Islam, P., Kannappan, A., Kiela, D., Qian, R., Scherrer, N., &amp; Vidgen, B. (2023). <em>FinanceBench: A New Benchmark for Financial Question Answering</em>. arXiv:2311.11944.</li>
+      <li>Reddy, V., Koncel-Kedziorski, R., Lai, V. D., Krumdick, M., Lovering, C., &amp; Tanner, C. (2024). <em>DocFinQA: A Long-Context Financial Reasoning Dataset</em>. ACL 2024 / arXiv:2401.06915.</li>
+      <li>Choi, C., Kwon, J., Ha, J., Choi, H., Kim, C., Lee, Y., Sohn, J.-y., &amp; Lopez-Lira, A. (2025a). <em>FinDER: Financial Dataset for Question Answering and Evaluating Retrieval-Augmented Generation</em>. arXiv:2504.15800.</li>
+      <li>Choi, C., Kwon, J., Lopez-Lira, A., Kim, C., Kim, M., Hwang, J., Ha, J., &amp; Choi, H. (2025b). <em>FinAgentBench: A Benchmark Dataset for Agentic Retrieval in Financial Question Answering</em>. arXiv:2508.14052.</li>
+      <li>Hu, L., Jiao, J., Liu, J., Ren, Y., Wen, Z., Zhang, K., et al. (2025). <em>FinSearchComp: Towards a Realistic, Expert-Level Evaluation of Financial Search and Reasoning</em>. arXiv:2509.13160.</li>
+      <li>Kim, E. Y., &amp; Huang, J. (2026). <em>FinRetrieval: A Benchmark for Financial Data Retrieval by AI Agents</em>. arXiv:2603.04403.</li>
+    </ol>
+  </section>
+
+</article>
+</body>
+</html>

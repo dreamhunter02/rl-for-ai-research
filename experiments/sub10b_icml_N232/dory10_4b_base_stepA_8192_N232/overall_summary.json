@@ -1,0 +1,58 @@
+{
+  "model": "nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16",
+  "base_url": "http://100.120.36.51:8000/v1",
+  "harness_variant": "step_a_forced_finish_recovery",
+  "max_tokens": 8192,
+  "temperature": 0.0,
+  "request_timeout": 2400,
+  "recovery_tool_choice": "required",
+  "benchmarks": {
+    "financebench": {
+      "n": 42,
+      "scored": 41,
+      "unresolved": 1,
+      "accepted_finishes": 29,
+      "finish_rate": 0.6905,
+      "mean_reward": 0.6889,
+      "mean_E": 0.939,
+      "mean_G": 0.6122,
+      "mean_A": 0.6585,
+      "mean_B": 0.6341,
+      "accuracy_A1": 0.6585,
+      "grounded_accuracy": 0.6098,
+      "mean_tool_calls": 5.71,
+      "mean_turns": 6.93,
+      "mean_wall_s": 826.6,
+      "terminations": {
+        "finish": 29,
+        "generation_token_limit": 8,
+        "assistant_without_finish": 4,
+        "tool_call_limit": 1
+      }
+    },
+    "finagentbench": {
+      "n": 40,
+      "accuracy": 0.7,
+      "correct": 28,
+      "finish_rate": 0.875,
+      "mean_reward": 0.7087,
+      "mean_tool_calls": 6.95
+    },
+    "finretrieval": {
+      "n": 100,
+      "accuracy": 0.83,
+      "correct": 83,
+      "finish_rate": 0.96,
+      "mean_reward": 0.8365,
+      "mean_tool_calls": 4.95
+    },
+    "finsearchcomp": {
+      "n": 50,
+      "accuracy": 0.54,
+      "correct": 27,
+      "finish_rate": 0.88,
+      "mean_reward": 0.557,
+      "mean_tool_calls": 6.12
+    }
+  }
+}

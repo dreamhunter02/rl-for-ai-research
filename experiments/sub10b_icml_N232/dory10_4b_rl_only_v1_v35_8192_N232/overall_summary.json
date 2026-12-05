@@ -1,0 +1,52 @@
+{
+  "model": "dory10-4b-rl-only-v1",
+  "base_url": "http://100.120.36.51:8000/v1",
+  "benchmarks": {
+    "financebench": {
+      "n": 42,
+      "scored": 42,
+      "unresolved": 0,
+      "accepted_finishes": 28,
+      "finish_rate": 0.6667,
+      "mean_reward": 0.6131,
+      "mean_E": 0.8929,
+      "mean_G": 0.5863,
+      "mean_A": 0.5714,
+      "mean_B": 0.4762,
+      "accuracy_A1": 0.5714,
+      "grounded_accuracy": 0.4048,
+      "mean_tool_calls": 5.76,
+      "mean_turns": 5.81,
+      "mean_wall_s": 504.14,
+      "terminations": {
+        "assistant_without_finish": 6,
+        "finish": 28,
+        "error": 8
+      }
+    },
+    "finagentbench": {
+      "n": 40,
+      "accuracy": 0.725,
+      "correct": 29,
+      "finish_rate": 0.85,
+      "mean_reward": 0.7312,
+      "mean_tool_calls": 7.25
+    },
+    "finretrieval": {
+      "n": 100,
+      "accuracy": 0.77,
+      "correct": 77,
+      "finish_rate": 0.87,
+      "mean_reward": 0.775,
+      "mean_tool_calls": 4.87
+    },
+    "finsearchcomp": {
+      "n": 50,
+      "accuracy": 0.48,
+      "correct": 24,
+      "finish_rate": 0.68,
+      "mean_reward": 0.49,
+      "mean_tool_calls": 4.96
+    }
+  }
+}

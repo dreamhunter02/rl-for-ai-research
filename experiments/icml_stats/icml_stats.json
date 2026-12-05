@@ -12,6 +12,9 @@
     "qwen35_9b_base_v35_N232",
     "dory10_4b_base_v35_N232",
     "dory10_4b_base_v35_8192_N232",
+    "dory10_4b_base_stepA_8192_N232",
+    "dory10_4b_rl_only_v1_v35_8192_N232",
+    "dory10_4b_rl_only_v1_stepA_8192_N232",
     "gemma4_e4b_base_v35_N232",
     "lfm25_8b_a1b_base_v35_N232",
     "muse30b_base_v35_N232",
@@ -993,6 +996,276 @@
             "finish": 35,
             "assistant_without_finish": 8,
             "TimeoutError": 7
+          }
+        }
+      }
+    },
+    {
+      "run_name": "dory10_4b_base_stepA_8192_N232",
+      "label": "Dory-1.0-4B Base (Step A)",
+      "total_n": 232,
+      "benchmarks_present": [
+        "financebench",
+        "finagentbench",
+        "finretrieval",
+        "finsearchcomp"
+      ],
+      "macro_acc": 0.6782,
+      "macro_finish_rate": 0.8514,
+      "macro_acc_given_finish": 0.8023,
+      "micro_acc": 0.7112,
+      "micro_ci95": [
+        0.6509,
+        0.7672
+      ],
+      "mean_tool_calls": 5.69,
+      "mean_wall_s": 527.18,
+      "mean_total_tokens": 30831.3,
+      "terminations_total": {
+        "finish": 204,
+        "generation_token_limit": 23,
+        "assistant_without_finish": 4,
+        "tool_call_limit": 1
+      },
+      "per_benchmark": {
+        "financebench": {
+          "n": 42,
+          "acc": 0.6429,
+          "correct": 27,
+          "finish_rate": 0.6905,
+          "acc_given_finish": 0.931,
+          "mean_tool_calls": 5.71,
+          "mean_wall_s": 826.6,
+          "mean_total_tokens": 43395.7,
+          "terminations": {
+            "finish": 29,
+            "generation_token_limit": 8,
+            "assistant_without_finish": 4,
+            "tool_call_limit": 1
+          },
+          "g_acc": 0.5952,
+          "mean_E": 0.939
+        },
+        "finagentbench": {
+          "n": 40,
+          "acc": 0.7,
+          "correct": 28,
+          "finish_rate": 0.875,
+          "acc_given_finish": 0.8,
+          "mean_tool_calls": 6.95,
+          "mean_wall_s": 604.7,
+          "mean_total_tokens": 40813.2,
+          "terminations": {
+            "finish": 35,
+            "generation_token_limit": 5
+          }
+        },
+        "finretrieval": {
+          "n": 100,
+          "acc": 0.83,
+          "correct": 83,
+          "finish_rate": 0.96,
+          "acc_given_finish": 0.8646,
+          "mean_tool_calls": 4.95,
+          "mean_wall_s": 313.9,
+          "mean_total_tokens": 16928.8,
+          "terminations": {
+            "finish": 96,
+            "generation_token_limit": 4
+          }
+        },
+        "finsearchcomp": {
+          "n": 50,
+          "acc": 0.54,
+          "correct": 27,
+          "finish_rate": 0.88,
+          "acc_given_finish": 0.6136,
+          "mean_tool_calls": 6.12,
+          "mean_wall_s": 640.22,
+          "mean_total_tokens": 40096.8,
+          "terminations": {
+            "finish": 44,
+            "generation_token_limit": 6
+          }
+        }
+      }
+    },
+    {
+      "run_name": "dory10_4b_rl_only_v1_v35_8192_N232",
+      "label": "Dory-1.0-4B RL-Only (v3.5)",
+      "total_n": 232,
+      "benchmarks_present": [
+        "financebench",
+        "finagentbench",
+        "finretrieval",
+        "finsearchcomp"
+      ],
+      "macro_acc": 0.6366,
+      "macro_finish_rate": 0.7667,
+      "macro_acc_given_finish": 0.8253,
+      "micro_acc": 0.6638,
+      "micro_ci95": [
+        0.5991,
+        0.7241
+      ],
+      "mean_tool_calls": 5.46,
+      "mean_wall_s": 368.95,
+      "mean_total_tokens": null,
+      "terminations_total": {
+        "assistant_without_finish": 13,
+        "finish": 183,
+        "TimeoutError": 36
+      },
+      "per_benchmark": {
+        "financebench": {
+          "n": 42,
+          "acc": 0.5714,
+          "correct": 24,
+          "finish_rate": 0.6667,
+          "acc_given_finish": 0.8571,
+          "mean_tool_calls": 5.76,
+          "mean_wall_s": 504.14,
+          "mean_total_tokens": null,
+          "terminations": {
+            "assistant_without_finish": 6,
+            "finish": 28,
+            "TimeoutError": 8
+          },
+          "g_acc": 0.4048,
+          "mean_E": 0.8929
+        },
+        "finagentbench": {
+          "n": 40,
+          "acc": 0.725,
+          "correct": 29,
+          "finish_rate": 0.85,
+          "acc_given_finish": 0.8529,
+          "mean_tool_calls": 7.25,
+          "mean_wall_s": 429.07,
+          "mean_total_tokens": null,
+          "terminations": {
+            "assistant_without_finish": 2,
+            "finish": 34,
+            "TimeoutError": 4
+          }
+        },
+        "finretrieval": {
+          "n": 100,
+          "acc": 0.77,
+          "correct": 77,
+          "finish_rate": 0.87,
+          "acc_given_finish": 0.8851,
+          "mean_tool_calls": 4.87,
+          "mean_wall_s": 222.65,
+          "mean_total_tokens": null,
+          "terminations": {
+            "finish": 87,
+            "assistant_without_finish": 5,
+            "TimeoutError": 8
+          }
+        },
+        "finsearchcomp": {
+          "n": 50,
+          "acc": 0.48,
+          "correct": 24,
+          "finish_rate": 0.68,
+          "acc_given_finish": 0.7059,
+          "mean_tool_calls": 4.96,
+          "mean_wall_s": 499.88,
+          "mean_total_tokens": null,
+          "terminations": {
+            "finish": 34,
+            "TimeoutError": 16
+          }
+        }
+      }
+    },
+    {
+      "run_name": "dory10_4b_rl_only_v1_stepA_8192_N232",
+      "label": "Dory-1.0-4B RL-Only (Step B+A)",
+      "total_n": 232,
+      "benchmarks_present": [
+        "financebench",
+        "finagentbench",
+        "finretrieval",
+        "finsearchcomp"
+      ],
+      "macro_acc": 0.7076,
+      "macro_finish_rate": 0.8924,
+      "macro_acc_given_finish": 0.7918,
+      "micro_acc": 0.7328,
+      "micro_ci95": [
+        0.6767,
+        0.7888
+      ],
+      "mean_tool_calls": 5.64,
+      "mean_wall_s": 409.13,
+      "mean_total_tokens": 27528.3,
+      "terminations_total": {
+        "finish": 212,
+        "assistant_without_finish": 4,
+        "generation_token_limit": 15,
+        "tool_call_limit": 1
+      },
+      "per_benchmark": {
+        "financebench": {
+          "n": 42,
+          "acc": 0.6905,
+          "correct": 29,
+          "finish_rate": 0.8095,
+          "acc_given_finish": 0.8529,
+          "mean_tool_calls": 5.64,
+          "mean_wall_s": 620.12,
+          "mean_total_tokens": 39528.2,
+          "terminations": {
+            "finish": 34,
+            "assistant_without_finish": 4,
+            "generation_token_limit": 3,
+            "tool_call_limit": 1
+          },
+          "g_acc": 0.5952,
+          "mean_E": 0.939
+        },
+        "finagentbench": {
+          "n": 40,
+          "acc": 0.8,
+          "correct": 32,
+          "finish_rate": 0.9,
+          "acc_given_finish": 0.8889,
+          "mean_tool_calls": 7.42,
+          "mean_wall_s": 461.86,
+          "mean_total_tokens": 41353.4,
+          "terminations": {
+            "finish": 36,
+            "generation_token_limit": 4
+          }
+        },
+        "finretrieval": {
+          "n": 100,
+          "acc": 0.84,
+          "correct": 84,
+          "finish_rate": 0.98,
+          "acc_given_finish": 0.8571,
+          "mean_tool_calls": 5.1,
+          "mean_wall_s": 221.52,
+          "mean_total_tokens": 14388.3,
+          "terminations": {
+            "finish": 98,
+            "generation_token_limit": 2
+          }
+        },
+        "finsearchcomp": {
+          "n": 50,
+          "acc": 0.5,
+          "correct": 25,
+          "finish_rate": 0.88,
+          "acc_given_finish": 0.5682,
+          "mean_tool_calls": 5.3,
+          "mean_wall_s": 564.93,
+          "mean_total_tokens": 32668.4,
+          "terminations": {
+            "finish": 44,
+            "generation_token_limit": 6
           }
         }
       }
@@ -2231,6 +2504,1007 @@
           ],
           "a1_b0": 5,
           "a0_b1": 7,
+          "mcnemar_exact_p": 0.7744140625,
+          "mcnemar_chi2_cc": 0.0833,
+          "mcnemar_chi2_p": 0.7728299926844475
+        }
+      }
+    },
+    {
+      "comparison": "Dory 8192 (v3.5) vs Dory 8192 (Step A)",
+      "run_a": "dory10_4b_base_v35_8192_N232",
+      "run_b": "dory10_4b_base_stepA_8192_N232",
+      "shared_benchmarks": [
+        "financebench",
+        "finagentbench",
+        "finretrieval",
+        "finsearchcomp"
+      ],
+      "n_paired": 232,
+      "micro_acc_a": 0.4397,
+      "micro_acc_b": 0.7112,
+      "micro_delta_b_minus_a": 0.2716,
+      "micro_ci95": [
+        0.2026,
+        0.3362
+      ],
+      "macro_delta_b_minus_a": 0.2724,
+      "macro_ci95": [
+        0.1946,
+        0.3506
+      ],
+      "discordant_a1_b0": 11,
+      "discordant_a0_b1": 74,
+      "mcnemar_exact_p": 1.2888315230163817e-12,
+      "mcnemar_chi2_cc": 45.2235,
+      "mcnemar_chi2_p": 1.757804332341504e-11,
+      "per_benchmark": {
+        "financebench": {
+          "n": 42,
+          "acc_a": 0.2381,
+          "acc_b": 0.6429,
+          "delta_b_minus_a": 0.4048,
+          "ci95": [
+            0.2143,
+            0.5952
+          ],
+          "a1_b0": 3,
+          "a0_b1": 20,
+          "mcnemar_exact_p": 0.00048828125,
+          "mcnemar_chi2_cc": 11.1304,
+          "mcnemar_chi2_p": 0.0008492268308191795
+        },
+        "finagentbench": {
+          "n": 40,
+          "acc_a": 0.375,
+          "acc_b": 0.7,
+          "delta_b_minus_a": 0.325,
+          "ci95": [
+            0.125,
+            0.5
+          ],
+          "a1_b0": 3,
+          "a0_b1": 16,
+          "mcnemar_exact_p": 0.004425048828125,
+          "mcnemar_chi2_cc": 7.5789,
+          "mcnemar_chi2_p": 0.005905391532593253
+        },
+        "finretrieval": {
+          "n": 100,
+          "acc_a": 0.53,
+          "acc_b": 0.83,
+          "delta_b_minus_a": 0.3,
+          "ci95": [
+            0.21,
+            0.39
+          ],
+          "a1_b0": 0,
+          "a0_b1": 30,
+          "mcnemar_exact_p": 1.862645149230957e-09,
+          "mcnemar_chi2_cc": 28.0333,
+          "mcnemar_chi2_p": 1.1924366854416816e-07
+        },
+        "finsearchcomp": {
+          "n": 50,
+          "acc_a": 0.48,
+          "acc_b": 0.54,
+          "delta_b_minus_a": 0.06,
+          "ci95": [
+            -0.08,
+            0.2
+          ],
+          "a1_b0": 5,
+          "a0_b1": 8,
+          "mcnemar_exact_p": 0.5810546875,
+          "mcnemar_chi2_cc": 0.3077,
+          "mcnemar_chi2_p": 0.5790997419539188
+        }
+      }
+    },
+    {
+      "comparison": "Qwen3.5-4B Base vs Dory 8192 (Step A)",
+      "run_a": "qwen35_4b_base_v35_4bench",
+      "run_b": "dory10_4b_base_stepA_8192_N232",
+      "shared_benchmarks": [
+        "financebench",
+        "finagentbench",
+        "finretrieval",
+        "finsearchcomp"
+      ],
+      "n_paired": 232,
+      "micro_acc_a": 0.6207,
+      "micro_acc_b": 0.7112,
+      "micro_delta_b_minus_a": 0.0905,
+      "micro_ci95": [
+        0.0302,
+        0.1509
+      ],
+      "macro_delta_b_minus_a": 0.0596,
+      "macro_ci95": [
+        -0.0061,
+        0.1274
+      ],
+      "discordant_a1_b0": 16,
+      "discordant_a0_b1": 37,
+      "mcnemar_exact_p": 0.005486344876760141,
+      "mcnemar_chi2_cc": 7.5472,
+      "mcnemar_chi2_p": 0.006010440200876104,
+      "per_benchmark": {
+        "financebench": {
+          "n": 42,
+          "acc_a": 0.7143,
+          "acc_b": 0.6429,
+          "delta_b_minus_a": -0.0714,
+          "ci95": [
+            -0.2381,
+            0.0714
+          ],
+          "a1_b0": 7,
+          "a0_b1": 4,
+          "mcnemar_exact_p": 0.548828125,
+          "mcnemar_chi2_cc": 0.3636,
+          "mcnemar_chi2_p": 0.546493595406582
+        },
+        "finagentbench": {
+          "n": 40,
+          "acc_a": 0.7,
+          "acc_b": 0.7,
+          "delta_b_minus_a": 0.0,
+          "ci95": [
+            -0.175,
+            0.175
+          ],
+          "a1_b0": 6,
+          "a0_b1": 6,
+          "mcnemar_exact_p": 1.0,
+          "mcnemar_chi2_cc": 0.0,
+          "mcnemar_chi2_p": 1.0
+        },
+        "finretrieval": {
+          "n": 100,
+          "acc_a": 0.66,
+          "acc_b": 0.83,
+          "delta_b_minus_a": 0.17,
+          "ci95": [
+            0.09,
+            0.25
+          ],
+          "a1_b0": 1,
+          "a0_b1": 18,
+          "mcnemar_exact_p": 7.62939453125e-05,
+          "mcnemar_chi2_cc": 13.4737,
+          "mcnemar_chi2_p": 0.00024193279086065972
+        },
+        "finsearchcomp": {
+          "n": 50,
+          "acc_a": 0.4,
+          "acc_b": 0.54,
+          "delta_b_minus_a": 0.14,
+          "ci95": [
+            0.02,
+            0.26
+          ],
+          "a1_b0": 2,
+          "a0_b1": 9,
+          "mcnemar_exact_p": 0.0654296875,
+          "mcnemar_chi2_cc": 3.2727,
+          "mcnemar_chi2_p": 0.07044042927208799
+        }
+      }
+    },
+    {
+      "comparison": "Qwen3.5-4B RL-Only vs Dory 8192 (Step A)",
+      "run_a": "qwen35_4b_rl_only_v1_N232",
+      "run_b": "dory10_4b_base_stepA_8192_N232",
+      "shared_benchmarks": [
+        "financebench",
+        "finagentbench",
+        "finretrieval",
+        "finsearchcomp"
+      ],
+      "n_paired": 232,
+      "micro_acc_a": 0.6853,
+      "micro_acc_b": 0.7112,
+      "micro_delta_b_minus_a": 0.0259,
+      "micro_ci95": [
+        -0.0345,
+        0.0862
+      ],
+      "macro_delta_b_minus_a": -0.0013,
+      "macro_ci95": [
+        -0.072,
+        0.071
+      ],
+      "discordant_a1_b0": 22,
+      "discordant_a0_b1": 28,
+      "mcnemar_exact_p": 0.47988766169832786,
+      "mcnemar_chi2_cc": 0.5,
+      "mcnemar_chi2_p": 0.4795001221869535,
+      "per_benchmark": {
+        "financebench": {
+          "n": 42,
+          "acc_a": 0.7381,
+          "acc_b": 0.6429,
+          "delta_b_minus_a": -0.0952,
+          "ci95": [
+            -0.2857,
+            0.0952
+          ],
+          "a1_b0": 10,
+          "a0_b1": 6,
+          "mcnemar_exact_p": 0.454498291015625,
+          "mcnemar_chi2_cc": 0.5625,
+          "mcnemar_chi2_p": 0.4532547047537364
+        },
+        "finagentbench": {
+          "n": 40,
+          "acc_a": 0.75,
+          "acc_b": 0.7,
+          "delta_b_minus_a": -0.05,
+          "ci95": [
+            -0.225,
+            0.125
+          ],
+          "a1_b0": 7,
+          "a0_b1": 5,
+          "mcnemar_exact_p": 0.7744140625,
+          "mcnemar_chi2_cc": 0.0833,
+          "mcnemar_chi2_p": 0.7728299926844475
+        },
+        "finretrieval": {
+          "n": 100,
+          "acc_a": 0.73,
+          "acc_b": 0.83,
+          "delta_b_minus_a": 0.1,
+          "ci95": [
+            0.04,
+            0.17
+          ],
+          "a1_b0": 1,
+          "a0_b1": 11,
+          "mcnemar_exact_p": 0.00634765625,
+          "mcnemar_chi2_cc": 6.75,
+          "mcnemar_chi2_p": 0.009374768459434885
+        },
+        "finsearchcomp": {
+          "n": 50,
+          "acc_a": 0.5,
+          "acc_b": 0.54,
+          "delta_b_minus_a": 0.04,
+          "ci95": [
+            -0.08,
+            0.16
+          ],
+          "a1_b0": 4,
+          "a0_b1": 6,
+          "mcnemar_exact_p": 0.75390625,
+          "mcnemar_chi2_cc": 0.1,
+          "mcnemar_chi2_p": 0.7518296340458492
+        }
+      }
+    },
+    {
+      "comparison": "Dory 8192 (v3.5) vs Dory RL-Only (v3.5)",
+      "run_a": "dory10_4b_base_v35_8192_N232",
+      "run_b": "dory10_4b_rl_only_v1_v35_8192_N232",
+      "shared_benchmarks": [
+        "financebench",
+        "finagentbench",
+        "finretrieval",
+        "finsearchcomp"
+      ],
+      "n_paired": 232,
+      "micro_acc_a": 0.4397,
+      "micro_acc_b": 0.6638,
+      "micro_delta_b_minus_a": 0.2241,
+      "micro_ci95": [
+        0.1552,
+        0.2888
+      ],
+      "macro_delta_b_minus_a": 0.2308,
+      "macro_ci95": [
+        0.1589,
+        0.3055
+      ],
+      "discordant_a1_b0": 12,
+      "discordant_a0_b1": 64,
+      "mcnemar_exact_p": 1.0023457813247953e-09,
+      "mcnemar_chi2_cc": 34.2237,
+      "mcnemar_chi2_p": 4.912739723236446e-09,
+      "per_benchmark": {
+        "financebench": {
+          "n": 42,
+          "acc_a": 0.2381,
+          "acc_b": 0.5714,
+          "delta_b_minus_a": 0.3333,
+          "ci95": [
+            0.1429,
+            0.5
+          ],
+          "a1_b0": 3,
+          "a0_b1": 17,
+          "mcnemar_exact_p": 0.0025768280029296875,
+          "mcnemar_chi2_cc": 8.45,
+          "mcnemar_chi2_p": 0.003650434404441877
+        },
+        "finagentbench": {
+          "n": 40,
+          "acc_a": 0.375,
+          "acc_b": 0.725,
+          "delta_b_minus_a": 0.35,
+          "ci95": [
+            0.175,
+            0.525
+          ],
+          "a1_b0": 1,
+          "a0_b1": 15,
+          "mcnemar_exact_p": 0.000518798828125,
+          "mcnemar_chi2_cc": 10.5625,
+          "mcnemar_chi2_p": 0.0011540500847815347
+        },
+        "finretrieval": {
+          "n": 100,
+          "acc_a": 0.53,
+          "acc_b": 0.77,
+          "delta_b_minus_a": 0.24,
+          "ci95": [
+            0.14,
+            0.34
+          ],
+          "a1_b0": 3,
+          "a0_b1": 27,
+          "mcnemar_exact_p": 8.430331945419312e-06,
+          "mcnemar_chi2_cc": 17.6333,
+          "mcnemar_chi2_p": 2.6785223425411115e-05
+        },
+        "finsearchcomp": {
+          "n": 50,
+          "acc_a": 0.48,
+          "acc_b": 0.48,
+          "delta_b_minus_a": 0.0,
+          "ci95": [
+            -0.12,
+            0.12
+          ],
+          "a1_b0": 5,
+          "a0_b1": 5,
+          "mcnemar_exact_p": 1.0,
+          "mcnemar_chi2_cc": 0.0,
+          "mcnemar_chi2_p": 1.0
+        }
+      }
+    },
+    {
+      "comparison": "Dory 8192 (v3.5) vs Dory RL-Only (Step B+A)",
+      "run_a": "dory10_4b_base_v35_8192_N232",
+      "run_b": "dory10_4b_rl_only_v1_stepA_8192_N232",
+      "shared_benchmarks": [
+        "financebench",
+        "finagentbench",
+        "finretrieval",
+        "finsearchcomp"
+      ],
+      "n_paired": 232,
+      "micro_acc_a": 0.4397,
+      "micro_acc_b": 0.7328,
+      "micro_delta_b_minus_a": 0.2931,
+      "micro_ci95": [
+        0.2284,
+        0.3578
+      ],
+      "macro_delta_b_minus_a": 0.3018,
+      "macro_ci95": [
+        0.2306,
+        0.3738
+      ],
+      "discordant_a1_b0": 7,
+      "discordant_a0_b1": 75,
+      "mcnemar_exact_p": 1.7292396771428031e-15,
+      "mcnemar_chi2_cc": 54.7439,
+      "mcnemar_chi2_p": 1.373045452489631e-13,
+      "per_benchmark": {
+        "financebench": {
+          "n": 42,
+          "acc_a": 0.2381,
+          "acc_b": 0.6905,
+          "delta_b_minus_a": 0.4524,
+          "ci95": [
+            0.2619,
+            0.6429
+          ],
+          "a1_b0": 3,
+          "a0_b1": 22,
+          "mcnemar_exact_p": 0.00015652179718017578,
+          "mcnemar_chi2_cc": 12.96,
+          "mcnemar_chi2_p": 0.00031821718031506803
+        },
+        "finagentbench": {
+          "n": 40,
+          "acc_a": 0.375,
+          "acc_b": 0.8,
+          "delta_b_minus_a": 0.425,
+          "ci95": [
+            0.275,
+            0.575
+          ],
+          "a1_b0": 0,
+          "a0_b1": 17,
+          "mcnemar_exact_p": 1.52587890625e-05,
+          "mcnemar_chi2_cc": 15.0588,
+          "mcnemar_chi2_p": 0.00010421194515808897
+        },
+        "finretrieval": {
+          "n": 100,
+          "acc_a": 0.53,
+          "acc_b": 0.84,
+          "delta_b_minus_a": 0.31,
+          "ci95": [
+            0.22,
+            0.4
+          ],
+          "a1_b0": 0,
+          "a0_b1": 31,
+          "mcnemar_exact_p": 9.313225746154785e-10,
+          "mcnemar_chi2_cc": 29.0323,
+          "mcnemar_chi2_p": 7.118304164714049e-08
+        },
+        "finsearchcomp": {
+          "n": 50,
+          "acc_a": 0.48,
+          "acc_b": 0.5,
+          "delta_b_minus_a": 0.02,
+          "ci95": [
+            -0.1,
+            0.14
+          ],
+          "a1_b0": 4,
+          "a0_b1": 5,
+          "mcnemar_exact_p": 1.0,
+          "mcnemar_chi2_cc": 0.0,
+          "mcnemar_chi2_p": 1.0
+        }
+      }
+    },
+    {
+      "comparison": "Dory Base (Step A) vs Dory RL-Only (Step B+A)",
+      "run_a": "dory10_4b_base_stepA_8192_N232",
+      "run_b": "dory10_4b_rl_only_v1_stepA_8192_N232",
+      "shared_benchmarks": [
+        "financebench",
+        "finagentbench",
+        "finretrieval",
+        "finsearchcomp"
+      ],
+      "n_paired": 232,
+      "micro_acc_a": 0.7112,
+      "micro_acc_b": 0.7328,
+      "micro_delta_b_minus_a": 0.0216,
+      "micro_ci95": [
+        -0.0302,
+        0.0776
+      ],
+      "macro_delta_b_minus_a": 0.0294,
+      "macro_ci95": [
+        -0.0359,
+        0.0945
+      ],
+      "discordant_a1_b0": 17,
+      "discordant_a0_b1": 22,
+      "mcnemar_exact_p": 0.5223973804968409,
+      "mcnemar_chi2_cc": 0.4103,
+      "mcnemar_chi2_p": 0.5218393903336154,
+      "per_benchmark": {
+        "financebench": {
+          "n": 42,
+          "acc_a": 0.6429,
+          "acc_b": 0.6905,
+          "delta_b_minus_a": 0.0476,
+          "ci95": [
+            -0.1429,
+            0.2381
+          ],
+          "a1_b0": 8,
+          "a0_b1": 10,
+          "mcnemar_exact_p": 0.8145294189453125,
+          "mcnemar_chi2_cc": 0.0556,
+          "mcnemar_chi2_p": 0.8136637157667919
+        },
+        "finagentbench": {
+          "n": 40,
+          "acc_a": 0.7,
+          "acc_b": 0.8,
+          "delta_b_minus_a": 0.1,
+          "ci95": [
+            0.0,
+            0.225
+          ],
+          "a1_b0": 1,
+          "a0_b1": 5,
+          "mcnemar_exact_p": 0.21875,
+          "mcnemar_chi2_cc": 1.5,
+          "mcnemar_chi2_p": 0.22067136191984682
+        },
+        "finretrieval": {
+          "n": 100,
+          "acc_a": 0.83,
+          "acc_b": 0.84,
+          "delta_b_minus_a": 0.01,
+          "ci95": [
+            -0.03,
+            0.05
+          ],
+          "a1_b0": 2,
+          "a0_b1": 3,
+          "mcnemar_exact_p": 1.0,
+          "mcnemar_chi2_cc": 0.0,
+          "mcnemar_chi2_p": 1.0
+        },
+        "finsearchcomp": {
+          "n": 50,
+          "acc_a": 0.54,
+          "acc_b": 0.5,
+          "delta_b_minus_a": -0.04,
+          "ci95": [
+            -0.16,
+            0.08
+          ],
+          "a1_b0": 6,
+          "a0_b1": 4,
+          "mcnemar_exact_p": 0.75390625,
+          "mcnemar_chi2_cc": 0.1,
+          "mcnemar_chi2_p": 0.7518296340458492
+        }
+      }
+    },
+    {
+      "comparison": "Dory RL-Only (v3.5) vs Dory RL-Only (Step B+A)",
+      "run_a": "dory10_4b_rl_only_v1_v35_8192_N232",
+      "run_b": "dory10_4b_rl_only_v1_stepA_8192_N232",
+      "shared_benchmarks": [
+        "financebench",
+        "finagentbench",
+        "finretrieval",
+        "finsearchcomp"
+      ],
+      "n_paired": 232,
+      "micro_acc_a": 0.6638,
+      "micro_acc_b": 0.7328,
+      "micro_delta_b_minus_a": 0.069,
+      "micro_ci95": [
+        0.0216,
+        0.1164
+      ],
+      "macro_delta_b_minus_a": 0.071,
+      "macro_ci95": [
+        0.0162,
+        0.1274
+      ],
+      "discordant_a1_b0": 8,
+      "discordant_a0_b1": 24,
+      "mcnemar_exact_p": 0.0070003666914999485,
+      "mcnemar_chi2_cc": 7.0312,
+      "mcnemar_chi2_p": 0.008009942329880029,
+      "per_benchmark": {
+        "financebench": {
+          "n": 42,
+          "acc_a": 0.5714,
+          "acc_b": 0.6905,
+          "delta_b_minus_a": 0.119,
+          "ci95": [
+            -0.0476,
+            0.2857
+          ],
+          "a1_b0": 5,
+          "a0_b1": 10,
+          "mcnemar_exact_p": 0.3017578125,
+          "mcnemar_chi2_cc": 1.0667,
+          "mcnemar_chi2_p": 0.30169958247834794
+        },
+        "finagentbench": {
+          "n": 40,
+          "acc_a": 0.725,
+          "acc_b": 0.8,
+          "delta_b_minus_a": 0.075,
+          "ci95": [
+            0.0,
+            0.175
+          ],
+          "a1_b0": 0,
+          "a0_b1": 3,
+          "mcnemar_exact_p": 0.25,
+          "mcnemar_chi2_cc": 1.3333,
+          "mcnemar_chi2_p": 0.24821307898992356
+        },
+        "finretrieval": {
+          "n": 100,
+          "acc_a": 0.77,
+          "acc_b": 0.84,
+          "delta_b_minus_a": 0.07,
+          "ci95": [
+            0.02,
+            0.13
+          ],
+          "a1_b0": 1,
+          "a0_b1": 8,
+          "mcnemar_exact_p": 0.0390625,
+          "mcnemar_chi2_cc": 4.0,
+          "mcnemar_chi2_p": 0.045500263896358396
+        },
+        "finsearchcomp": {
+          "n": 50,
+          "acc_a": 0.48,
+          "acc_b": 0.5,
+          "delta_b_minus_a": 0.02,
+          "ci95": [
+            -0.06,
+            0.1
+          ],
+          "a1_b0": 2,
+          "a0_b1": 3,
+          "mcnemar_exact_p": 1.0,
+          "mcnemar_chi2_cc": 0.0,
+          "mcnemar_chi2_p": 1.0
+        }
+      }
+    },
+    {
+      "comparison": "Qwen3.5-4B Base vs Dory RL-Only (Step B+A)",
+      "run_a": "qwen35_4b_base_v35_4bench",
+      "run_b": "dory10_4b_rl_only_v1_stepA_8192_N232",
+      "shared_benchmarks": [
+        "financebench",
+        "finagentbench",
+        "finretrieval",
+        "finsearchcomp"
+      ],
+      "n_paired": 232,
+      "micro_acc_a": 0.6207,
+      "micro_acc_b": 0.7328,
+      "micro_delta_b_minus_a": 0.1121,
+      "micro_ci95": [
+        0.0517,
+        0.1681
+      ],
+      "macro_delta_b_minus_a": 0.089,
+      "macro_ci95": [
+        0.0255,
+        0.157
+      ],
+      "discordant_a1_b0": 12,
+      "discordant_a0_b1": 38,
+      "mcnemar_exact_p": 0.00030586400160359517,
+      "mcnemar_chi2_cc": 12.5,
+      "mcnemar_chi2_p": 0.0004069520174449589,
+      "per_benchmark": {
+        "financebench": {
+          "n": 42,
+          "acc_a": 0.7143,
+          "acc_b": 0.6905,
+          "delta_b_minus_a": -0.0238,
+          "ci95": [
+            -0.1905,
+            0.1429
+          ],
+          "a1_b0": 7,
+          "a0_b1": 6,
+          "mcnemar_exact_p": 1.0,
+          "mcnemar_chi2_cc": 0.0,
+          "mcnemar_chi2_p": 1.0
+        },
+        "finagentbench": {
+          "n": 40,
+          "acc_a": 0.7,
+          "acc_b": 0.8,
+          "delta_b_minus_a": 0.1,
+          "ci95": [
+            -0.05,
+            0.25
+          ],
+          "a1_b0": 3,
+          "a0_b1": 7,
+          "mcnemar_exact_p": 0.34375,
+          "mcnemar_chi2_cc": 0.9,
+          "mcnemar_chi2_p": 0.3427817111479114
+        },
+        "finretrieval": {
+          "n": 100,
+          "acc_a": 0.66,
+          "acc_b": 0.84,
+          "delta_b_minus_a": 0.18,
+          "ci95": [
+            0.11,
+            0.26
+          ],
+          "a1_b0": 0,
+          "a0_b1": 18,
+          "mcnemar_exact_p": 7.62939453125e-06,
+          "mcnemar_chi2_cc": 16.0556,
+          "mcnemar_chi2_p": 6.151089035272801e-05
+        },
+        "finsearchcomp": {
+          "n": 50,
+          "acc_a": 0.4,
+          "acc_b": 0.5,
+          "delta_b_minus_a": 0.1,
+          "ci95": [
+            -0.02,
+            0.22
+          ],
+          "a1_b0": 2,
+          "a0_b1": 7,
+          "mcnemar_exact_p": 0.1796875,
+          "mcnemar_chi2_cc": 1.7778,
+          "mcnemar_chi2_p": 0.18242243945173575
+        }
+      }
+    },
+    {
+      "comparison": "Qwen3.5-9B Base vs Dory RL-Only (Step B+A)",
+      "run_a": "qwen35_9b_base_v35_N232",
+      "run_b": "dory10_4b_rl_only_v1_stepA_8192_N232",
+      "shared_benchmarks": [
+        "financebench",
+        "finagentbench",
+        "finretrieval",
+        "finsearchcomp"
+      ],
+      "n_paired": 232,
+      "micro_acc_a": 0.6724,
+      "micro_acc_b": 0.7328,
+      "micro_delta_b_minus_a": 0.0603,
+      "micro_ci95": [
+        0.0043,
+        0.1164
+      ],
+      "macro_delta_b_minus_a": 0.0343,
+      "macro_ci95": [
+        -0.0255,
+        0.0968
+      ],
+      "discordant_a1_b0": 14,
+      "discordant_a0_b1": 28,
+      "mcnemar_exact_p": 0.04355852192384191,
+      "mcnemar_chi2_cc": 4.0238,
+      "mcnemar_chi2_p": 0.0448622711529148,
+      "per_benchmark": {
+        "financebench": {
+          "n": 42,
+          "acc_a": 0.8333,
+          "acc_b": 0.6905,
+          "delta_b_minus_a": -0.1429,
+          "ci95": [
+            -0.2857,
+            0.0
+          ],
+          "a1_b0": 8,
+          "a0_b1": 2,
+          "mcnemar_exact_p": 0.109375,
+          "mcnemar_chi2_cc": 2.5,
+          "mcnemar_chi2_p": 0.11384629800665803
+        },
+        "finagentbench": {
+          "n": 40,
+          "acc_a": 0.75,
+          "acc_b": 0.8,
+          "delta_b_minus_a": 0.05,
+          "ci95": [
+            -0.075,
+            0.2
+          ],
+          "a1_b0": 3,
+          "a0_b1": 5,
+          "mcnemar_exact_p": 0.7265625,
+          "mcnemar_chi2_cc": 0.125,
+          "mcnemar_chi2_p": 0.7236736098317631
+        },
+        "finretrieval": {
+          "n": 100,
+          "acc_a": 0.71,
+          "acc_b": 0.84,
+          "delta_b_minus_a": 0.13,
+          "ci95": [
+            0.07,
+            0.2
+          ],
+          "a1_b0": 0,
+          "a0_b1": 13,
+          "mcnemar_exact_p": 0.000244140625,
+          "mcnemar_chi2_cc": 11.0769,
+          "mcnemar_chi2_p": 0.0008740872112984741
+        },
+        "finsearchcomp": {
+          "n": 50,
+          "acc_a": 0.4,
+          "acc_b": 0.5,
+          "delta_b_minus_a": 0.1,
+          "ci95": [
+            -0.02,
+            0.24
+          ],
+          "a1_b0": 3,
+          "a0_b1": 8,
+          "mcnemar_exact_p": 0.2265625,
+          "mcnemar_chi2_cc": 1.4545,
+          "mcnemar_chi2_p": 0.227799993988229
+        }
+      }
+    },
+    {
+      "comparison": "Qwen3.5-4B RL-Only vs Dory RL-Only (Step B+A)",
+      "run_a": "qwen35_4b_rl_only_v1_N232",
+      "run_b": "dory10_4b_rl_only_v1_stepA_8192_N232",
+      "shared_benchmarks": [
+        "financebench",
+        "finagentbench",
+        "finretrieval",
+        "finsearchcomp"
+      ],
+      "n_paired": 232,
+      "micro_acc_a": 0.6853,
+      "micro_acc_b": 0.7328,
+      "micro_delta_b_minus_a": 0.0474,
+      "micro_ci95": [
+        -0.0129,
+        0.1078
+      ],
+      "macro_delta_b_minus_a": 0.0281,
+      "macro_ci95": [
+        -0.042,
+        0.0994
+      ],
+      "discordant_a1_b0": 19,
+      "discordant_a0_b1": 30,
+      "mcnemar_exact_p": 0.15240777196147803,
+      "mcnemar_chi2_cc": 2.0408,
+      "mcnemar_chi2_p": 0.1531274510196695,
+      "per_benchmark": {
+        "financebench": {
+          "n": 42,
+          "acc_a": 0.7381,
+          "acc_b": 0.6905,
+          "delta_b_minus_a": -0.0476,
+          "ci95": [
+            -0.2143,
+            0.119
+          ],
+          "a1_b0": 8,
+          "a0_b1": 6,
+          "mcnemar_exact_p": 0.79052734375,
+          "mcnemar_chi2_cc": 0.0714,
+          "mcnemar_chi2_p": 0.7892680261342813
+        },
+        "finagentbench": {
+          "n": 40,
+          "acc_a": 0.75,
+          "acc_b": 0.8,
+          "delta_b_minus_a": 0.05,
+          "ci95": [
+            -0.125,
+            0.225
+          ],
+          "a1_b0": 6,
+          "a0_b1": 8,
+          "mcnemar_exact_p": 0.79052734375,
+          "mcnemar_chi2_cc": 0.0714,
+          "mcnemar_chi2_p": 0.7892680261342813
+        },
+        "finretrieval": {
+          "n": 100,
+          "acc_a": 0.73,
+          "acc_b": 0.84,
+          "delta_b_minus_a": 0.11,
+          "ci95": [
+            0.05,
+            0.18
+          ],
+          "a1_b0": 1,
+          "a0_b1": 12,
+          "mcnemar_exact_p": 0.00341796875,
+          "mcnemar_chi2_cc": 7.6923,
+          "mcnemar_chi2_p": 0.0055456673152440555
+        },
+        "finsearchcomp": {
+          "n": 50,
+          "acc_a": 0.5,
+          "acc_b": 0.5,
+          "delta_b_minus_a": 0.0,
+          "ci95": [
+            -0.12,
+            0.12
+          ],
+          "a1_b0": 4,
+          "a0_b1": 4,
+          "mcnemar_exact_p": 1.0,
+          "mcnemar_chi2_cc": 0.0,
+          "mcnemar_chi2_p": 1.0
+        }
+      }
+    },
+    {
+      "comparison": "Muse 30B GRPO vs Dory RL-Only (Step B+A)",
+      "run_a": "muse30b_grpo_v35_N232",
+      "run_b": "dory10_4b_rl_only_v1_stepA_8192_N232",
+      "shared_benchmarks": [
+        "financebench",
+        "finagentbench",
+        "finretrieval",
+        "finsearchcomp"
+      ],
+      "n_paired": 232,
+      "micro_acc_a": 0.7198,
+      "micro_acc_b": 0.7328,
+      "micro_delta_b_minus_a": 0.0129,
+      "micro_ci95": [
+        -0.0388,
+        0.0647
+      ],
+      "macro_delta_b_minus_a": 0.0074,
+      "macro_ci95": [
+        -0.0564,
+        0.0725
+      ],
+      "discordant_a1_b0": 17,
+      "discordant_a0_b1": 20,
+      "mcnemar_exact_p": 0.7428293587290682,
+      "mcnemar_chi2_cc": 0.1081,
+      "mcnemar_chi2_p": 0.7423083940717163,
+      "per_benchmark": {
+        "financebench": {
+          "n": 42,
+          "acc_a": 0.7857,
+          "acc_b": 0.6905,
+          "delta_b_minus_a": -0.0952,
+          "ci95": [
+            -0.2381,
+            0.0476
+          ],
+          "a1_b0": 7,
+          "a0_b1": 3,
+          "mcnemar_exact_p": 0.34375,
+          "mcnemar_chi2_cc": 0.9,
+          "mcnemar_chi2_p": 0.3427817111479114
+        },
+        "finagentbench": {
+          "n": 40,
+          "acc_a": 0.675,
+          "acc_b": 0.8,
+          "delta_b_minus_a": 0.125,
+          "ci95": [
+            -0.025,
+            0.275
+          ],
+          "a1_b0": 3,
+          "a0_b1": 8,
+          "mcnemar_exact_p": 0.2265625,
+          "mcnemar_chi2_cc": 1.4545,
+          "mcnemar_chi2_p": 0.227799993988229
+        },
+        "finretrieval": {
+          "n": 100,
+          "acc_a": 0.8,
+          "acc_b": 0.84,
+          "delta_b_minus_a": 0.04,
+          "ci95": [
+            0.01,
+            0.08
+          ],
+          "a1_b0": 0,
+          "a0_b1": 4,
+          "mcnemar_exact_p": 0.125,
+          "mcnemar_chi2_cc": 2.25,
+          "mcnemar_chi2_p": 0.13361440253771617
+        },
+        "finsearchcomp": {
+          "n": 50,
+          "acc_a": 0.54,
+          "acc_b": 0.5,
+          "delta_b_minus_a": -0.04,
+          "ci95": [
+            -0.18,
+            0.1
+          ],
+          "a1_b0": 7,
+          "a0_b1": 5,
           "mcnemar_exact_p": 0.7744140625,
           "mcnemar_chi2_cc": 0.0833,
           "mcnemar_chi2_p": 0.7728299926844475

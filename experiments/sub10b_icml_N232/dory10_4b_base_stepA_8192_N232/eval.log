@@ -1,0 +1,365 @@
+[FinanceBench] Building index over 84 filings (n=42)...
+[FB 1/42] financebench_id_04417 | term=finish rec=assistant_without_finish->True | calls=3 | R=None A=1.0 E=1.0 | 516.45s
+[FB 2/42] financebench_id_01928 | term=finish | calls=3 | R=None A=1.0 E=1.0 | 583.35s
+[FB 3/42] financebench_id_03856 | term=finish rec=assistant_without_finish->True | calls=5 | R=None A=1.0 E=1.0 | 677.09s
+[FB 4/42] financebench_id_00460 | term=generation_token_limit | calls=2 | R=None A=0.0 E=1.0 | 749.52s
+[FB 5/42] financebench_id_03069 | term=assistant_without_finish rec=assistant_without_finish->False | calls=7 | R=None A=0.0 E=1.0 | 850.1s
+[FB 6/42] financebench_id_04254 | term=finish rec=assistant_without_finish->True | calls=5 | R=None A=1.0 E=1.0 | 883.37s
+[FB 7/42] financebench_id_01902 | term=finish rec=assistant_without_finish->True | calls=3 | R=None A=None E=None | 908.93s
+[FB 8/42] financebench_id_01930 | term=generation_token_limit | calls=2 | R=None A=0.0 E=1.0 | 1004.53s
+[FB 9/42] financebench_id_04660 | term=finish rec=assistant_without_finish->True | calls=5 | R=None A=1.0 E=1.0 | 1137.68s
+[FB 10/42] financebench_id_01935 | term=finish rec=assistant_without_finish->True | calls=5 | R=None A=1.0 E=1.0 | 1158.01s
+[FB 11/42] financebench_id_08286 | term=finish rec=assistant_without_finish->True | calls=6 | R=None A=1.0 E=1.0 | 1237.35s
+[FB 12/42] financebench_id_10285 | term=finish rec=assistant_without_finish->True | calls=4 | R=None A=1.0 E=1.0 | 726.92s
+[FB 13/42] financebench_id_01488 | term=finish rec=assistant_without_finish->True | calls=5 | R=None A=1.0 E=1.0 | 309.49s
+[FB 14/42] financebench_id_09724 | term=finish rec=assistant_without_finish->True | calls=3 | R=None A=1.0 E=1.0 | 667.45s
+[FB 15/42] financebench_id_05915 | term=finish | calls=8 | R=None A=1.0 E=1.0 | 526.46s
+[FB 16/42] financebench_id_10130 | term=finish | calls=13 | R=None A=1.0 E=1.0 | 663.34s
+[FB 17/42] financebench_id_00288 | term=generation_token_limit | calls=7 | R=None A=0.0 E=1.0 | 1491.51s
+[FB 18/42] financebench_id_04171 | term=finish | calls=4 | R=None A=1.0 E=1.0 | 328.7s
+[FB 19/42] financebench_id_01254 | term=finish rec=assistant_without_finish->True | calls=3 | R=None A=1.0 E=1.0 | 458.3s
+[FB 20/42] financebench_id_04103 | term=generation_token_limit | calls=6 | R=None A=0.0 E=1.0 | 959.45s
+[FB 21/42] financebench_id_00394 | term=finish rec=assistant_without_finish->True | calls=5 | R=None A=1.0 E=1.0 | 659.56s
+[FB 22/42] financebench_id_01490 | term=finish | calls=15 | R=None A=1.0 E=1.0 | 921.57s
+[FB 23/42] financebench_id_03031 | term=finish rec=assistant_without_finish->True | calls=3 | R=None A=1.0 E=1.0 | 681.42s
+[FB 24/42] financebench_id_00839 | term=generation_token_limit | calls=4 | R=None A=0.0 E=0.5 | 1101.29s
+[FB 25/42] financebench_id_00552 | term=generation_token_limit | calls=2 | R=None A=0.0 E=1.0 | 734.43s
+[FB 26/42] financebench_id_02049 | term=assistant_without_finish rec=assistant_without_finish->False | calls=6 | R=None A=0.0 E=1.0 | 838.05s
+[FB 27/42] financebench_id_03282 | term=finish rec=assistant_without_finish->True | calls=4 | R=None A=1.0 E=1.0 | 581.78s
+[FB 28/42] financebench_id_00724 | term=finish | calls=4 | R=None A=1.0 E=1.0 | 234.98s
+[FB 29/42] financebench_id_03531 | term=finish rec=assistant_without_finish->True | calls=4 | R=None A=1.0 E=1.0 | 643.35s
+[FB 30/42] financebench_id_04980 | term=finish | calls=3 | R=None A=1.0 E=1.0 | 430.23s
+[FB 31/42] financebench_id_01163 | term=finish rec=assistant_without_finish->True | calls=3 | R=None A=1.0 E=1.0 | 537.11s
+[FB 32/42] financebench_id_01476 | term=finish rec=assistant_without_finish->True | calls=3 | R=None A=1.0 E=1.0 | 543.54s
+[FB 33/42] financebench_id_01491 | term=assistant_without_finish rec=assistant_without_finish->False | calls=6 | R=None A=0.0 E=1.0 | 1441.63s
+[FB 34/42] financebench_id_02419 | term=finish rec=assistant_without_finish->True | calls=6 | R=None A=0.0 E=1.0 | 668.56s
+[FB 35/42] financebench_id_00283 | term=generation_token_limit | calls=4 | R=None A=0.0 E=0.0 | 821.37s
+[FB 36/42] financebench_id_01474 | term=finish rec=assistant_without_finish->True | calls=6 | R=None A=1.0 E=1.0 | 927.72s
+[FB 37/42] financebench_id_02024 | term=finish | calls=3 | R=None A=1.0 E=1.0 | 573.68s
+[FB 38/42] financebench_id_00521 | term=generation_token_limit | calls=12 | R=None A=0.0 E=1.0 | 1050.47s
+[FB 39/42] financebench_id_04784 | term=finish | calls=10 | R=None A=1.0 E=1.0 | 923.89s
+[FB 40/42] financebench_id_00859 | term=finish rec=assistant_without_finish->True | calls=12 | R=None A=1.0 E=1.0 | 1017.46s
+[FB 41/42] financebench_id_01487 | term=tool_call_limit rec=tool_call_limit->False | calls=17 | R=None A=0.0 E=0.0 | 2070.73s
+[FB 42/42] financebench_id_00746 | term=assistant_without_finish rec=assistant_without_finish->False | calls=9 | R=None A=0.0 E=1.0 | 1476.45s
+=== FINANCEBENCH SUMMARY === {
+  "n": 42,
+  "scored": 41,
+  "unresolved": 1,
+  "accepted_finishes": 29,
+  "finish_rate": 0.6905,
+  "mean_reward": 0.6889,
+  "mean_E": 0.939,
+  "mean_G": 0.6122,
+  "mean_A": 0.6585,
+  "mean_B": 0.6341,
+  "accuracy_A1": 0.6585,
+  "grounded_accuracy": 0.6098,
+  "mean_tool_calls": 5.71,
+  "mean_turns": 6.93,
+  "mean_wall_s": 826.6,
+  "terminations": {
+    "finish": 29,
+    "generation_token_limit": 8,
+    "assistant_without_finish": 4,
+    "tool_call_limit": 1
+  }
+}
+[finagentbench] Starting eval (n=40, max_calls=15)...
+[FINAGENTBENCH 1/40] finagentbench_FE_015 | term=finish | calls=2 | correct=1 R=1.0 | 119.7s
+[FINAGENTBENCH 2/40] finagentbench_FE_014 | term=finish | calls=2 | correct=1 R=1.0 | 131.85s
+[FINAGENTBENCH 3/40] finagentbench_FE_022 | term=finish rec=assistant_without_finish->True | calls=2 | correct=1 R=1.0 | 180.08s
+[FINAGENTBENCH 4/40] finagentbench_NR_030 | term=finish | calls=5 | correct=1 R=1.0 | 251.34s
+[FINAGENTBENCH 5/40] finagentbench_MH_017 | term=finish rec=assistant_without_finish->True | calls=4 | correct=1 R=1.0 | 259.24s
+[FINAGENTBENCH 6/40] finagentbench_NR_028 | term=finish | calls=5 | correct=1 R=1.0 | 261.23s
+[FINAGENTBENCH 7/40] finagentbench_ADV_006 | term=finish rec=assistant_without_finish->True | calls=4 | correct=1 R=1.0 | 365.21s
+[FINAGENTBENCH 8/40] finagentbench_TR_003 | term=finish | calls=8 | correct=1 R=1.0 | 387.21s
+[FINAGENTBENCH 9/40] finagentbench_FE_021 | term=finish rec=assistant_without_finish->True | calls=3 | correct=1 R=1.0 | 283.42s
+[FINAGENTBENCH 10/40] finagentbench_FE_038 | term=finish rec=assistant_without_finish->True | calls=2 | correct=1 R=1.0 | 246.52s
+[FINAGENTBENCH 11/40] finagentbench_FE_020 | term=finish | calls=2 | correct=0 R=0.05 | 110.8s
+[FINAGENTBENCH 12/40] finagentbench_FE_006 | term=finish | calls=3 | correct=1 R=1.0 | 307.56s
+[FINAGENTBENCH 13/40] finagentbench_ADV_029 | term=finish | calls=6 | correct=1 R=1.0 | 290.73s
+[FINAGENTBENCH 14/40] finagentbench_ADV_030 | term=finish | calls=7 | correct=1 R=1.0 | 245.4s
+[FINAGENTBENCH 15/40] finagentbench_ADV_005 | term=finish | calls=13 | correct=1 R=1.0 | 622.8s
+[FINAGENTBENCH 16/40] finagentbench_NR_010 | term=generation_token_limit | calls=3 | correct=0 R=0.0 | 869.67s
+[FINAGENTBENCH 17/40] finagentbench_TR_011 | term=finish rec=assistant_without_finish->True | calls=3 | correct=1 R=1.0 | 1095.31s
+[FINAGENTBENCH 18/40] finagentbench_ADV_017 | term=finish rec=tool_call_limit->True | calls=16 | correct=1 R=1.0 | 1144.25s
+[FINAGENTBENCH 19/40] finagentbench_TR_002 | term=finish | calls=2 | correct=1 R=1.0 | 153.64s
+[FINAGENTBENCH 20/40] finagentbench_ADV_008 | term=finish | calls=15 | correct=1 R=1.0 | 1212.57s
+[FINAGENTBENCH 21/40] finagentbench_MH_018 | term=generation_token_limit | calls=6 | correct=0 R=0.0 | 977.4s
+[FINAGENTBENCH 22/40] finagentbench_ADV_024 | term=finish rec=assistant_without_finish->True | calls=14 | correct=0 R=0.05 | 1264.12s
+[FINAGENTBENCH 23/40] finagentbench_FE_010 | term=finish rec=assistant_without_finish->True | calls=3 | correct=0 R=0.05 | 243.83s
+[FINAGENTBENCH 24/40] finagentbench_ADV_040 | term=finish rec=tool_call_limit->True | calls=16 | correct=1 R=1.0 | 834.67s
+[FINAGENTBENCH 25/40] finagentbench_FE_005 | term=finish | calls=3 | correct=1 R=1.0 | 252.8s
+[FINAGENTBENCH 26/40] finagentbench_TR_009 | term=finish | calls=12 | correct=0 R=0.05 | 794.04s
+[FINAGENTBENCH 27/40] finagentbench_NR_019 | term=generation_token_limit | calls=13 | correct=0 R=0.0 | 1332.57s
+[FINAGENTBENCH 28/40] finagentbench_TR_015 | term=finish | calls=2 | correct=1 R=1.0 | 141.34s
+[FINAGENTBENCH 29/40] finagentbench_NR_005 | term=finish rec=assistant_without_finish->True | calls=3 | correct=1 R=1.0 | 215.37s
+[FINAGENTBENCH 30/40] finagentbench_NR_013 | term=finish | calls=3 | correct=1 R=1.0 | 375.62s
+[FINAGENTBENCH 31/40] finagentbench_MH_001 | term=finish | calls=6 | correct=1 R=1.0 | 264.01s
+[FINAGENTBENCH 32/40] finagentbench_ADV_034 | term=generation_token_limit | calls=5 | correct=0 R=0.0 | 1082.69s
+[FINAGENTBENCH 33/40] finagentbench_MH_007 | term=finish | calls=14 | correct=0 R=0.05 | 741.77s
+[FINAGENTBENCH 34/40] finagentbench_FE_023 | term=finish rec=assistant_without_finish->True | calls=6 | correct=0 R=0.05 | 737.53s
+[FINAGENTBENCH 35/40] finagentbench_ADV_004 | term=finish rec=assistant_without_finish->True | calls=8 | correct=1 R=1.0 | 718.89s
+[FINAGENTBENCH 36/40] finagentbench_NR_022 | term=finish rec=tool_call_limit->True | calls=16 | correct=1 R=1.0 | 1555.65s
+[FINAGENTBENCH 37/40] finagentbench_TR_019 | term=finish | calls=8 | correct=1 R=1.0 | 482.64s
+[FINAGENTBENCH 38/40] finagentbench_FE_032 | term=finish rec=tool_call_limit->True | calls=16 | correct=1 R=1.0 | 1621.65s
+[FINAGENTBENCH 39/40] finagentbench_ADV_037 | term=generation_token_limit | calls=3 | correct=0 R=0.0 | 1092.31s
+[FINAGENTBENCH 40/40] finagentbench_ADV_027 | term=finish rec=assistant_without_finish->True | calls=14 | correct=0 R=0.05 | 920.58s
+=== FINAGENTBENCH SUMMARY === {
+  "n": 40,
+  "accuracy": 0.7,
+  "correct": 28,
+  "finish_rate": 0.875,
+  "mean_reward": 0.7087,
+  "mean_tool_calls": 6.95
+}
+[finretrieval] Starting eval (n=100, max_calls=15)...
+[FINRETRIEVAL 1/100] finretrieval_0420 | term=finish | calls=5 | correct=1 R=1.0 | 68.78s
+[FINRETRIEVAL 2/100] finretrieval_0086 | term=finish | calls=6 | correct=1 R=1.0 | 99.76s
+[FINRETRIEVAL 3/100] finretrieval_0053 | term=finish | calls=4 | correct=1 R=1.0 | 119.09s
+[FINRETRIEVAL 4/100] finretrieval_0488 | term=finish | calls=4 | correct=1 R=1.0 | 122.92s
+[FINRETRIEVAL 5/100] finretrieval_0151 | term=finish | calls=4 | correct=1 R=1.0 | 136.71s
+[FINRETRIEVAL 6/100] finretrieval_0193 | term=finish rec=assistant_without_finish->True | calls=4 | correct=1 R=1.0 | 141.59s
+[FINRETRIEVAL 7/100] finretrieval_0180 | term=finish | calls=4 | correct=1 R=1.0 | 164.47s
+[FINRETRIEVAL 8/100] finretrieval_0114 | term=finish | calls=4 | correct=1 R=1.0 | 198.93s
+[FINRETRIEVAL 9/100] finretrieval_0073 | term=finish | calls=4 | correct=1 R=1.0 | 203.07s
+[FINRETRIEVAL 10/100] finretrieval_0088 | term=finish rec=assistant_without_finish->True | calls=4 | correct=1 R=1.0 | 236.44s
+[FINRETRIEVAL 11/100] finretrieval_0467 | term=finish | calls=5 | correct=1 R=1.0 | 248.09s
+[FINRETRIEVAL 12/100] finretrieval_0229 | term=finish rec=assistant_without_finish->True | calls=4 | correct=1 R=1.0 | 121.01s
+[FINRETRIEVAL 13/100] finretrieval_0398 | term=finish rec=assistant_without_finish->True | calls=4 | correct=1 R=1.0 | 145.83s
+[FINRETRIEVAL 14/100] finretrieval_0105 | term=finish rec=assistant_without_finish->True | calls=4 | correct=1 R=1.0 | 152.83s
+[FINRETRIEVAL 15/100] finretrieval_0353 | term=finish | calls=4 | correct=1 R=1.0 | 181.53s
+[FINRETRIEVAL 16/100] finretrieval_0364 | term=finish rec=assistant_without_finish->True | calls=4 | correct=1 R=1.0 | 280.5s
+[FINRETRIEVAL 17/100] finretrieval_0429 | term=finish | calls=4 | correct=1 R=1.0 | 201.97s
+[FINRETRIEVAL 18/100] finretrieval_0230 | term=finish rec=assistant_without_finish->True | calls=4 | correct=1 R=1.0 | 196.64s
+[FINRETRIEVAL 19/100] finretrieval_0001 | term=finish rec=assistant_without_finish->True | calls=4 | correct=1 R=1.0 | 221.49s
+[FINRETRIEVAL 20/100] finretrieval_0257 | term=finish | calls=8 | correct=1 R=1.0 | 338.62s
+[FINRETRIEVAL 21/100] finretrieval_0366 | term=finish | calls=4 | correct=1 R=1.0 | 263.22s
+[FINRETRIEVAL 22/100] finretrieval_0031 | term=finish rec=assistant_without_finish->True | calls=4 | correct=0 R=0.05 | 538.38s
+[FINRETRIEVAL 23/100] finretrieval_0184 | term=finish rec=assistant_without_finish->True | calls=4 | correct=1 R=1.0 | 166.93s
+[FINRETRIEVAL 24/100] finretrieval_0208 | term=finish | calls=4 | correct=1 R=1.0 | 382.33s
+[FINRETRIEVAL 25/100] finretrieval_0242 | term=finish rec=assistant_without_finish->True | calls=4 | correct=1 R=1.0 | 146.63s
+[FINRETRIEVAL 26/100] finretrieval_0487 | term=finish rec=assistant_without_finish->True | calls=4 | correct=1 R=1.0 | 232.44s
+[FINRETRIEVAL 27/100] finretrieval_0299 | term=finish | calls=4 | correct=1 R=1.0 | 114.02s
+[FINRETRIEVAL 28/100] finretrieval_0203 | term=finish rec=assistant_without_finish->True | calls=4 | correct=1 R=1.0 | 163.18s
+[FINRETRIEVAL 29/100] finretrieval_0159 | term=finish | calls=4 | correct=1 R=1.0 | 87.6s
+[FINRETRIEVAL 30/100] finretrieval_0156 | term=finish | calls=4 | correct=1 R=1.0 | 104.14s
+[FINRETRIEVAL 31/100] finretrieval_0152 | term=finish rec=assistant_without_finish->True | calls=4 | correct=1 R=1.0 | 196.06s
+[FINRETRIEVAL 32/100] finretrieval_0097 | term=generation_token_limit | calls=3 | correct=0 R=0.0 | 704.03s
+[FINRETRIEVAL 33/100] finretrieval_0455 | term=finish | calls=6 | correct=0 R=0.05 | 493.2s
+[FINRETRIEVAL 34/100] finretrieval_0016 | term=finish rec=assistant_without_finish->True | calls=4 | correct=1 R=1.0 | 208.2s
+[FINRETRIEVAL 35/100] finretrieval_0446 | term=finish | calls=4 | correct=1 R=1.0 | 242.63s
+[FINRETRIEVAL 36/100] finretrieval_0061 | term=finish rec=assistant_without_finish->True | calls=4 | correct=1 R=1.0 | 256.6s
+[FINRETRIEVAL 37/100] finretrieval_0228 | term=finish rec=assistant_without_finish->True | calls=4 | correct=1 R=1.0 | 150.19s
+[FINRETRIEVAL 38/100] finretrieval_0168 | term=finish rec=assistant_without_finish->True | calls=4 | correct=1 R=1.0 | 253.88s
+[FINRETRIEVAL 39/100] finretrieval_0396 | term=finish | calls=4 | correct=1 R=1.0 | 250.24s
+[FINRETRIEVAL 40/100] finretrieval_0100 | term=finish | calls=4 | correct=1 R=1.0 | 172.45s
+[FINRETRIEVAL 41/100] finretrieval_0336 | term=finish rec=assistant_without_finish->True | calls=4 | correct=1 R=1.0 | 199.42s
+[FINRETRIEVAL 42/100] finretrieval_0431 | term=finish | calls=5 | correct=1 R=1.0 | 663.59s
+[FINRETRIEVAL 43/100] finretrieval_0192 | term=finish | calls=4 | correct=1 R=1.0 | 183.91s
+[FINRETRIEVAL 44/100] finretrieval_0250 | term=finish | calls=4 | correct=0 R=0.05 | 682.19s
+[FINRETRIEVAL 45/100] finretrieval_0177 | term=finish | calls=4 | correct=0 R=0.05 | 162.82s
+[FINRETRIEVAL 46/100] finretrieval_0134 | term=finish | calls=13 | correct=0 R=0.05 | 488.66s
+[FINRETRIEVAL 47/100] finretrieval_0024 | term=generation_token_limit | calls=3 | correct=0 R=0.0 | 674.43s
+[FINRETRIEVAL 48/100] finretrieval_0454 | term=finish rec=assistant_without_finish->True | calls=4 | correct=1 R=1.0 | 189.14s
+[FINRETRIEVAL 49/100] finretrieval_0386 | term=finish rec=assistant_without_finish->True | calls=5 | correct=1 R=1.0 | 257.48s
+[FINRETRIEVAL 50/100] finretrieval_0499 | term=finish | calls=4 | correct=1 R=1.0 | 138.57s
+[FINRETRIEVAL 51/100] finretrieval_0266 | term=finish rec=assistant_without_finish->True | calls=4 | correct=1 R=1.0 | 213.69s
+[FINRETRIEVAL 52/100] finretrieval_0388 | term=finish | calls=4 | correct=1 R=1.0 | 133.5s
+[FINRETRIEVAL 53/100] finretrieval_0413 | term=finish rec=assistant_without_finish->True | calls=4 | correct=1 R=1.0 | 323.59s
+[FINRETRIEVAL 54/100] finretrieval_0474 | term=finish | calls=4 | correct=1 R=1.0 | 179.29s
+[FINRETRIEVAL 55/100] finretrieval_0309 | term=finish | calls=5 | correct=1 R=1.0 | 579.49s
+[FINRETRIEVAL 56/100] finretrieval_0394 | term=generation_token_limit | calls=7 | correct=0 R=0.0 | 1387.86s
+[FINRETRIEVAL 57/100] finretrieval_0234 | term=finish rec=assistant_without_finish->True | calls=4 | correct=1 R=1.0 | 201.16s
+[FINRETRIEVAL 58/100] finretrieval_0497 | term=finish | calls=4 | correct=1 R=1.0 | 196.29s
+[FINRETRIEVAL 59/100] finretrieval_0063 | term=finish | calls=4 | correct=1 R=1.0 | 164.16s
+[FINRETRIEVAL 60/100] finretrieval_0218 | term=finish rec=assistant_without_finish->True | calls=4 | correct=1 R=1.0 | 151.99s
+[FINRETRIEVAL 61/100] finretrieval_0210 | term=finish rec=assistant_without_finish->True | calls=4 | correct=1 R=1.0 | 204.96s
+[FINRETRIEVAL 62/100] finretrieval_0009 | term=finish | calls=4 | correct=0 R=0.05 | 302.26s
+[FINRETRIEVAL 63/100] finretrieval_0081 | term=finish | calls=7 | correct=1 R=1.0 | 137.72s
+[FINRETRIEVAL 64/100] finretrieval_0207 | term=finish rec=assistant_without_finish->True | calls=4 | correct=1 R=1.0 | 202.2s
+[FINRETRIEVAL 65/100] finretrieval_0044 | term=finish | calls=4 | correct=1 R=1.0 | 276.04s
+[FINRETRIEVAL 66/100] finretrieval_0075 | term=finish rec=tool_call_limit->True | calls=16 | correct=0 R=0.05 | 1265.16s
+[FINRETRIEVAL 67/100] finretrieval_0222 | term=finish rec=assistant_without_finish->True | calls=4 | correct=1 R=1.0 | 179.22s
+[FINRETRIEVAL 68/100] finretrieval_0268 | term=finish | calls=4 | correct=1 R=1.0 | 105.89s
+[FINRETRIEVAL 69/100] finretrieval_0215 | term=finish rec=assistant_without_finish->True | calls=4 | correct=1 R=1.0 | 163.1s
+[FINRETRIEVAL 70/100] finretrieval_0013 | term=finish rec=assistant_without_finish->True | calls=4 | correct=1 R=1.0 | 186.8s
+[FINRETRIEVAL 71/100] finretrieval_0085 | term=finish | calls=4 | correct=1 R=1.0 | 643.18s
+[FINRETRIEVAL 72/100] finretrieval_0289 | term=finish rec=assistant_without_finish->True | calls=4 | correct=1 R=1.0 | 167.5s
+[FINRETRIEVAL 73/100] finretrieval_0102 | term=finish | calls=4 | correct=1 R=1.0 | 116.59s
+[FINRETRIEVAL 74/100] finretrieval_0083 | term=finish | calls=4 | correct=1 R=1.0 | 183.98s
+[FINRETRIEVAL 75/100] finretrieval_0204 | term=finish | calls=4 | correct=1 R=1.0 | 217.94s
+[FINRETRIEVAL 76/100] finretrieval_0473 | term=finish rec=assistant_without_finish->True | calls=4 | correct=1 R=1.0 | 241.01s
+[FINRETRIEVAL 77/100] finretrieval_0261 | term=finish rec=assistant_without_finish->True | calls=4 | correct=1 R=1.0 | 205.74s
+[FINRETRIEVAL 78/100] finretrieval_0012 | term=generation_token_limit | calls=3 | correct=0 R=0.0 | 770.77s
+[FINRETRIEVAL 79/100] finretrieval_0232 | term=finish | calls=4 | correct=1 R=1.0 | 144.63s
+[FINRETRIEVAL 80/100] finretrieval_0351 | term=finish | calls=4 | correct=1 R=1.0 | 141.93s
+[FINRETRIEVAL 81/100] finretrieval_0275 | term=finish | calls=4 | correct=1 R=1.0 | 190.01s
+[FINRETRIEVAL 82/100] finretrieval_0144 | term=finish | calls=4 | correct=1 R=1.0 | 208.87s
+[FINRETRIEVAL 83/100] finretrieval_0401 | term=finish rec=assistant_without_finish->True | calls=4 | correct=1 R=1.0 | 166.94s
+[FINRETRIEVAL 84/100] finretrieval_0154 | term=finish rec=assistant_without_finish->True | calls=5 | correct=1 R=1.0 | 223.1s
+[FINRETRIEVAL 85/100] finretrieval_0245 | term=finish | calls=9 | correct=0 R=0.05 | 690.0s
+[FINRETRIEVAL 86/100] finretrieval_0277 | term=finish | calls=5 | correct=1 R=1.0 | 193.39s
+[FINRETRIEVAL 87/100] finretrieval_0037 | term=finish | calls=4 | correct=1 R=1.0 | 395.15s
+[FINRETRIEVAL 88/100] finretrieval_0041 | term=finish | calls=14 | correct=0 R=0.05 | 934.49s
+[FINRETRIEVAL 89/100] finretrieval_0010 | term=finish rec=assistant_without_finish->True | calls=5 | correct=1 R=1.0 | 431.31s
+[FINRETRIEVAL 90/100] finretrieval_0162 | term=finish | calls=5 | correct=1 R=1.0 | 463.33s
+[FINRETRIEVAL 91/100] finretrieval_0091 | term=finish rec=assistant_without_finish->True | calls=4 | correct=1 R=1.0 | 142.04s
+[FINRETRIEVAL 92/100] finretrieval_0327 | term=finish | calls=4 | correct=1 R=1.0 | 193.42s
+[FINRETRIEVAL 93/100] finretrieval_0089 | term=finish | calls=15 | correct=0 R=0.05 | 467.48s
+[FINRETRIEVAL 94/100] finretrieval_0070 | term=finish | calls=4 | correct=1 R=1.0 | 655.18s
+[FINRETRIEVAL 95/100] finretrieval_0213 | term=finish | calls=4 | correct=1 R=1.0 | 180.07s
+[FINRETRIEVAL 96/100] finretrieval_0023 | term=finish | calls=11 | correct=0 R=0.05 | 1765.35s
+[FINRETRIEVAL 97/100] finretrieval_0147 | term=finish | calls=13 | correct=0 R=0.05 | 554.14s
+[FINRETRIEVAL 98/100] finretrieval_0466 | term=finish | calls=15 | correct=0 R=0.05 | 607.94s
+[FINRETRIEVAL 99/100] finretrieval_0294 | term=finish rec=assistant_without_finish->True | calls=4 | correct=1 R=1.0 | 517.2s
+[FINRETRIEVAL 100/100] finretrieval_0463 | term=finish | calls=5 | correct=1 R=1.0 | 675.85s
+=== FINRETRIEVAL SUMMARY === {
+  "n": 100,
+  "accuracy": 0.83,
+  "correct": 83,
+  "finish_rate": 0.96,
+  "mean_reward": 0.8365,
+  "mean_tool_calls": 4.95
+}
+[finsearchcomp] Starting eval (n=50, max_calls=24)...
+[FINSEARCHCOMP 1/50] finsearchcomp_(T2)Simple_Historical_Lookup_626 | term=finish | calls=2 | correct=1 R=1.0 | 78.99s
+[FINSEARCHCOMP 2/50] finsearchcomp_(T2)Simple_Historical_Lookup_517 | term=finish | calls=3 | correct=1 R=1.0 | 92.2s
+[FINSEARCHCOMP 3/50] finsearchcomp_(T2)Simple_Historical_Lookup_551 | term=finish | calls=2 | correct=1 R=1.0 | 97.72s
+[FINSEARCHCOMP 4/50] finsearchcomp_(T2)Simple_Historical_Lookup_601 | term=finish | calls=3 | correct=1 R=1.0 | 108.7s
+[FINSEARCHCOMP 5/50] finsearchcomp_(T3)Complex_Historical_Investigation_240 | term=finish | calls=2 | correct=1 R=1.0 | 140.32s
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: TESLA"}}}
+$TESLA: possibly delisted; no timezone found
+
+1 Failed download:
+['TESLA']: possibly delisted; no timezone found
+[FINSEARCHCOMP 6/50] finsearchcomp_(T2)Simple_Historical_Lookup_589 | term=finish | calls=4 | correct=0 R=0.05 | 148.34s
+[FINSEARCHCOMP 7/50] finsearchcomp_(T3)Complex_Historical_Investigation_006 | term=finish | calls=4 | correct=0 R=0.05 | 155.29s
+[FINSEARCHCOMP 8/50] finsearchcomp_(T2)Simple_Historical_Lookup_536 | term=finish | calls=2 | correct=1 R=1.0 | 276.44s
+[FINSEARCHCOMP 9/50] finsearchcomp_(T2)Simple_Historical_Lookup_529 | term=finish | calls=4 | correct=0 R=0.05 | 292.24s
+[FINSEARCHCOMP 10/50] finsearchcomp_(T2)Simple_Historical_Lookup_604 | term=finish | calls=2 | correct=0 R=0.05 | 305.94s
+[FINSEARCHCOMP 11/50] finsearchcomp_(T2)Simple_Historical_Lookup_570 | term=finish | calls=4 | correct=1 R=1.0 | 128.36s
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: NDX"}}}
+$NDX: possibly delisted; no timezone found
+
+1 Failed download:
+['NDX']: possibly delisted; no timezone found
+$NDX: possibly delisted; no timezone found
+
+1 Failed download:
+['NDX']: possibly delisted; no timezone found
+[FINSEARCHCOMP 12/50] finsearchcomp_(T3)Complex_Historical_Investigation_205 | term=finish | calls=5 | correct=1 R=1.0 | 468.51s
+[FINSEARCHCOMP 13/50] finsearchcomp_(T3)Complex_Historical_Investigation_238 | term=finish | calls=12 | correct=0 R=0.05 | 627.19s
+[FINSEARCHCOMP 14/50] finsearchcomp_(T2)Simple_Historical_Lookup_586 | term=finish | calls=2 | correct=1 R=1.0 | 119.11s
+[FINSEARCHCOMP 15/50] finsearchcomp_(T3)Complex_Historical_Investigation_212 | term=finish | calls=7 | correct=0 R=0.05 | 508.89s
+[FINSEARCHCOMP 16/50] finsearchcomp_(T2)Simple_Historical_Lookup_534 | term=finish | calls=4 | correct=1 R=1.0 | 521.92s
+[FINSEARCHCOMP 17/50] finsearchcomp_(T2)Simple_Historical_Lookup_502 | term=finish | calls=9 | correct=0 R=0.05 | 541.91s
+$^DX: possibly delisted; no timezone found
+
+1 Failed download:
+['^DX']: possibly delisted; no timezone found
+[FINSEARCHCOMP 18/50] finsearchcomp_(T3)Complex_Historical_Investigation_b014 | term=finish | calls=4 | correct=1 R=1.0 | 987.95s
+[FINSEARCHCOMP 19/50] finsearchcomp_(T2)Simple_Historical_Lookup_585 | term=finish | calls=3 | correct=1 R=1.0 | 167.19s
+[FINSEARCHCOMP 20/50] finsearchcomp_(T3)Complex_Historical_Investigation_213 | term=finish | calls=3 | correct=1 R=1.0 | 371.68s
+[FINSEARCHCOMP 21/50] finsearchcomp_(T2)Simple_Historical_Lookup_538 | term=finish | calls=4 | correct=1 R=1.0 | 1026.73s
+[FINSEARCHCOMP 22/50] finsearchcomp_(T2)Simple_Historical_Lookup_508 | term=finish | calls=8 | correct=0 R=0.05 | 890.1s
+[FINSEARCHCOMP 23/50] finsearchcomp_(T2)Simple_Historical_Lookup_576 | term=finish | calls=4 | correct=1 R=1.0 | 232.06s
+[FINSEARCHCOMP 24/50] finsearchcomp_(T3)Complex_Historical_Investigation_233 | term=finish | calls=5 | correct=1 R=1.0 | 1189.32s
+[FINSEARCHCOMP 25/50] finsearchcomp_(T2)Simple_Historical_Lookup_621 | term=finish | calls=2 | correct=1 R=1.0 | 105.92s
+[FINSEARCHCOMP 26/50] finsearchcomp_(T3)Complex_Historical_Investigation_015 | term=finish | calls=2 | correct=0 R=0.05 | 552.06s
+[FINSEARCHCOMP 27/50] finsearchcomp_(T2)Simple_Historical_Lookup_510 | term=finish | calls=2 | correct=1 R=1.0 | 288.26s
+[FINSEARCHCOMP 28/50] finsearchcomp_(T2)Simple_Historical_Lookup_555 | term=finish | calls=2 | correct=1 R=1.0 | 93.24s
+[FINSEARCHCOMP 29/50] finsearchcomp_(T2)Simple_Historical_Lookup_556 | term=finish | calls=2 | correct=1 R=1.0 | 278.62s
+[FINSEARCHCOMP 30/50] finsearchcomp_(T3)Complex_Historical_Investigation_221 | term=generation_token_limit | calls=4 | correct=0 R=0.0 | 1541.15s
+[FINSEARCHCOMP 31/50] finsearchcomp_(T2)Simple_Historical_Lookup_568 | term=finish | calls=5 | correct=0 R=0.05 | 566.0s
+$CAQ2025: possibly delisted; no timezone found
+
+1 Failed download:
+['CAQ2025']: possibly delisted; no timezone found
+[FINSEARCHCOMP 32/50] finsearchcomp_(T3)Complex_Historical_Investigation_235 | term=generation_token_limit | calls=9 | correct=0 R=0.0 | 1624.14s
+[FINSEARCHCOMP 33/50] finsearchcomp_(T2)Simple_Historical_Lookup_600 | term=finish | calls=3 | correct=1 R=1.0 | 142.45s
+[FINSEARCHCOMP 34/50] finsearchcomp_(T2)Simple_Historical_Lookup_524 | term=finish | calls=7 | correct=1 R=1.0 | 374.69s
+[FINSEARCHCOMP 35/50] finsearchcomp_(T3)Complex_Historical_Investigation_229 | term=finish | calls=3 | correct=1 R=1.0 | 510.87s
+[FINSEARCHCOMP 36/50] finsearchcomp_(T3)Complex_Historical_Investigation_b018 | term=finish | calls=6 | correct=0 R=0.05 | 1005.0s
+[FINSEARCHCOMP 37/50] finsearchcomp_(T3)Complex_Historical_Investigation_047 | term=finish | calls=4 | correct=0 R=0.05 | 826.02s
+[FINSEARCHCOMP 38/50] finsearchcomp_(T2)Simple_Historical_Lookup_509 | term=finish | calls=4 | correct=1 R=1.0 | 243.12s
+[FINSEARCHCOMP 39/50] finsearchcomp_(T3)Complex_Historical_Investigation_b030 | term=finish | calls=6 | correct=0 R=0.05 | 503.76s
+[FINSEARCHCOMP 40/50] finsearchcomp_(T2)Simple_Historical_Lookup_603 | term=finish | calls=5 | correct=1 R=1.0 | 699.17s
+[FINSEARCHCOMP 41/50] finsearchcomp_(T2)Simple_Historical_Lookup_564 | term=finish | calls=2 | correct=1 R=1.0 | 97.76s
+[FINSEARCHCOMP 42/50] finsearchcomp_(T2)Simple_Historical_Lookup_581 | term=finish | calls=3 | correct=1 R=1.0 | 112.4s
+[FINSEARCHCOMP 43/50] finsearchcomp_(T3)Complex_Historical_Investigation_202 | term=generation_token_limit | calls=23 | correct=0 R=0.0 | 1947.6s
+[FINSEARCHCOMP 44/50] finsearchcomp_(T2)Simple_Historical_Lookup_594 | term=finish rec=tool_call_limit->True | calls=25 | correct=0 R=0.05 | 1003.22s
+[FINSEARCHCOMP 45/50] finsearchcomp_(T2)Simple_Historical_Lookup_542 | term=finish | calls=4 | correct=0 R=0.05 | 1180.41s
+[FINSEARCHCOMP 46/50] finsearchcomp_(T3)Complex_Historical_Investigation_227 | term=generation_token_limit | calls=3 | correct=0 R=0.0 | 963.07s
+[FINSEARCHCOMP 47/50] finsearchcomp_(T3)Complex_Historical_Investigation_b015 | term=finish rec=tool_call_limit->True | calls=25 | correct=0 R=0.05 | 2432.13s
+[FINSEARCHCOMP 48/50] finsearchcomp_(T3)Complex_Historical_Investigation_011 | term=generation_token_limit | calls=6 | correct=0 R=0.0 | 1640.95s
+[FINSEARCHCOMP 49/50] finsearchcomp_(T3)Complex_Historical_Investigation_219 | term=generation_token_limit | calls=22 | correct=0 R=0.0 | 1728.59s
+[FINSEARCHCOMP 50/50] finsearchcomp_(T3)Complex_Historical_Investigation_236 | term=finish rec=tool_call_limit->True | calls=25 | correct=0 R=0.05 | 2073.1s
+=== FINSEARCHCOMP SUMMARY === {
+  "n": 50,
+  "accuracy": 0.54,
+  "correct": 27,
+  "finish_rate": 0.88,
+  "mean_reward": 0.557,
+  "mean_tool_calls": 6.12
+}
+
+=== ALL BENCHMARKS COMPLETE ===
+{
+  "model": "nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16",
+  "base_url": "http://100.120.36.51:8000/v1",
+  "harness_variant": "step_a_forced_finish_recovery",
+  "max_tokens": 8192,
+  "temperature": 0.0,
+  "request_timeout": 2400,
+  "recovery_tool_choice": "required",
+  "benchmarks": {
+    "financebench": {
+      "n": 42,
+      "scored": 41,
+      "unresolved": 1,
+      "accepted_finishes": 29,
+      "finish_rate": 0.6905,
+      "mean_reward": 0.6889,
+      "mean_E": 0.939,
+      "mean_G": 0.6122,
+      "mean_A": 0.6585,
+      "mean_B": 0.6341,
+      "accuracy_A1": 0.6585,
+      "grounded_accuracy": 0.6098,
+      "mean_tool_calls": 5.71,
+      "mean_turns": 6.93,
+      "mean_wall_s": 826.6,
+      "terminations": {
+        "finish": 29,
+        "generation_token_limit": 8,
+        "assistant_without_finish": 4,
+        "tool_call_limit": 1
+      }
+    },
+    "finagentbench": {
+      "n": 40,
+      "accuracy": 0.7,
+      "correct": 28,
+      "finish_rate": 0.875,
+      "mean_reward": 0.7087,
+      "mean_tool_calls": 6.95
+    },
+    "finretrieval": {
+      "n": 100,
+      "accuracy": 0.83,
+      "correct": 83,
+      "finish_rate": 0.96,
+      "mean_reward": 0.8365,
+      "mean_tool_calls": 4.95
+    },
+    "finsearchcomp": {
+      "n": 50,
+      "accuracy": 0.54,
+      "correct": 27,
+      "finish_rate": 0.88,
+      "mean_reward": 0.557,
+      "mean_tool_calls": 6.12
+    }
+  }
+}
