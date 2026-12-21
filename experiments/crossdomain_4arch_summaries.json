@@ -1,0 +1,381 @@
+{
+  "cnli_dory10_4b_stepA_8192_N100": {
+    "benchmark": "contractnli",
+    "mode": "active_v35",
+    "step_a": true,
+    "model": "nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16",
+    "n": 100,
+    "acc": 0.66,
+    "g_acc": 0.6,
+    "g_hit": 0.69,
+    "recall_E": 0.8202,
+    "finish_rate": 0.81,
+    "mean_tool_calls": 6.03,
+    "mean_wall_s": 86.74,
+    "terminations": {
+      "finish": 81,
+      "generation_token_limit": 8,
+      "tool_call_limit": 11
+    }
+  },
+  "cnli_dory10_4b_unmodified_3072_N100": {
+    "benchmark": "contractnli",
+    "mode": "active_v35",
+    "step_a": false,
+    "model": "nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16",
+    "n": 100,
+    "acc": 0.06,
+    "g_acc": 0.06,
+    "g_hit": 0.07,
+    "recall_E": 0.7849,
+    "finish_rate": 0.07,
+    "mean_tool_calls": 4.83,
+    "mean_wall_s": 51.19,
+    "terminations": {
+      "finish": 7,
+      "generation_token_limit": 72,
+      "assistant_without_finish": 8,
+      "tool_call_limit": 13
+    }
+  },
+  "cnli_gemma4_e4b_active_v35_N100": {
+    "benchmark": "contractnli",
+    "mode": "active_v35",
+    "step_a": true,
+    "model": "google/gemma-4-E4B-it",
+    "n": 100,
+    "acc": 0.8,
+    "g_acc": 0.6,
+    "g_hit": 0.64,
+    "recall_E": 0.5664,
+    "finish_rate": 1.0,
+    "mean_tool_calls": 3.4,
+    "mean_wall_s": 2.3,
+    "terminations": {
+      "finish": 100
+    }
+  },
+  "cnli_lfm25_8b_a1b_active_v35_N100": {
+    "benchmark": "contractnli",
+    "mode": "active_v35",
+    "step_a": true,
+    "model": "LiquidAI/LFM2.5-8B-A1B",
+    "n": 100,
+    "acc": 0.75,
+    "g_acc": 0.54,
+    "g_hit": 0.64,
+    "recall_E": 0.7222,
+    "finish_rate": 0.99,
+    "mean_tool_calls": 4.8,
+    "mean_wall_s": 14.75,
+    "terminations": {
+      "finish": 99,
+      "assistant_without_finish": 1
+    }
+  },
+  "cnli_qwen35_4b_active_dense_N100": {
+    "benchmark": "contractnli",
+    "mode": "active_dense",
+    "step_a": true,
+    "model": "Qwen/Qwen3.5-4B",
+    "n": 100,
+    "acc": 0.72,
+    "g_acc": 0.44,
+    "g_hit": 0.52,
+    "recall_E": 0.6418,
+    "finish_rate": 0.97,
+    "mean_tool_calls": 9.84,
+    "mean_wall_s": 63.16,
+    "terminations": {
+      "finish": 97,
+      "tool_call_limit": 2,
+      "generation_token_limit": 1
+    }
+  },
+  "cnli_qwen35_4b_active_no_receipts_N100": {
+    "benchmark": "contractnli",
+    "mode": "active_no_receipts",
+    "step_a": true,
+    "model": "Qwen/Qwen3.5-4B",
+    "n": 100,
+    "acc": 0.74,
+    "g_acc": 0.67,
+    "g_hit": 0.78,
+    "recall_E": 0.8854,
+    "finish_rate": 0.92,
+    "mean_tool_calls": 7.44,
+    "mean_wall_s": 15.97,
+    "terminations": {
+      "finish": 92,
+      "generation_token_limit": 7,
+      "tool_call_limit": 1
+    }
+  },
+  "cnli_qwen35_4b_active_v35_N100": {
+    "benchmark": "contractnli",
+    "mode": "active_v35",
+    "step_a": true,
+    "model": "Qwen/Qwen3.5-4B",
+    "n": 100,
+    "acc": 0.8,
+    "g_acc": 0.64,
+    "g_hit": 0.7,
+    "recall_E": 0.8623,
+    "finish_rate": 0.93,
+    "mean_tool_calls": 8.21,
+    "mean_wall_s": 17.36,
+    "terminations": {
+      "finish": 93,
+      "generation_token_limit": 5,
+      "tool_call_limit": 2
+    }
+  },
+  "cnli_qwen35_4b_passive_rag_N100": {
+    "benchmark": "contractnli",
+    "mode": "passive_rag",
+    "step_a": true,
+    "model": "Qwen/Qwen3.5-4B",
+    "n": 100,
+    "acc": 0.43,
+    "g_acc": 0.0,
+    "g_hit": 0.0,
+    "recall_E": 0.6509,
+    "finish_rate": 0.48,
+    "mean_tool_calls": 0.0,
+    "mean_wall_s": 13.79,
+    "terminations": {
+      "finish": 48,
+      "generation_token_limit": 52
+    }
+  },
+  "frames_dory10_4b_stepA_8192_N100": {
+    "benchmark": "frames",
+    "mode": "active_v35",
+    "step_a": true,
+    "model": "nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16",
+    "n": 100,
+    "acc": 0.51,
+    "quant_acc": 0.4769,
+    "g_acc": 0.51,
+    "g_hit": 0.79,
+    "recall_E": 0.9297,
+    "finish_rate": 0.8,
+    "mean_tool_calls": 8.96,
+    "mean_wall_s": 100.62,
+    "terminations": {
+      "tool_call_limit": 12,
+      "generation_token_limit": 8,
+      "finish": 80
+    }
+  },
+  "frames_dory10_4b_unmodified_3072_N100": {
+    "benchmark": "frames",
+    "mode": "active_v35",
+    "step_a": false,
+    "model": "nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16",
+    "n": 100,
+    "acc": 0.3,
+    "quant_acc": 0.2154,
+    "g_acc": 0.3,
+    "g_hit": 0.35,
+    "recall_E": 0.911,
+    "finish_rate": 0.35,
+    "mean_tool_calls": 7.79,
+    "mean_wall_s": 68.85,
+    "terminations": {
+      "finish": 35,
+      "assistant_without_finish": 10,
+      "generation_token_limit": 30,
+      "tool_call_limit": 25
+    }
+  },
+  "frames_gemma4_e4b_active_v35_N100": {
+    "benchmark": "frames",
+    "mode": "active_v35",
+    "step_a": true,
+    "model": "google/gemma-4-E4B-it",
+    "n": 100,
+    "acc": 0.38,
+    "quant_acc": 0.3385,
+    "g_acc": 0.37,
+    "g_hit": 0.87,
+    "recall_E": 0.9085,
+    "finish_rate": 0.91,
+    "mean_tool_calls": 11.16,
+    "mean_wall_s": 12.81,
+    "terminations": {
+      "finish": 91,
+      "tool_call_limit": 8,
+      "assistant_without_finish": 1
+    }
+  },
+  "frames_lfm25_8b_a1b_active_v35_N100": {
+    "benchmark": "frames",
+    "mode": "active_v35",
+    "step_a": true,
+    "model": "LiquidAI/LFM2.5-8B-A1B",
+    "n": 100,
+    "acc": 0.23,
+    "quant_acc": 0.2308,
+    "g_acc": 0.22,
+    "g_hit": 0.73,
+    "recall_E": 0.8682,
+    "finish_rate": 0.97,
+    "mean_tool_calls": 14.02,
+    "mean_wall_s": 23.42,
+    "terminations": {
+      "finish": 97,
+      "generation_token_limit": 2,
+      "tool_call_limit": 1
+    }
+  },
+  "frames_qwen35_4b_active_no_python_N100": {
+    "benchmark": "frames",
+    "mode": "active_no_python",
+    "step_a": true,
+    "model": "Qwen/Qwen3.5-4B",
+    "n": 100,
+    "acc": 0.5,
+    "quant_acc": 0.4769,
+    "g_acc": 0.5,
+    "g_hit": 0.93,
+    "recall_E": 0.9433,
+    "finish_rate": 0.97,
+    "mean_tool_calls": 11.1,
+    "mean_wall_s": 28.34,
+    "terminations": {
+      "finish": 97,
+      "generation_token_limit": 3
+    }
+  },
+  "frames_qwen35_4b_active_no_receipts_N100": {
+    "benchmark": "frames",
+    "mode": "active_no_receipts",
+    "step_a": true,
+    "model": "Qwen/Qwen3.5-4B",
+    "n": 100,
+    "acc": 0.54,
+    "quant_acc": 0.5538,
+    "g_acc": 0.54,
+    "g_hit": 0.94,
+    "recall_E": 0.9462,
+    "finish_rate": 0.95,
+    "mean_tool_calls": 10.94,
+    "mean_wall_s": 29.47,
+    "terminations": {
+      "finish": 95,
+      "tool_call_limit": 2,
+      "generation_token_limit": 3
+    }
+  },
+  "frames_qwen35_4b_active_v35_N100": {
+    "benchmark": "frames",
+    "mode": "active_v35",
+    "step_a": true,
+    "model": "Qwen/Qwen3.5-4B",
+    "n": 100,
+    "acc": 0.52,
+    "quant_acc": 0.5231,
+    "g_acc": 0.51,
+    "g_hit": 0.92,
+    "recall_E": 0.9502,
+    "finish_rate": 0.96,
+    "mean_tool_calls": 11.05,
+    "mean_wall_s": 29.03,
+    "terminations": {
+      "finish": 96,
+      "generation_token_limit": 1,
+      "tool_call_limit": 3
+    }
+  },
+  "frames_qwen35_4b_passive_rag_N100": {
+    "benchmark": "frames",
+    "mode": "passive_rag",
+    "step_a": true,
+    "model": "Qwen/Qwen3.5-4B",
+    "n": 100,
+    "acc": 0.15,
+    "quant_acc": 0.1692,
+    "g_acc": 0.0,
+    "g_hit": 0.0,
+    "recall_E": 0.7632,
+    "finish_rate": 0.19,
+    "mean_tool_calls": 0.0,
+    "mean_wall_s": 29.46,
+    "terminations": {
+      "generation_token_limit": 81,
+      "finish": 19
+    }
+  },
+  "qasper_dory10_4b_stepA_8192_N100": {
+    "benchmark": "qasper",
+    "mode": "active_v35",
+    "model": "nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16",
+    "n": 100,
+    "acc": 0.53,
+    "g_acc": 0.45,
+    "g_hit": 0.7,
+    "recall_E": 0.833,
+    "finish_rate": 0.92,
+    "mean_tool_calls": 4.64,
+    "mean_wall_s": 72.65,
+    "terminations": {
+      "finish": 92,
+      "tool_call_limit": 1,
+      "generation_token_limit": 7
+    }
+  },
+  "qasper_dory10_4b_unmodified_3072_N100": {
+    "benchmark": "qasper",
+    "mode": "active_v35",
+    "model": "nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16",
+    "n": 100,
+    "acc": 0.1,
+    "g_acc": 0.1,
+    "g_hit": 0.13,
+    "recall_E": 0.8217,
+    "finish_rate": 0.15,
+    "mean_tool_calls": 3.65,
+    "mean_wall_s": 45.95,
+    "terminations": {
+      "finish": 15,
+      "generation_token_limit": 58,
+      "assistant_without_finish": 22,
+      "tool_call_limit": 5
+    }
+  },
+  "qasper_gemma4_e4b_active_v35_N100": {
+    "benchmark": "qasper",
+    "mode": "active_v35",
+    "model": "google/gemma-4-E4B-it",
+    "n": 100,
+    "acc": 0.41,
+    "g_acc": 0.37,
+    "g_hit": 0.66,
+    "recall_E": 0.7503,
+    "finish_rate": 0.99,
+    "mean_tool_calls": 3.48,
+    "mean_wall_s": 4.55,
+    "terminations": {
+      "finish": 99,
+      "assistant_without_finish": 1
+    }
+  },
+  "qasper_lfm25_8b_a1b_active_v35_N100": {
+    "benchmark": "qasper",
+    "mode": "active_v35",
+    "model": "LiquidAI/LFM2.5-8B-A1B",
+    "n": 100,
+    "acc": 0.41,
+    "g_acc": 0.35,
+    "g_hit": 0.62,
+    "recall_E": 0.8172,
+    "finish_rate": 0.98,
+    "mean_tool_calls": 3.69,
+    "mean_wall_s": 12.71,
+    "terminations": {
+      "finish": 98,
+      "assistant_without_finish": 2
+    }
+  }
+}
