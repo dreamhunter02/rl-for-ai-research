@@ -1,0 +1,17 @@
+{
+  "benchmark": "qasper",
+  "mode": "passive_rag",
+  "model": "Qwen/Qwen3.5-4B",
+  "n": 100,
+  "acc": 0.28,
+  "g_acc": 0.0,
+  "g_hit": 0.0,
+  "recall_E": 0.7612,
+  "finish_rate": 0.44,
+  "mean_tool_calls": 0.0,
+  "mean_wall_s": 76.17,
+  "terminations": {
+    "finish": 44,
+    "generation_token_limit": 56
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "benchmark": "qasper",
+  "mode": "active_no_receipts",
+  "model": "Qwen/Qwen3.5-4B",
+  "n": 100,
+  "acc": 0.49,
+  "g_acc": 0.42,
+  "g_hit": 0.72,
+  "recall_E": 0.856,
+  "finish_rate": 0.99,
+  "mean_tool_calls": 5.04,
+  "mean_wall_s": 38.52,
+  "terminations": {
+    "finish": 99,
+    "generation_token_limit": 1
+  }
+}

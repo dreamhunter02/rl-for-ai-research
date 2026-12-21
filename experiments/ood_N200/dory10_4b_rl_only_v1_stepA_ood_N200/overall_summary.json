@@ -1,0 +1,44 @@
+{
+  "model": "dory10-4b-rl-only-v1",
+  "mode": "v35",
+  "base_url": "http://100.120.36.51:8000/v1",
+  "temperature": 0.0,
+  "max_tokens": 8192,
+  "benchmarks": {
+    "docfinqa": {
+      "n": 100,
+      "correct": 43,
+      "accuracy": 0.43,
+      "recall_E": 0.8917,
+      "finish_rate": 0.86,
+      "mean_tool_calls": 7.85,
+      "mean_wall_s": 440.96,
+      "terminations": {
+        "finish": 86,
+        "assistant_without_finish": 2,
+        "generation_token_limit": 5,
+        "tool_call_limit": 7
+      },
+      "det_num_correct": 42,
+      "det_num_accuracy": 0.42
+    },
+    "finder": {
+      "n": 100,
+      "correct": 17,
+      "accuracy": 0.17,
+      "recall_E": 0.55,
+      "finish_rate": 0.61,
+      "mean_tool_calls": 11.69,
+      "mean_wall_s": 536.99,
+      "terminations": {
+        "finish": 61,
+        "tool_call_limit": 36,
+        "assistant_without_finish": 2,
+        "generation_token_limit": 1
+      }
+    }
+  },
+  "macro_accuracy": 0.3,
+  "macro_recall_E": 0.7208,
+  "macro_finish_rate": 0.735
+}

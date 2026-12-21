@@ -32,7 +32,7 @@
 \email{anonymous@submission.org}
 
 \begin{abstract}
-Deploying sub-10B parameter language models for evidence-grounded, multi-turn agentic retrieval is widely assumed to be bottlenecked by dense vector retrieval or raw parameter scale. We test this assumption in an under-reported, high-precision information retrieval (IR) stress-test domain---\emph{institutional financial retrieval} over long SEC filings (up to 550k+ characters), dense numerical tables, exact arithmetic, and mandatory citation provenance---across locked, zero-leakage configurations on four multi-source benchmarks ($N{=}232$: FinanceBench, FinAgentBench, FinRetrieval, FinSearchComp) and two zero-shot out-of-distribution (OOD) corpora ($N{=}200$: DocFinQA, FinDER). Formalizing grounded accuracy via a \textbf{four-factor causal decomposition}---Retrieval $P(E)$, Budget/Termination $P(F\mid E)$, Execution/Reasoning $P(A\mid E,F)$, and Provenance $P(G\mid E,F,A)$---we establish four findings. First, \textbf{retrieval is rarely the bottleneck}: even Passive Dense RAG with 8B embeddings and an 8B cross-encoder reranker achieves high evidence recall ($E{=}76.2\%\text{--}91.2\%$), yet collapses on grounded accuracy ($0.0\%$ FinanceBench $\gacc$) and long-horizon OOD ($21.0\%$ DocFinQA). Replacing it with \harness{}---a CPU-only, zero-vector-DB active harness pairing deterministic BM25/page search, sandboxed \texttt{run\_python}, and receipt-tracked memory---lifts \texttt{Qwen3.5-4B} by \textbf{+9.3~pp} micro on shared items ($N{=}182$, exact McNemar $p{=}0.0241$; FinanceBench $\gacc$ $0.0\%{\to}73.2\%$) and \textbf{2.04$\times$} on zero-shot OOD ($12.0\%{\to}24.5\%$). Second, drop-one ablations prove \textbf{causal orthogonality}: removing \texttt{run\_python} drops macro accuracy by $-4.9$~pp and doubles truncations ($23{\to}51$), whereas disabling receipt tracking leaves raw micro accuracy unchanged ($p{=}1.0000$) while collapsing $\gacc$ by $-13.7$~pp. Third, evaluating four sub-10B architectures (\texttt{Qwen3.5-4B}, \texttt{Gemma-4-E4B}, \texttt{LFM2.5-8B-A1B}, and the Looped Transformer \texttt{Dory-1.0-4B}) exposes distinct factor bottlenecks and yields a complete \textbf{2$\times$2 causal factorial} (\texttt{Base vs.\ RL-Only} $\times$ \texttt{v3.5 vs.\ Step~A Harness}) on \texttt{Dory-1.0-4B}: intervening purely on $P(F\mid E)$ with \emph{zero weight updates} (relaxing \texttt{max\_tokens} $3072{\to}8192$ plus Step~A forced-\texttt{finish} recovery and scaled timeouts) surges accuracy from \textbf{32.5\% $\to$ 40.6\% $\to$ 67.8\% macro} (\textbf{71.1\% micro}, $+27.2$~pp over $8192$, $p{=}1.29{\times}10^{-12}$); adding 4-round capacity-matched \textbf{RL-Only GRPO (Step~B)} internalizes native finish discipline (\texttt{NoFinish} $74{\to}13$, $-27.9\%$ reasoning tokens, $-22.4\%$ latency) while Step~A remains statistically essential post-RL ($+7.1$~pp, $p{=}0.0070$), pushing \texttt{Dory-1.0-4B (Step~B+A)} to \textbf{70.8\% macro / 73.3\% micro}---significantly beating $2.25\times$-larger \texttt{Qwen3.5-9B Base} ($p{=}0.0436$) and matching $7.5\times$-larger \texttt{Muse-Glimmer-30B GRPO} ($70.0\%$, $p{=}0.7428$). Fourth, on \texttt{Qwen3.5-4B}, downstream \textbf{RL-Only (GRPO)} reaches \textbf{68.0\%} in-domain macro ($+6.5$~pp micro, $p{=}0.0081$) and \textbf{SFT$\to$RL} reaches \textbf{47.0\%} zero-shot OOD on DocFinQA (\textbf{2.46$\times$} Passive RAG overall OOD), while isolating a remaining frontier gap on open-web query formulation. An independent second-judge audit ($N{=}928$) confirms \textbf{97.1\% raw agreement} and \textbf{Cohen's $\kappa{=}0.931$}.
+Deploying sub-10B parameter language models for evidence-grounded, multi-turn agentic retrieval is widely assumed to be bottlenecked by dense vector retrieval or raw parameter scale. We test this assumption across \textbf{seven verifiable long-document IR benchmarks spanning two domains ($N{=}532$)}: four multi-source institutional financial benchmarks ($N{=}232$: FinanceBench, FinAgentBench, FinRetrieval, FinSearchComp), two disjoint zero-shot financial out-of-distribution (OOD) corpora ($N{=}200$: DocFinQA, FinDER), and a non-financial scientific paper corpus ($N{=}100$: QASPER). Formalizing grounded accuracy via a \textbf{four-factor causal decomposition}---Retrieval $P(E)$, Budget/Termination $P(F\mid E)$, Execution/Reasoning $P(A\mid E,F)$, and Provenance $P(G\mid E,F,A)$---we establish four findings. First, \textbf{active iterative scaffolding---not dense vector indexing---drives grounded accuracy}: Passive Dense RAG + Cross-Encoder Reranking achieves high evidence recall ($E{=}76.1\%\text{--}91.2\%$) yet collapses to $0.0\%$ grounded accuracy ($\gacc$) on FinanceBench, FinDER, and QASPER. Replacing it with \harness{}---a CPU-only, zero-vector-DB harness pairing BM25/structural search, sandboxed \texttt{run\_python}, and an immutable receipt ledger---lifts \texttt{Qwen3.5-4B} by \textbf{+9.3~pp} micro in-domain ($N{=}182$, $p{=}0.0241$; FinanceBench $\gacc$ $0.0\%{\to}73.2\%$), \textbf{2.04$\times$} on financial OOD, and \textbf{+21.0~pp accuracy / +44.0~pp $\gacc$} on scientific QASPER ($28.0\%{\to}49.0\%$, $p{=}0.00032$; $0.0\%{\to}44.0\%$ $\gacc$, $p{=}1.14{\times}10^{-13}$) at $1.82\times$ lower latency. A controlled \textbf{Active Dense-Tool vs.\ Active BM25-Tool} comparison on QASPER confirms identical accuracy/$\gacc$ ($p{=}1.0000$) with higher recall ($87.9\%$ vs.\ $82.0\%$) and zero vector DB for BM25. Second, drop-one ablations prove \textbf{causal orthogonality}: removing \texttt{run\_python} drops macro accuracy by $-4.9$~pp and doubles truncations ($23{\to}51$), whereas removing receipt tracking leaves raw micro accuracy unchanged ($p{=}1.0000$) while collapsing $\gacc$ by $-13.7$~pp on long SEC filings (vs.\ $-2.0$~pp on $20\times$-shorter scientific papers). Third, a \textbf{2$\times$2 causal factorial} on the Looped Transformer \texttt{Dory-1.0-4B} proves architecture-specific complementarity: zero-training $P(F\mid E)$ recovery (\textbf{Step~A}) surges accuracy from \textbf{32.5\% $\to$ 40.6\% $\to$ 67.8\% macro} ($p{=}1.29{\times}10^{-12}$), while matched-harness \texttt{Qwen3.5-4B} gets zero gain ($-0.4$~pp, $p{=}1.0000$); adding 4-round capacity-matched \textbf{RL-Only GRPO (Step~B)} compresses reasoning tokens by $-27.9\%$ and lifts \texttt{Dory-1.0-4B (Step~B+A)} to \textbf{70.8\% macro / 73.3\% micro} in-domain (beating $2.25\times$-larger \texttt{Qwen3.5-9B Base}, $p{=}0.0436$, and matching $7.5\times$-larger \texttt{Muse-Glimmer-30B GRPO}) and \textbf{30.0\%} zero-shot OOD macro (\textbf{2.50$\times$} Passive RAG, $p{=}4.04{\times}10^{-7}$; $17.0\%$ FinDER / $16.0\%$ $\gacc$). Fourth, on \texttt{Qwen3.5-4B}, downstream \texttt{RL-Only} reaches \textbf{68.0\%} in-domain ($p{=}0.0081$) and \texttt{SFT$\to$RL} reaches \textbf{47.0\%} OOD DocFinQA. An independent second-judge audit ($N{=}928$) confirms \textbf{97.1\% raw agreement} ($\kappa{=}0.931$).
 \end{abstract}
 
 \begin{CCSXML}
@@ -211,6 +211,8 @@ RL-Only 4B vs.\ Base 9B & 232 & $-1.3$pp [$-6.5, +3.9$] & $-0.6$pp [$-6.6, +5.3$
 \textbf{Dory RL-Only (v3.5) vs.\ Dory RL-Only (Step B+A)} & 232 & $+6.9$pp [$+2.2, +11.6$] & $+7.1$pp [$+1.6, +12.7$] & 8 / 24 & \textbf{0.0070$^{**}$} \\
 Base 4B vs.\ Dory RL-Only (Step B+A) & 232 & $+11.2$pp [$+5.2, +16.8$] & $+8.9$pp [$+2.5, +15.7$] & 12 / 38 & \textbf{0.0003$^{***}$} \\
 \textbf{Base 9B vs.\ Dory RL-Only (Step B+A)} & 232 & $+6.0$pp [$+0.4, +11.6$] & $+3.4$pp [$-2.5, +9.7$] & 14 / 28 & \textbf{0.0436$^*$} \\
+Qwen3.5-4B v3.5@3072 vs.\ Step~A@8192 & 232 & $-0.4$pp [$-4.7, +3.9$] & $-0.8$pp [$-5.6, +4.1$] & 17 / 16 & 1.0000 \\
+Qwen3.5-4B Step~A@8192 vs.\ Dory Step~B+A & 232 & $+11.6$pp [$+5.2, +17.7$] & $+9.7$pp [$+3.2, +16.4$] & 16 / 43 & \textbf{0.00058$^{***}$} \\
 Muse 30B GRPO vs.\ Dory RL-Only (Step B+A) & 232 & $+1.3$pp [$-3.9, +6.5$] & $+0.7$pp [$-5.6, +7.2$] & 17 / 20 & 0.7428 \\
 Base 4B vs.\ GLM-5.3-Flash & 232 & $+20.7$pp [$+15.1, +26.3$] & $+20.4$pp [$+14.6, +26.5$] & 2 / 50 & \textbf{6.12e-13$^{***}$} \\
 \midrule
@@ -326,6 +328,8 @@ Base (Step~A: Forced-Finish + T/O) & 8192 & 64.3\% & 70.0\% & 83.0\% & \textbf{5
 \midrule
 RL-Only (Step~B, standard v3.5) & 8192 & 57.1\% & 72.5\% & 77.0\% & 48.0\% & \textbf{63.7\%} & 66.4\% [59.9, 72.4] & 76.7\% & \textbf{0} & 13 & 36 \\
 \textbf{RL-Only (Step~B + Step~A)} & 8192 & \textbf{69.0\%} & \textbf{80.0\%} & \textbf{84.0\%} & 50.0\% & \textbf{70.8\%} & \textbf{73.3\%} [67.7, 78.9] & \textbf{89.2\%} & 15 & \textbf{4} & \textbf{0} \\
+\midrule
+\textit{Control: Qwen3.5-4B Base (Step~A)} & 8192 & 69.0\% & 67.5\% & 66.0\% & 42.0\% & 61.1\% & 61.6\% [55.2, 67.7] & 87.2\% & 0 & 0 & 0 \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -366,26 +370,51 @@ Once harness engineering addresses retrieval access, Python execution, and recei
 Our 30B open RL teacher (\texttt{Muse-Glimmer-30B}) uses long $10.2\text{--}11.2$ call traces. Distilling $566$ verified $R{=}1.0$ teacher traces into \texttt{Qwen3.5-4B} via SFT causes \emph{trajectory-length anchoring}: mean calls jump $5.81{\to}8.66$, wall time nearly triples ($120.2\text{s}{\to}316.5\text{s}$), and finish rate falls ($84.0\%{\to}79.9\%$; $+0.7$~pp macro, $p{=}0.3222$). Initializing GRPO from SFT (\texttt{SFT$\to$RL}) recovers finish rate ($85.4\%$) and FAB ($75.0\%$) but remains KL-anchored to $9.50$-call trajectories ($364.9$s, $64.0\%$ macro). Conversely, running Shaped GRPO directly from Base (\textbf{RL-Only}) preserves the 4B planning horizon ($6.47$ calls, $146.3$s, truncations $23{\to}9$, $0$ timeouts, $91.2\%$ $F$) and reaches \textbf{68.0\% macro} ($+6.5$~pp micro, $p{=}0.0081$), matching $2.25\times$-larger \texttt{Qwen3.5-9B Base} ($67.3\%$, $p{=}0.7359$), consistent with recent analyses of KL-minimal on-policy RL~\cite{chu2025sftmemorizes,rajani2025scalpel,shenfeld2025rlsrazor,ren2026rethinkingsft,hou2026rethinkingrl}.
 
 \paragraph{Zero-Shot Long-Horizon OOD ($N{=}200$, Table~\ref{tab:ood}).}
-On unseen $550$k-character DocFinQA 10-K filings and FinDER SEC passages, Passive Dense RAG + 8B Reranking collapses to \textbf{12.0\%} OOD macro ($21.0\%$ DocFinQA with $25$ timeouts and $46$ truncations; $3.0\%$ FinDER) despite $91.2\%$ DocFinQA recall. Switching to \harness{} doubles OOD macro to \textbf{24.5\%} ($2.04\times$ RAG); \texttt{RL-Only} lifts OOD macro to \textbf{26.5\%} (highest OOD recall $74.8\%$, best FinDER $14.0\%$); and \texttt{SFT$\to$RL} converts its teacher-seeded exploration persistence plus GRPO finish discipline ($85.0\%$ $F$, $0$ truncations) into \textbf{47.0\%} DocFinQA ($46.0\%$ deterministic numeric) and \textbf{29.5\%} OOD macro (\textbf{2.46$\times$} Passive RAG).
+On unseen $550$k-character DocFinQA 10-K filings and FinDER SEC passages, Passive Dense RAG + 8B Reranking collapses to \textbf{12.0\%} OOD macro ($21.0\%$ DocFinQA with $25$ timeouts and $46$ truncations; $3.0\%$ FinDER, $0.0\%$ FinDER $\gacc$) despite $91.2\%$ DocFinQA recall. Switching to \harness{} doubles OOD macro to \textbf{24.5\%} ($2.04\times$ RAG; FinDER $\gacc$ $0.0\%{\to}9.0\%$); \texttt{Qwen3.5-4B RL-Only} reaches \textbf{26.5\%} ($13.0\%$ FinDER $\gacc$); \texttt{Qwen3.5-4B SFT$\to$RL} hits \textbf{47.0\%} DocFinQA ($46.0\%$ deterministic numeric, $29.5\%$ OOD macro); and \textbf{\texttt{Dory-1.0-4B RL-Only (Step~B+A)}} achieves the highest overall OOD macro accuracy at \textbf{30.0\%} (\textbf{2.50$\times$} Passive RAG, exact McNemar $p{=}4.04{\times}10^{-7}$), highest DocFinQA finish rate ($86.0\%$, $43.0\%$ Acc), and $\#1$ FinDER accuracy ($17.0\%$) and provenance ($16.0\%$ $\gacc$, $94.1\%$ citation faithfulness on correct answers) with zero SFT.
 
 \begin{table}[t]
 \centering
-\caption{Zero-shot OOD retrieval transfer (\texttt{Qwen3.5-4B}, DocFinQA $N{=}100$ + FinDER $N{=}100$, $T{=}0.0$, 0\% overlap).}
+\caption{Zero-shot financial OOD transfer (DocFinQA $N{=}100$ + FinDER $N{=}100$, $T{=}0.0$, 0\% overlap), including exact FinDER passage-ID provenance ($\gacc$).}
 \label{tab:ood}
 \scriptsize
-\setlength{\tabcolsep}{2.4pt}
+\setlength{\tabcolsep}{2.0pt}
 \begin{tabular}{@{}lccccccc@{}}
 \toprule
-\textbf{Regime} & \textbf{DocFin (Det)} & \textbf{DF E} & \textbf{DF F} & \textbf{FinDER} & \textbf{FD E} & \textbf{OOD Acc} & \textbf{OOD F} \\
+\textbf{Model / Regime} & \textbf{DocFin (Det)} & \textbf{DF F} & \textbf{FinDER} & \textbf{FD $\gacc$} & \textbf{FD E} & \textbf{OOD Acc} & \textbf{OOD F} \\
 \midrule
-Passive RAG$^*$ & 21.0 (19.0) & 91.2 & 29.0 & 3.0 & 50.0 & \textbf{12.0\%} & 17.5\% \\
-Base (v3.5) & 38.0 (38.0) & 88.3 & 71.0 & 11.0 & 56.5 & \textbf{24.5\%} & 68.5\% \\
-RL-Only (v3.5) & 39.0 (38.0) & 89.2 & 69.0 & \textbf{14.0} & \textbf{60.5} & \textbf{26.5\%} & 62.0\% \\
-\textbf{SFT$\to$RL (v3.5)} & \textbf{47.0 (46.0)} & 89.0 & \textbf{85.0} & 12.0 & 55.5 & \textbf{29.5\%} & \textbf{79.5\%} \\
+Qwen-4B Passive RAG$^*$ & 21.0 (19.0) & 29.0 & 3.0 & 0.0 & 50.0 & \textbf{12.0\%} & 17.5\% \\
+Qwen-4B Base (v3.5) & 38.0 (38.0) & 71.0 & 11.0 & 9.0 & 56.5 & \textbf{24.5\%} & 68.5\% \\
+Qwen-4B RL-Only (v3.5) & 39.0 (38.0) & 69.0 & 14.0 & 13.0 & \textbf{60.5} & \textbf{26.5\%} & 62.0\% \\
+Qwen-4B SFT$\to$RL (v3.5) & \textbf{47.0 (46.0)} & 85.0 & 12.0 & 11.0 & 55.5 & \textbf{29.5\%} & \textbf{79.5\%} \\
+\textbf{Dory-4B RL (Step~B+A)} & 43.0 (42.0) & \textbf{86.0} & \textbf{17.0} & \textbf{16.0} & 55.0 & \textbf{30.0\%} & 73.5\% \\
 \bottomrule
 \end{tabular}
 \vspace{1pt}
-\parbox{\columnwidth}{\footnotesize $^*$Passive RAG incurred 25 timeouts and 46 truncations on DocFinQA ($21/75{=}28.0\%$ excluding timeouts vs.\ $47.0\%$ with 0 truncations for SFT$\to$RL).}
+\parbox{\columnwidth}{\footnotesize $^*$Passive RAG incurred 25 timeouts and 46 truncations on DocFinQA. \texttt{Dory-4B RL (Step~B+A)} beats Passive RAG by $+18.0$~pp ($p{=}4.04{\times}10^{-7}$).}
+\end{table}
+
+\paragraph{Cross-Domain Scientific IR \& Active Dense vs.\ BM25 Control (QASPER $N{=}100$, Table~\ref{tab:qasper}).}
+To test whether our four-factor decomposition and zero-vector-DB harness generalize outside finance---and to decouple \emph{active vs.\ passive} from \emph{BM25 vs.\ dense vector retrieval}---we adapt only the thin document-index layer ($\sim 20$ lines) to $N{=}100$ unique full scientific papers from QASPER~\cite{dasigi2021qasper} (mean $24{,}474$ chars, $49.3$ paragraphs, native paragraph-level gold evidence spans; $T{=}0.0$, \texttt{Qwen3.5-4B}, scored with an open 32B judge \texttt{Qwen2.5-32B-Instruct}). Table~\ref{tab:qasper} establishes three cross-domain laws:
+(1)~\emph{Active scaffolding---not dense embeddings---drives the gain:} Passive Dense RAG (\texttt{bge-large-en-v1.5} top-20 $\to$ \texttt{bge-reranker-v2-m3} top-6) achieves $76.1\%$ recall yet collapses to $28.0\%$ accuracy ($56$ truncations, $0.0\%$ $\gacc$); switching to our zero-vector-DB Active BM25 harness surges accuracy by \textbf{+21.0~pp} ($49.0\%$, $p{=}0.00032$), $\gacc$ by \textbf{+44.0~pp} ($p{=}1.14{\times}10^{-13}$), and cuts wall latency $1.82\times$ ($76.2\text{s}{\to}42.0\text{s}$).
+(2)~\emph{Controlled Active Dense-Tool vs.\ Active BM25-Tool:} Replacing BM25 with \texttt{bge-large-en-v1.5} inside the \emph{exact same} multi-turn loop yields statistically indistinguishable accuracy ($50.0\%$ vs.\ $49.0\%$, $p{=}1.0000$) and $\gacc$ ($43.0\%$ vs.\ $44.0\%$, $p{=}1.0000$), while CPU-only BM25 achieves higher evidence recall ($87.9\%$ vs.\ $82.0\%$), higher gold citation hit ($77.0\%$ vs.\ $69.0\%$), fewer calls ($5.68$ vs.\ $6.23$), and lower latency ($42.0$s vs.\ $48.5$s) with zero GPU index.
+(3)~\emph{Compaction-threshold scaling of provenance memory:} Dropping \texttt{ReceiptLedger} on $24.5$k-char scientific papers leaves raw accuracy unchanged ($49.0\%$, $p{=}1.0000$) and trims citation hit by $-5.0$~pp ($77.0\%{\to}72.0\%$) and $\gacc$ by $-2.0$~pp---far smaller than the $-13.7$~pp $\gacc$ drop on $20\times$-longer SEC filings, showing that immutable receipt ledgers protect provenance specifically when document length triggers context compaction.
+
+\begin{table}[t]
+\centering
+\caption{Cross-domain scientific IR validation on QASPER ($N{=}100$ unique full papers, \texttt{Qwen3.5-4B}, $T{=}0.0$), isolating Passive vs.\ Active, Dense vs.\ BM25, and ReceiptLedger ablation.}
+\label{tab:qasper}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\textbf{QASPER Regime} & \textbf{E} & \textbf{F} & \textbf{Acc} & \textbf{G-Hit} & \textbf{$\gacc$} & \textbf{Calls} & \textbf{Wall (s)} \\
+\midrule
+Passive Dense RAG + Rerank & 76.1\% & 44.0\% & 28.0\% & 0.0\% & \textbf{0.0\%} & 0.00 & 76.2 \\
+Active Dense-Tool (\texttt{bge-large}) & 82.0\% & \textbf{100.0\%} & \textbf{50.0\%} & 69.0\% & 43.0\% & 6.23 & 48.5 \\
+Active BM25 ($-$ReceiptLedger) & 85.6\% & 99.0\% & 49.0\% & 72.0\% & 42.0\% & 5.04 & \textbf{38.5} \\
+\textbf{Active BM25 (Full v3.5)} & \textbf{87.9\%} & \textbf{100.0\%} & 49.0\% & \textbf{77.0\%} & \textbf{44.0\%} & 5.68 & 42.0 \\
+\bottomrule
+\end{tabular}
 \end{table}
 
 \paragraph{Stochastic Stability \& Serving Efficiency (Table~\ref{tab:seeds}).}
@@ -393,7 +422,7 @@ Across 3 stochastic seeds ($101, 202, 303$ at $T{=}0.6$), \texttt{Qwen3.5-4B RL-
 
 \begin{table}[t]
 \centering
-\caption{Greedy ($T{=}0.0$) and 3-seed stochastic ($T{=}0.6$, mean$\pm$std) stability and serving efficiency on \texttt{Qwen3.5-4B}.}
+\caption{Greedy ($T{=}0.0$) vs.\ 3-seed stochastic ($T{=}0.6$, mean$\pm$std) stability and serving efficiency on \texttt{Qwen3.5-4B} ($N{=}232$).}
 \label{tab:seeds}
 \scriptsize
 \setlength{\tabcolsep}{2.6pt}
@@ -402,12 +431,70 @@ Across 3 stochastic seeds ($101, 202, 303$ at $T{=}0.6$), \texttt{Qwen3.5-4B RL-
 \textbf{Model} & \textbf{T=0.0} & \textbf{T=0.6 Macro} & \textbf{FR (0.6)} & \textbf{FSC (0.6)} & \textbf{Calls} & \textbf{Wall (s)} \\
 \midrule
 Base (v3.5) & 61.9\% & 63.3$\pm$2.2\% & 66.3$\pm$2.3\% & 36.0$\pm$5.3\% & 5.81 & 120.2 \\
-SFT & 62.5\% & --- & --- & --- & 8.66 & 316.5 \\
-SFT$\to$RL & 64.0\% & --- & --- & --- & 9.50 & 364.9 \\
 \textbf{RL-Only} & \textbf{68.0\%} & \textbf{65.0$\pm$2.5\%} & \textbf{74.7$\pm$4.2\%} & \textbf{42.7$\pm$4.6\%} & \textbf{6.47} & \textbf{146.3} \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\section{Qualitative Trajectory Analysis \& Design Guide}
+Aggregate metrics establish \emph{that} harness modules and RL act on orthogonal factors of Eq.~\eqref{eq:decomp}; paired trajectory inspection shows \emph{how} those failures unfold on identical queries. Table~\ref{tab:cases} contrasts three verbatim FinanceBench episodes across Passive Dense RAG, \harness{} ablations, and the \texttt{Dory-1.0-4B} 2$\times$2 factorial.
+
+\begin{table*}[t]
+\centering
+\caption{Verbatim paired episode trajectories on FinanceBench ($T{=}0.0$) illustrating the three dominant causal failure mechanisms of Eq.~\eqref{eq:decomp}: context overload/provenance collapse (\texttt{id\_01254}), orthogonal execution vs.\ receipt ablation (\texttt{id\_09724}, \texttt{id\_01254}), and looped-transformer termination recovery + CoT compression (\texttt{id\_03856}).}
+\label{tab:cases}
+\footnotesize
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+\textbf{Query (Gold Answer)} & \textbf{System / Regime} & \textbf{Term.} & \textbf{E} & \textbf{A} & \textbf{G} & \textbf{Calls} & \textbf{Wall (s)} \\
+\midrule
+\multirow{3}{*}{\shortstack[l]{\texttt{id\_01254}: MGM Resorts\\FY2022 common dividends?\\(\emph{Yes, \$0.01/share})}}
+ & Qwen3.5-4B Passive Dense RAG + 8B Rerank & \texttt{finish} & 1.0 & 0.0 & 0.00 & 0 & 139.7 \\
+ & Qwen3.5-4B \harness{} (Full) & \texttt{finish} & 1.0 & \textbf{1.0} & \textbf{1.00} & 5 & \textbf{78.0} \\
+ & Qwen3.5-4B v3.5 $-$ \texttt{ReceiptLedger} & \texttt{finish} & 1.0 & \textbf{1.0} & 0.67 & 4 & 79.9 \\
+\midrule
+\multirow{4}{*}{\shortstack[l]{\texttt{id\_09724}: Coca-Cola\\FY2021 COGS \% margin?\\(\emph{39.7\%})}}
+ & Qwen3.5-4B Passive Dense RAG + 8B Rerank & \texttt{finish} & 1.0 & \textbf{1.0} & 0.00 & 0 & 141.7 \\
+ & Qwen3.5-4B \harness{} (Full) & \texttt{finish} & 1.0 & \textbf{1.0} & \textbf{1.00} & 3 & \textbf{44.8} \\
+ & Qwen3.5-4B v3.5 $-$ \texttt{PythonExec} & \texttt{finish} & 1.0 & 0.0 & 0.60 & 3 & 59.4 \\
+ & Qwen3.5-4B v3.5 $-$ \texttt{ReceiptLedger} & \texttt{finish} & 1.0 & \textbf{1.0} & \textbf{1.00} & 3 & 68.0 \\
+\midrule
+\multirow{4}{*}{\shortstack[l]{\texttt{id\_03856}: Adobe FY2017\\operating cash flow ratio?\\(\emph{0.83})}}
+ & Qwen3.5-4B Passive Dense RAG + 8B Rerank & \texttt{finish} & 0.5 & 0.0 & 0.00 & 0 & 166.7 \\
+ & Dory-1.0-4B Base (v3.5 @8192) & \texttt{NoFinish} & 1.0 & 0.0 & 0.00 & 3 & 415.0 \\
+ & Dory-1.0-4B Base (Step~A, 0 train) & \texttt{finish} & 1.0 & \textbf{1.0} & \textbf{1.00} & 5 & 677.1 \\
+ & \textbf{Dory-1.0-4B RL-Only (Step~B+A)} & \texttt{finish} & 1.0 & \textbf{1.0} & \textbf{1.00} & 5 & \textbf{357.4} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{Three Mechanistic Observations.}
+(1)~\emph{Active lexical search is both more grounded and faster than single-shot dense RAG:} on \texttt{id\_01254} and \texttt{id\_09724}, Passive Dense RAG + 8B Reranking achieves perfect recall ($E{=}1.0$) yet spends $139.7\text{--}141.7$s synthesizing bloated top-8 chunks with $G{=}0.00$, whereas \harness{} completes in $44.8\text{--}78.0$s ($1.8\text{--}3.2\times$ faster) with $A{=}1.0, G{=}1.00$.
+(2)~\emph{Causal decoupling on identical inputs:} on \texttt{id\_09724}, dropping \texttt{run\_python} preserves identical tool-call count ($3$) and recall ($E{=}1.0$) but triggers mental-arithmetic failure ($A{=}0.0$), whereas on \texttt{id\_01254}, dropping \texttt{ReceiptLedger} preserves exact answer correctness ($A{=}1.0$) while degrading citation grounding ($G{=}0.67$).
+(3)~\emph{Zero-training recovery vs.\ RL compression:} on \texttt{id\_03856}, \texttt{Dory-1.0-4B Base (8192)} retrieves both required statements ($E{=}1.0$) in $3$ calls (\texttt{bm25\_search}$\to$\texttt{read}$\to$\texttt{read}) and exits in prose without calling \texttt{finish}; Step~A recovers exact grounded accuracy ($A{=}1.0, G{=}1.00$, $677.1$s), and Step~B+A achieves the same grounded answer in \textbf{357.4s ($-47.2\%$ wall latency)}.
+
+\begin{table*}[t]
+\centering
+\caption{Practitioner design matrix for sub-10B evidence-grounded IR: mapping diagnostic signatures in Eq.~\eqref{eq:decomp} to first-line zero-training harness interventions and downstream weight-update levers.}
+\label{tab:matrix}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Diagnostic Signature (Eq.~\ref{eq:decomp})} & \textbf{Primary Root Cause} & \textbf{First-Line Harness Fix (0 Training)} & \textbf{Downstream Post-Training Lever} \\
+\midrule
+High $E$ ($>75\%$), low $G$ & Context compaction / missing span IDs & Append-only \texttt{ReceiptLedger} (\texttt{r1, r2, \dots}) & Grounded-reward shaping ($0.20\,G$) \\
+High $\accf$, low $F$ (\texttt{GenTokLim}/\texttt{NoF}) & Token/timeout mismatch; prose exits & Relax \texttt{max\_tokens}, forced-\texttt{finish}, scale T/O & Capacity-matched \texttt{RL-Only} GRPO ($-27.9\%$ CoT) \\
+High $E$ \& $F$, low $\accf$ & Mental arithmetic / table parsing drift & Sandboxed \texttt{run\_python} + structured table read & Outcome-verified GRPO on numeric tools \\
+Strong ID, sharp OOD decay & Early termination on 500k+ char docs & Page-level BM25 + remaining-call cues & Teacher-seeded \texttt{SFT$\to$RL} ($2.46\times$ RAG) \\
+Low $E$ on open web (\texttt{FSC}) & Parametric world-knowledge gap & Multi-query decomposition + URL fetch & Scale-limited; escalate to frontier routing \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{Practitioner Design Matrix (Table~\ref{tab:matrix}).}
+Rather than defaulting to dense vector indexing or immediate fine-tuning, Table~\ref{tab:matrix} translates Eq.~\eqref{eq:decomp} into an operational diagnostic workflow: engineers should first measure $(E, F, \accf, \gacc)$ on a small locked probe set, apply the matched zero-training harness fix (which often yields $+9$ to $+35$~pp at zero training cost), and apply capacity-matched GRPO only to compress CoT and close residual $P(F\mid E)$ / $P(A\mid E,F)$ errors.
 
 \section{Evaluation Rigor, Limitations \& Reproducibility}
 \paragraph{Independent Second-Judge Audit ($N{=}928$, Table~\ref{tab:judge}).}
@@ -436,12 +523,15 @@ Pooled ($F{=}1$) & 833 & 77.9\% & 78.0\% & \textbf{96.8\%} & \textbf{0.906} & --
 
 \paragraph{Honest Limitations.}
 (1)~\emph{Irreducible Open-Web Frontier Gap:} Even after harness engineering and GRPO, an $11.5\text{--}14.3$~pp macro gap remains to \texttt{GLM-5.3-Flash} ($70.8\%$ Dory Step~B+A / $68.0\%$ Qwen3.5-4B RL-Only vs.\ $82.3\%$), concentrated in open-web multi-hop \texttt{FinSearchComp} ($50.0\%\text{--}54.0\%$ vs.\ $64.0\%\text{--}66.0\%$) where parametric world knowledge aids query reformulation.
-(2)~\emph{Domain Breadth \& Dory OOD Transfer:} While our six benchmarks cover heterogeneous local, EDGAR, SQL, and web IR ($N{=}432$), evaluating zero-shot OOD transfer for \texttt{Dory-1.0-4B} and extending the four-factor diagnostic to non-financial verifiable corpora (e.g., scientific or legal long-document QA) remain immediate follow-ups.
+(2)~\emph{Short-Snippet Lexical Mismatch Boundary:} On corpus-wide snippet search (\texttt{FinDER}, $5{,}832$ SEC passages), pure BM25 drops to $E{=}55\%\text{--}60.5\%$ and $11\%\text{--}17\%$ accuracy (still $3.7\text{--}5.7\times$ Passive RAG's $3.0\%$), delineating the boundary where hybrid lexical+dense retrieval adds value.
 (3)~\emph{Provider Temperature Deprecation:} \texttt{Claude Sonnet 5.5} rejects the \texttt{temperature} field; we log this transparently rather than substituting an older model.
 
 \section{Related Work \& Conclusion}
-\paragraph{Related Work.}
-Beyond single-shot dense RAG~\cite{lewis2020rag}, iterative retrieval methods interleave search with reasoning~\cite{yao2023react,trivedi2023ircot,jiang2023flare,asai2024selfrag}, while citation evaluation frameworks such as ALCE~\cite{gao2023alce} highlight attribution gaps. Following GRPO~\cite{shao2024deepseekmath,deepseek2025r1}, RL-trained search agents---Search-R1~\cite{jin2025searchr1,xu2026searchr1opt}, R1-Searcher~\cite{song2025r1searcher}, ReSearch~\cite{chen2025research}, DeepResearcher~\cite{zheng2025deepresearcher}, Graph-R1~\cite{luo2026graphr1}, EvolveR~\cite{wu2026evolver}, and DR~Tulu~\cite{shao2026drtulu}---and tool-integrated reasoning~\cite{gou2024tora,feng2025retool,qian2025toolrl} optimize multi-turn retrieval, mostly on Wikipedia or open-web QA. Parallel systems work examines SLM agents~\cite{belcak2025slm}, scaffold variance~\cite{vats2026scaffold}, automated harness adaptation~\cite{yang2026betterharnesses,mcclendon2026threeroles,choi2026had,ning2026codeharness}, and minimalist frontier harnesses~\cite{zeng2026freehand,li2026jaz}. We bridge these threads by introducing a four-factor causal decomposition for sub-10B evidence-grounded retrieval across four architectures (including looped transformers~\cite{saunshi2025looped,geiping2025huginn,fishman2026dory}) on high-precision financial stress tests~\cite{islam2023financebench,reddy2024docfinqa,choi2025finder,choi2025finagentbench,hu2025finsearchcomp,kim2026finretrieval}.
+\paragraph{Iterative \& Agentic Retrieval.}
+Classical RAG pipelines pair dense bi-encoders and cross-encoder rerankers with single-shot generation~\cite{lewis2020rag}, a paradigm that struggles when evidence spans multiple tables or long documents. Iterative retrieval frameworks interleave search with reasoning---ReAct~\cite{yao2023react}, IRCoT~\cite{trivedi2023ircot}, FLARE~\cite{jiang2023flare}, and Self-RAG~\cite{asai2024selfrag}---while citation-grounding benchmarks such as ALCE~\cite{gao2023alce} demonstrate that fluency and answer accuracy frequently mask severe attribution failures. Following DeepSeek-R1 and GRPO~\cite{shao2024deepseekmath,deepseek2025r1}, RL-trained search agents---Search-R1~\cite{jin2025searchr1,xu2026searchr1opt}, R1-Searcher~\cite{song2025r1searcher}, ReSearch~\cite{chen2025research}, DeepResearcher~\cite{zheng2025deepresearcher}, Graph-R1~\cite{luo2026graphr1}, EvolveR~\cite{wu2026evolver}, and DR~Tulu~\cite{shao2026drtulu}---and tool-integrated reasoning~\cite{gou2024tora,feng2025retool,qian2025toolrl} optimize multi-turn search policies, but evaluate primarily on Wikipedia or open-web QA where arithmetic precision and immutable span receipts are ungraded.
+
+\paragraph{Harness Engineering vs.\ Minimalist Scaffolds.}
+Parallel systems research examines small language model (SLM) agents~\cite{belcak2025slm}, cross-scaffold variance~\cite{vats2026scaffold}, automated harness adaptation and role orchestration~\cite{yang2026betterharnesses,mcclendon2026threeroles,choi2026had,ning2026codeharness}, and ``Bitter Lesson'' minimalist frontier harnesses such as Freehand~\cite{zeng2026freehand} and JAZ~\cite{li2026jaz}. Our drop-one ablations reconcile these camps by showing that minimalist harnesses appear competitive at 4B scale only when citation auditability ($P(G\mid E,F,A)$) and termination compliance ($P(F\mid E)$) are ignored. We further connect this IR harness lens to emerging parameter-efficient architectures---specifically looped/recurrent-depth transformers~\cite{saunshi2025looped,geiping2025huginn,fishman2026dory}---on verifiable financial retrieval stress tests~\cite{islam2023financebench,reddy2024docfinqa,choi2025finder,choi2025finagentbench,hu2025finsearchcomp,kim2026finretrieval}.
 
 \paragraph{Conclusion.}
 Sub-10B parameter models do not require dense vector databases or frontier parameter budgets to become accurate, auditable retrieval agents. Factorizing grounded accuracy into $P(E)\cdot P(F\mid E)\cdot P(A\mid E,F)\cdot P(G\mid E,F,A)$ demonstrates that retrieval recall is already high ($76.2\%\text{--}97.6\%$), whereas executable Python governs reasoning accuracy ($-4.9$~pp when removed), immutable receipt tracking orthogonally governs citation provenance ($-13.7$~pp $\gacc$), and budget/termination recovery unlocks dramatic zero-training gains---lifting the looped transformer \texttt{Dory-1.0-4B} by \textbf{+35.3~pp macro} ($32.5\%{\to}67.8\%$, $p{=}1.29{\times}10^{-12}$) with zero weight updates. A full 2$\times$2 factorial confirms that harness engineering and capacity-matched RL-Only GRPO are strictly complementary: Step~A still adds $+7.1$~pp after RL ($p{=}0.0070$), while Step~B compresses reasoning tokens by $-27.9\%$ and lifts \texttt{Dory-1.0-4B (Step~B+A)} to \textbf{70.8\% macro / 73.3\% micro}---significantly beating $2.25\times$-larger \texttt{Qwen3.5-9B Base} ($p{=}0.0436$) and matching $7.5\times$-larger \texttt{Muse-Glimmer-30B GRPO}. On \texttt{Qwen3.5-4B}, downstream post-training likewise reaches \textbf{68.0\%} in-domain macro (\texttt{RL-Only}, $p{=}0.0081$) and \textbf{47.0\%} zero-shot OOD DocFinQA (\texttt{SFT$\to$RL}, $2.46\times$ Passive RAG), validated at $\kappa{=}0.931$ across $N{=}928$ dual-judged episodes.

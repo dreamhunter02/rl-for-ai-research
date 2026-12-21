@@ -1,0 +1,16 @@
+{
+  "benchmark": "qasper",
+  "mode": "active_dense",
+  "model": "Qwen/Qwen3.5-4B",
+  "n": 100,
+  "acc": 0.5,
+  "g_acc": 0.43,
+  "g_hit": 0.69,
+  "recall_E": 0.8202,
+  "finish_rate": 1.0,
+  "mean_tool_calls": 6.23,
+  "mean_wall_s": 48.5,
+  "terminations": {
+    "finish": 100
+  }
+}
