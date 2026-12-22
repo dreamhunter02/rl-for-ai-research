@@ -1,0 +1,216 @@
+{
+  "primary_judge": "Qwen/Qwen2.5-32B-Instruct",
+  "audit_judge": "mistralai/Mistral-Small-24B-Instruct-2501",
+  "per_run": [
+    {
+      "run": "qasper_qwen35_passive_rag_cite_8192",
+      "domain": "qasper",
+      "n": 100,
+      "n_finished": 56,
+      "primary_acc": 0.28,
+      "audit_acc": 0.3,
+      "raw_agreement": 0.94,
+      "cohens_kappa": 0.8544,
+      "finished_agreement": 0.8929,
+      "finished_kappa": 0.7857
+    },
+    {
+      "run": "qasper_qwen35_active_v35_fixed",
+      "domain": "qasper",
+      "n": 100,
+      "n_finished": 96,
+      "primary_acc": 0.46,
+      "audit_acc": 0.41,
+      "raw_agreement": 0.87,
+      "cohens_kappa": 0.7362,
+      "finished_agreement": 0.8646,
+      "finished_kappa": 0.7275
+    },
+    {
+      "run": "qasper_qwen35_active_dense_fixed",
+      "domain": "qasper",
+      "n": 100,
+      "n_finished": 96,
+      "primary_acc": 0.4,
+      "audit_acc": 0.39,
+      "raw_agreement": 0.89,
+      "cohens_kappa": 0.7699,
+      "finished_agreement": 0.8854,
+      "finished_kappa": 0.7634
+    },
+    {
+      "run": "qasper_qwen35_active_hybrid_rrf",
+      "domain": "qasper",
+      "n": 100,
+      "n_finished": 97,
+      "primary_acc": 0.47,
+      "audit_acc": 0.44,
+      "raw_agreement": 0.87,
+      "cohens_kappa": 0.7381,
+      "finished_agreement": 0.866,
+      "finished_kappa": 0.7312
+    },
+    {
+      "run": "qasper_dory_ctx8192_stepa",
+      "domain": "qasper",
+      "n": 100,
+      "n_finished": 89,
+      "primary_acc": 0.4,
+      "audit_acc": 0.32,
+      "raw_agreement": 0.84,
+      "cohens_kappa": 0.6552,
+      "finished_agreement": 0.8202,
+      "finished_kappa": 0.6299
+    },
+    {
+      "run": "frames_qwen35_passive_rag_cite_8192",
+      "domain": "frames",
+      "n": 100,
+      "n_finished": 46,
+      "primary_acc": 0.18,
+      "audit_acc": 0.21,
+      "raw_agreement": 0.97,
+      "cohens_kappa": 0.9046,
+      "finished_agreement": 0.9348,
+      "finished_kappa": 0.8671
+    },
+    {
+      "run": "frames_qwen35_active_v35_fixed",
+      "domain": "frames",
+      "n": 100,
+      "n_finished": 94,
+      "primary_acc": 0.43,
+      "audit_acc": 0.49,
+      "raw_agreement": 0.94,
+      "cohens_kappa": 0.8797,
+      "finished_agreement": 0.9362,
+      "finished_kappa": 0.8728
+    },
+    {
+      "run": "frames_qwen35_active_dense_fixed",
+      "domain": "frames",
+      "n": 100,
+      "n_finished": 96,
+      "primary_acc": 0.42,
+      "audit_acc": 0.47,
+      "raw_agreement": 0.95,
+      "cohens_kappa": 0.899,
+      "finished_agreement": 0.9479,
+      "finished_kappa": 0.8956
+    },
+    {
+      "run": "frames_qwen35_active_hybrid_rrf",
+      "domain": "frames",
+      "n": 107,
+      "n_finished": 98,
+      "primary_acc": 0.4393,
+      "audit_acc": 0.5047,
+      "raw_agreement": 0.9346,
+      "cohens_kappa": 0.8693,
+      "finished_agreement": 0.9286,
+      "finished_kappa": 0.8577
+    },
+    {
+      "run": "frames_dory_ctx8192_stepa",
+      "domain": "frames",
+      "n": 100,
+      "n_finished": 77,
+      "primary_acc": 0.51,
+      "audit_acc": 0.52,
+      "raw_agreement": 0.93,
+      "cohens_kappa": 0.8599,
+      "finished_agreement": 0.9091,
+      "finished_kappa": 0.7948
+    },
+    {
+      "run": "finder_qwen35_passive_rag_cite",
+      "domain": "finder_finance",
+      "n": 100,
+      "n_finished": 43,
+      "primary_acc": 0.09,
+      "audit_acc": 0.06,
+      "raw_agreement": 0.91,
+      "cohens_kappa": 0.3534,
+      "finished_agreement": 0.7907,
+      "finished_kappa": 0.2793
+    },
+    {
+      "run": "finder_qwen35_active_v35",
+      "domain": "finder_finance",
+      "n": 100,
+      "n_finished": 94,
+      "primary_acc": 0.1,
+      "audit_acc": 0.08,
+      "raw_agreement": 0.98,
+      "cohens_kappa": 0.878,
+      "finished_agreement": 0.9787,
+      "finished_kappa": 0.8773
+    },
+    {
+      "run": "finder_qwen35_active_dense",
+      "domain": "finder_finance",
+      "n": 100,
+      "n_finished": 94,
+      "primary_acc": 0.11,
+      "audit_acc": 0.05,
+      "raw_agreement": 0.92,
+      "cohens_kappa": 0.4631,
+      "finished_agreement": 0.9149,
+      "finished_kappa": 0.4605
+    },
+    {
+      "run": "finder_qwen35_active_hybrid",
+      "domain": "finder_finance",
+      "n": 100,
+      "n_finished": 97,
+      "primary_acc": 0.13,
+      "audit_acc": 0.08,
+      "raw_agreement": 0.93,
+      "cohens_kappa": 0.63,
+      "finished_agreement": 0.9278,
+      "finished_kappa": 0.6288
+    }
+  ],
+  "by_domain": {
+    "qasper": {
+      "n": 500,
+      "n_finished": 434,
+      "primary_acc": 0.402,
+      "audit_acc": 0.372,
+      "raw_agreement": 0.882,
+      "cohens_kappa": 0.7515,
+      "finished_agreement": 0.8641,
+      "finished_kappa": 0.7252
+    },
+    "frames": {
+      "n": 507,
+      "n_finished": 411,
+      "primary_acc": 0.3964,
+      "audit_acc": 0.4398,
+      "raw_agreement": 0.9448,
+      "cohens_kappa": 0.8867,
+      "finished_agreement": 0.9319,
+      "finished_kappa": 0.864
+    },
+    "finder_finance": {
+      "n": 400,
+      "n_finished": 328,
+      "primary_acc": 0.1075,
+      "audit_acc": 0.0675,
+      "raw_agreement": 0.935,
+      "cohens_kappa": 0.595,
+      "finished_agreement": 0.9207,
+      "finished_kappa": 0.5868
+    }
+  },
+  "pooled_all": {
+    "n": 1407,
+    "n_finished": 1173,
+    "primary_acc": 0.3163,
+    "audit_acc": 0.3099,
+    "raw_agreement": 0.9197,
+    "cohens_kappa": 0.8133,
+    "finished_agreement": 0.9037,
+    "finished_kappa": 0.7946
+  }
+}
