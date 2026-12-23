@@ -1,0 +1,2576 @@
+[
+  {
+    "arm": "docfinqa_lfm25_active_bm25",
+    "id": "docfinqa_test_0791",
+    "domain": "docfinqa",
+    "question": "what was the net tax positions for 2012",
+    "gold_answer": "22415",
+    "gold_ids": [
+      "ch219"
+    ],
+    "pred_answer": "The net tax position for 2012 is not explicitly stated in the provided document. The only relevant information found is a note about a decrease in the net tax position from $21,579 in 2011 to $19,520 in 2012, indicating a reduction of $2,059, but the absolute net tax position amount for 2012 is not disclosed.",
+    "cited_ids": [
+      "ch220"
+    ],
+    "j1_A": 0,
+    "j2_A": 0,
+    "G_hit": 0,
+    "stratum": "agree_neg",
+    "stratum_weight": 58.6,
+    "blind_id": "AUDIT_001"
+  },
+  {
+    "arm": "financebench_qwen35_active_bm25_rerank",
+    "id": "financebench_id_01476",
+    "domain": "financebench",
+    "question": "As of FY2023Q1, by how many percentage points did Pepsico raise full year guidance in respect of core constant currency EPS growth?",
+    "gold_answer": "Pepsico raised full year guidance in respect of core constant currency EPS growth by 1 percentage point.",
+    "gold_ids": [
+      "p1"
+    ],
+    "pred_answer": "1 percentage point",
+    "cited_ids": [
+      "p1",
+      "p3"
+    ],
+    "j1_A": 1,
+    "j2_A": 1,
+    "G_hit": 1,
+    "stratum": "agree_pos",
+    "stratum_weight": 71.9090909090909,
+    "blind_id": "AUDIT_002"
+  },
+  {
+    "arm": "qasper_qwen35_active_bm25_rerank",
+    "id": "1705.10272__c59d67930edd3d369bd51a619849facdd0770644",
+    "domain": "qasper",
+    "question": "How are the language models used to make predictions on humorous statements?",
+    "gold_answer": "scored tweets by assigning them a probability based on each model; higher probability according to the funny tweet model are considered funnier since they are more like the humorous training data",
+    "gold_ids": [
+      "p5"
+    ],
+    "pred_answer": "Language models (specifically Ngram language models) are used to make predictions on humorous statements by assigning probability scores to each input. The system creates two models: one trained on humorous tweets from the @midnight program, and another on news data. Tweets are scored by assigning them a probability based on each model. Statements with higher probability according to the funny tweet model are considered funnier (more like the humorous training data), while tweets with lower probability according to the news language model are also viewed as funnier (least like the unfunny news corpus). The models use bigrams and trigrams as features with KenLM and modified Kneser-Ney smoothing.",
+    "cited_ids": [
+      "p0",
+      "p2",
+      "p3",
+      "p5"
+    ],
+    "j1_A": 1,
+    "j2_A": 0,
+    "G_hit": 1,
+    "stratum": "disagree",
+    "stratum_weight": 13.833333333333334,
+    "blind_id": "AUDIT_003"
+  },
+  {
+    "arm": "frames_dory2_k2_generic_react",
+    "id": "frames_746",
+    "domain": "frames",
+    "question": "who won the formula one season in the year nine people were killed on the track at the argentine grand prix, and how old were they two years before sliced bread was first sold?",
+    "gold_answer": "Alberto Ascari, 8 years old",
+    "gold_ids": [
+      "1953 Formula One season",
+      "Alberto Ascari",
+      "Argentine Grand Prix",
+      "Sliced bread"
+    ],
+    "pred_answer": "Alberto Ascari won the 1953 Formula One season (the year nine people were killed on the track at the Argentine Grand Prix). Two years before sliced bread was first sold in 1928 (i.e., in 1926), Ascari was 8 years old (born in 1918).",
+    "cited_ids": [
+      "Argentine Grand Prix",
+      "Alberto Ascari",
+      "Sliced bread"
+    ],
+    "j1_A": 1,
+    "j2_A": 1,
+    "G_hit": 1,
+    "stratum": "agree_pos",
+    "stratum_weight": 47.55555555555556,
+    "blind_id": "AUDIT_004"
+  },
+  {
+    "arm": "financebench_dory1_active_bm25",
+    "id": "financebench_id_01476",
+    "domain": "financebench",
+    "question": "As of FY2023Q1, by how many percentage points did Pepsico raise full year guidance in respect of core constant currency EPS growth?",
+    "gold_answer": "Pepsico raised full year guidance in respect of core constant currency EPS growth by 1 percentage point.",
+    "gold_ids": [
+      "p1"
+    ],
+    "pred_answer": "1 percentage point",
+    "cited_ids": [
+      "p3",
+      "p1"
+    ],
+    "j1_A": 1,
+    "j2_A": 1,
+    "G_hit": 1,
+    "stratum": "agree_pos",
+    "stratum_weight": 71.9090909090909,
+    "blind_id": "AUDIT_005"
+  },
+  {
+    "arm": "qasper_qwen35_active_bm25",
+    "id": "1811.00051__3588988f2230f3329d7523fbb881b20bf177280d",
+    "domain": "qasper",
+    "question": "Which ontologies did they use?",
+    "gold_answer": "We experimented with three owl ontologies: (1) the Wine Ontology, which provides information about wines, wine producers etc.; (2) the Consumer Electronics Ontology, intended to help exchange information about consumer electronics products; and (3) the Disease Ontology, which describes diseases, including their symptoms, causes etc.",
+    "gold_ids": [
+      "p153"
+    ],
+    "pred_answer": "The researchers used three OWL ontologies: (1) the Wine Ontology, (2) the Consumer Electronics Ontology, and (3) the Disease Ontology.",
+    "cited_ids": [
+      "p153"
+    ],
+    "j1_A": 1,
+    "j2_A": 1,
+    "G_hit": 1,
+    "stratum": "agree_pos",
+    "stratum_weight": 31.88888888888889,
+    "blind_id": "AUDIT_006"
+  },
+  {
+    "arm": "contractnli_qwen3_4b_generic_react",
+    "id": "cnli_521_nda-4",
+    "domain": "contractnli",
+    "question": "Does this contract entail or contradict the following hypothesis? Hypothesis: 'Receiving Party shall not use any Confidential Information for any purpose other than the purposes stated in Agreement.'. Answer strictly Entailment or Contradiction and cite the exact supporting clause IDs.",
+    "gold_answer": "Contradiction",
+    "gold_ids": [
+      "c49"
+    ],
+    "pred_answer": "Entailment",
+    "cited_ids": [
+      "c39"
+    ],
+    "j1_A": 0,
+    "j2_A": 0,
+    "G_hit": 0,
+    "stratum": "agree_neg",
+    "stratum_weight": 17.125,
+    "blind_id": "AUDIT_007"
+  },
+  {
+    "arm": "contractnli_qwen35_active_qwen3_rerank",
+    "id": "cnli_8_nda-1",
+    "domain": "contractnli",
+    "question": "Does this contract entail or contradict the following hypothesis? Hypothesis: 'All Confidential Information shall be expressly identified by the Disclosing Party.'. Answer strictly Entailment or Contradiction and cite the exact supporting clause IDs.",
+    "gold_answer": "Contradiction",
+    "gold_ids": [
+      "c7"
+    ],
+    "pred_answer": "Entailment",
+    "cited_ids": [
+      "c7"
+    ],
+    "j1_A": 0,
+    "j2_A": 0,
+    "G_hit": 1,
+    "stratum": "agree_neg",
+    "stratum_weight": 17.125,
+    "blind_id": "AUDIT_008"
+  },
+  {
+    "arm": "financebench_qwen35_active_bm25",
+    "id": "financebench_id_03620",
+    "domain": "financebench",
+    "question": "What is the FY2022 unadjusted EBITDA less capex for PepsiCo? Define unadjusted EBITDA as unadjusted operating income + depreciation and amortization [from cash flow statement]. Answer in USD millions. Respond to the question by assuming the perspective of an investment analyst who can only use the details shown within the statement of cash flows and the income statement.",
+    "gold_answer": "$9068.00",
+    "gold_ids": [
+      "p62",
+      "p64"
+    ],
+    "pred_answer": "$9,068 million",
+    "cited_ids": [
+      "p62",
+      "p64"
+    ],
+    "j1_A": 1,
+    "j2_A": 1,
+    "G_hit": 1,
+    "stratum": "agree_pos",
+    "stratum_weight": 71.9090909090909,
+    "blind_id": "AUDIT_009"
+  },
+  {
+    "arm": "financebench_qwen35_passive_nothink",
+    "id": "financebench_id_00799",
+    "domain": "financebench",
+    "question": "Has AMCOR's quick ratio improved or declined between FY2023 and FY2022? If the quick ratio is not something that a financial analyst would ask about a company like this, then state that and explain why.",
+    "gold_answer": "The quick ratio has slightly improved from 0.67 times to 0.69 times between FY 2023 and FY 2022.(3.4% jump)",
+    "gold_ids": [
+      "p52"
+    ],
+    "pred_answer": "The provided excerpts do not contain the data necessary to calculate or determine the change in Amcor's quick ratio between FY2023 and FY2022. The quick ratio requires the current assets and current liabilities figures, which are not present in the retrieved text. The text includes Net Sales, Operating Income, Net Income, and various segment results, but lacks the specific balance sheet line items needed for this calculation.",
+    "cited_ids": [
+      "p30",
+      "p32",
+      "p46",
+      "p48",
+      "p93"
+    ],
+    "j1_A": 1,
+    "j2_A": 0,
+    "G_hit": 0,
+    "stratum": "disagree",
+    "stratum_weight": 21.428571428571427,
+    "blind_id": "AUDIT_010"
+  },
+  {
+    "arm": "docfinqa_qwen35_passive_nothink",
+    "id": "docfinqa_test_0558",
+    "domain": "docfinqa",
+    "question": "what was the percentage change in diluted earnings per common share from continuing operations from 2014 to 2015?",
+    "gold_answer": "4%",
+    "gold_ids": [
+      "ch87",
+      "ch172",
+      "ch173"
+    ],
+    "pred_answer": "-1.32%",
+    "cited_ids": [
+      "ch152",
+      "ch75",
+      "ch172"
+    ],
+    "j1_A": 0,
+    "j2_A": 0,
+    "G_hit": 1,
+    "stratum": "agree_neg",
+    "stratum_weight": 58.6,
+    "blind_id": "AUDIT_011"
+  },
+  {
+    "arm": "frames_qwen35_active_bm25",
+    "id": "frames_592",
+    "domain": "frames",
+    "question": "As of 2020, who has experienced the coldest record temperature provided in Celsius, the Canadian territory, Yukon, or Yellowstone National Park?",
+    "gold_answer": "The Canadian territory of Yukon experienced a colder temperature of -63C.",
+    "gold_ids": [
+      "List of extreme temperatures in Canada",
+      "Yellowstone National Park"
+    ],
+    "pred_answer": "Snag, Yukon experienced the coldest record temperature at -67.8\u00b0C, which is colder than Yellowstone National Park's record low of approximately -46\u00b0C to -50\u00b0C.",
+    "cited_ids": [
+      "List of extreme temperatures in Canada"
+    ],
+    "j1_A": 1,
+    "j2_A": 1,
+    "G_hit": 1,
+    "stratum": "agree_pos",
+    "stratum_weight": 47.55555555555556,
+    "blind_id": "AUDIT_012"
+  },
+  {
+    "arm": "financebench_qwen3_4b_active_bm25",
+    "id": "financebench_id_02981",
+    "domain": "financebench",
+    "question": "Taking into account the information outlined in the income statement, what is the FY2019 - FY2021 3 year average unadjusted operating income % margin for Corning? Answer in units of percents and round to one decimal place.",
+    "gold_answer": "10.3%",
+    "gold_ids": [
+      "p65"
+    ],
+    "pred_answer": "10.3",
+    "cited_ids": [
+      "p65",
+      "p26"
+    ],
+    "j1_A": 0,
+    "j2_A": 1,
+    "G_hit": 1,
+    "stratum": "disagree",
+    "stratum_weight": 21.428571428571427,
+    "blind_id": "AUDIT_013"
+  },
+  {
+    "arm": "contractnli_qwen35_passive_nothink",
+    "id": "cnli_465_nda-7",
+    "domain": "contractnli",
+    "question": "Does this contract entail or contradict the following hypothesis? Hypothesis: 'Receiving Party may share some Confidential Information with some third-parties (including consultants, agents and professional advisors).'. Answer strictly Entailment or Contradiction and cite the exact supporting clause IDs.",
+    "gold_answer": "Contradiction",
+    "gold_ids": [
+      "c54",
+      "c56",
+      "c59"
+    ],
+    "pred_answer": "Entailment",
+    "cited_ids": [
+      "c59",
+      "c63"
+    ],
+    "j1_A": 0,
+    "j2_A": 0,
+    "G_hit": 1,
+    "stratum": "agree_neg",
+    "stratum_weight": 17.125,
+    "blind_id": "AUDIT_014"
+  },
+  {
+    "arm": "contractnli_qwen35_active_bm25_rerank",
+    "id": "cnli_357_nda-17",
+    "domain": "contractnli",
+    "question": "Does this contract entail or contradict the following hypothesis? Hypothesis: 'Receiving Party may create a copy of some Confidential Information in some circumstances.'. Answer strictly Entailment or Contradiction and cite the exact supporting clause IDs.",
+    "gold_answer": "Contradiction",
+    "gold_ids": [
+      "c14"
+    ],
+    "pred_answer": "Entailment",
+    "cited_ids": [
+      "c14"
+    ],
+    "j1_A": 0,
+    "j2_A": 0,
+    "G_hit": 1,
+    "stratum": "agree_neg",
+    "stratum_weight": 17.125,
+    "blind_id": "AUDIT_015"
+  },
+  {
+    "arm": "docfinqa_qwen35_active_bm25_rerank",
+    "id": "docfinqa_test_0825",
+    "domain": "docfinqa",
+    "question": "what was the percent of the share under this new share repurchase program as of december 312015",
+    "gold_answer": "86%",
+    "gold_ids": [
+      "ch35"
+    ],
+    "pred_answer": "The new $10 billion share repurchase program was approved on January 21, 2016, which is after December 31, 2015. Therefore, as of December 31, 2015, there was no new share repurchase program in effect. The July 18, 2013 program had $1.4 billion remaining authorized to be repurchased as of December 31, 2015.",
+    "cited_ids": [
+      "ch24"
+    ],
+    "j1_A": 0,
+    "j2_A": 0,
+    "G_hit": 0,
+    "stratum": "agree_neg",
+    "stratum_weight": 58.6,
+    "blind_id": "AUDIT_016"
+  },
+  {
+    "arm": "qasper_gemma4_generic_react",
+    "id": "1809.03695__cc8bcea4052bf92f249dda276acc5fd16cac6fb4",
+    "domain": "qasper",
+    "question": "Does each image have one caption?",
+    "gold_answer": "Yes",
+    "gold_ids": [
+      "p7"
+    ],
+    "pred_answer": "No, the dataset instances do not consist of one image per caption. According to the text, each instance in the vSTS dataset comprises a pair of images and their description.",
+    "cited_ids": [
+      "p7"
+    ],
+    "j1_A": 0,
+    "j2_A": 0,
+    "G_hit": 1,
+    "stratum": "agree_neg",
+    "stratum_weight": 35.5,
+    "blind_id": "AUDIT_017"
+  },
+  {
+    "arm": "qasper_gemma4_generic_react",
+    "id": "1911.10401__61e96abdc924c34c6b82a587168ea3d14fe792d1",
+    "domain": "qasper",
+    "question": "Does approach handle overlapping forms (e.g., metaphor and irony)?",
+    "gold_answer": "Yes",
+    "gold_ids": [
+      "p13"
+    ],
+    "pred_answer": "The paper identifies irony, sarcasm, and metaphor as three common forms of Figurative Language (FL) that the study addresses [p4]. While the text confirms that metaphor is one of the forms considered alongside irony and sarcasm, it does not provide a detailed technical explanation of how the Transformer-based approach specifically handles the *overlapping* nature between metaphor and irony. However, the framework is built to process these complex figurative expressions, which presuppose the processing of multiple meanings [p4].",
+    "cited_ids": [
+      "p4"
+    ],
+    "j1_A": 0,
+    "j2_A": 0,
+    "G_hit": 0,
+    "stratum": "agree_neg",
+    "stratum_weight": 35.5,
+    "blind_id": "AUDIT_018"
+  },
+  {
+    "arm": "frames_qwen35_active_bgem3_hybrid_rerank",
+    "id": "frames_319",
+    "domain": "frames",
+    "question": "The founder of the new religious movement Thelema once attempted to summit the third highest mountain in the world, but failed. How many years did it take before this feat was successfully accomplished?",
+    "gold_answer": "50",
+    "gold_ids": [
+      "1905 Kanchenjunga expedition",
+      "Aleister Crowley",
+      "List of highest mountains on Earth",
+      "Thelema"
+    ],
+    "pred_answer": "50 years",
+    "cited_ids": [
+      "Aleister Crowley",
+      "1905 Kanchenjunga expedition"
+    ],
+    "j1_A": 1,
+    "j2_A": 1,
+    "G_hit": 1,
+    "stratum": "agree_pos",
+    "stratum_weight": 47.55555555555556,
+    "blind_id": "AUDIT_019"
+  },
+  {
+    "arm": "financebench_qwen3_4b_active_bm25",
+    "id": "financebench_id_03838",
+    "domain": "financebench",
+    "question": "What is the FY2019 - FY2020 total revenue growth rate for Block (formerly known as Square)? Answer in units of percents and round to one decimal place. Approach the question asked by assuming the standpoint of an investment banking analyst who only has access to the statement of income.",
+    "gold_answer": "101.5%",
+    "gold_ids": [
+      "p86"
+    ],
+    "pred_answer": "101.0%",
+    "cited_ids": [
+      "p62"
+    ],
+    "j1_A": 1,
+    "j2_A": 0,
+    "G_hit": 0,
+    "stratum": "disagree",
+    "stratum_weight": 21.428571428571427,
+    "blind_id": "AUDIT_020"
+  },
+  {
+    "arm": "frames_qwen35_active_bm25_rerank",
+    "id": "frames_130",
+    "domain": "frames",
+    "question": "What year was the University that gave Taylor Swift an honorary doctorate founded?",
+    "gold_answer": "1831 (New York University)",
+    "gold_ids": [
+      "List of awards and nominations received by Taylor Swift",
+      "New York University"
+    ],
+    "pred_answer": "2019",
+    "cited_ids": [
+      "List of awards and nominations received by Taylor Swift"
+    ],
+    "j1_A": 0,
+    "j2_A": 0,
+    "G_hit": 1,
+    "stratum": "agree_neg",
+    "stratum_weight": 45.2,
+    "blind_id": "AUDIT_021"
+  },
+  {
+    "arm": "qasper_gemma4_generic_react",
+    "id": "1909.00369__361f330d3232681f1a13c6d59abb6c18246e7b35",
+    "domain": "qasper",
+    "question": "Do they use multitask learning?",
+    "gold_answer": "Yes",
+    "gold_ids": [
+      "p58"
+    ],
+    "pred_answer": "Yes, the authors use joint learning, which is a form of multitask learning, by jointly modeling Zero Pronoun (ZP) prediction and machine translation. Paragraph [p3] states, \"In this work, we try to further bridge the model-level gap by jointly modeling ZP prediction and translation,\" and they train the ZP prediction component \"jointly with a standard neural machine translation (NMT) model in an end-to-end manner.\" This joint approach is shown to be superior in the results, as noted in paragraph [p44].",
+    "cited_ids": [
+      "p3",
+      "p44"
+    ],
+    "j1_A": 1,
+    "j2_A": 1,
+    "G_hit": 0,
+    "stratum": "agree_pos",
+    "stratum_weight": 31.88888888888889,
+    "blind_id": "AUDIT_022"
+  },
+  {
+    "arm": "qasper_qwen35_generic_react",
+    "id": "2002.08902__3b8da74f5b359009d188cec02adfe4b9d46a768f",
+    "domain": "qasper",
+    "question": "what evaluation metrics did they use?",
+    "gold_answer": "Precision, recall and F1 score.",
+    "gold_ids": [
+      "p22"
+    ],
+    "pred_answer": "The paper used F1 score as the primary evaluation metric. The experiments were conducted on the MSRA-2006 dataset, and the baseline BiGRU+CRF model achieved an F1 value of 90.32. The pre-training models achieved F1 values ranging from 94.17 (RoBERTa) to lower values for ERNIE-tiny.",
+    "cited_ids": [
+      "p22",
+      "p20"
+    ],
+    "j1_A": 0,
+    "j2_A": 0,
+    "G_hit": 1,
+    "stratum": "agree_neg",
+    "stratum_weight": 35.5,
+    "blind_id": "AUDIT_023"
+  },
+  {
+    "arm": "qasper_qwen35_active_bgem3_hybrid_rerank",
+    "id": "1603.08868__cb7a00233502c4b7801d34bc95d6d22d79776ae8",
+    "domain": "qasper",
+    "question": "what dataset did they use?",
+    "gold_answer": "subset of COCTAILL",
+    "gold_ids": [
+      "p7"
+    ],
+    "pred_answer": "The primary dataset used was COCTAILL, a corpus of course books covering five CEFR levels (A1-C1) consisting of twelve books from four different publishers. The authors collected 867 texts (reading passages) from this corpus. For sentence-level experiments, they also used an independent dataset called SenRead, which consists of 196 sentences with gold-standard CEFR annotation.",
+    "cited_ids": [
+      "p7",
+      "p30"
+    ],
+    "j1_A": 0,
+    "j2_A": 0,
+    "G_hit": 1,
+    "stratum": "agree_neg",
+    "stratum_weight": 35.5,
+    "blind_id": "AUDIT_024"
+  },
+  {
+    "arm": "contractnli_dory2_k2_generic_react",
+    "id": "cnli_36_nda-2",
+    "domain": "contractnli",
+    "question": "Does this contract entail or contradict the following hypothesis? Hypothesis: 'Confidential Information shall only include technical information.'. Answer strictly Entailment or Contradiction and cite the exact supporting clause IDs.",
+    "gold_answer": "Contradiction",
+    "gold_ids": [
+      "c15",
+      "c18",
+      "c19",
+      "c20"
+    ],
+    "pred_answer": "Contradiction",
+    "cited_ids": [
+      "c15"
+    ],
+    "j1_A": 1,
+    "j2_A": 1,
+    "G_hit": 1,
+    "stratum": "agree_pos",
+    "stratum_weight": 87.57142857142857,
+    "blind_id": "AUDIT_025"
+  },
+  {
+    "arm": "qasper_qwen35_active_bm25_rerank",
+    "id": "1911.09753__fe6181ab0aecf5bc8c3def843f82e530347d918b",
+    "domain": "qasper",
+    "question": "What are the baseline models?",
+    "gold_answer": "MLE model; Baseline$+(t)$",
+    "gold_ids": [
+      "p32"
+    ],
+    "pred_answer": "The baseline models are: (1) Baseline - an MLE model trained on the Conceptual Captions training split alone; and (2) Baseline$+(t)$ - a baseline approach that utilizes some of the Caption-Quality data by merging positively-rated captions from the Caption-Quality training split with the Conceptual Captions examples and fine-tuning the baseline model. Two variants are trained: Baseline$+(0.5)$ with ~72K additional captions and Baseline$+(0.7)$ with ~51K additional captions.",
+    "cited_ids": [
+      "p32",
+      "p34",
+      "p38",
+      "p39"
+    ],
+    "j1_A": 0,
+    "j2_A": 1,
+    "G_hit": 1,
+    "stratum": "disagree",
+    "stratum_weight": 13.833333333333334,
+    "blind_id": "AUDIT_026"
+  },
+  {
+    "arm": "contractnli_qwen3_4b_generic_react",
+    "id": "cnli_357_nda-13",
+    "domain": "contractnli",
+    "question": "Does this contract entail or contradict the following hypothesis? Hypothesis: 'Receiving Party may acquire information similar to Confidential Information from a third party.'. Answer strictly Entailment or Contradiction and cite the exact supporting clause IDs.",
+    "gold_answer": "Entailment",
+    "gold_ids": [
+      "c17",
+      "c19"
+    ],
+    "pred_answer": "Entailment",
+    "cited_ids": [
+      "c19",
+      "c8"
+    ],
+    "j1_A": 1,
+    "j2_A": 1,
+    "G_hit": 0,
+    "stratum": "agree_pos",
+    "stratum_weight": 87.57142857142857,
+    "blind_id": "AUDIT_027"
+  },
+  {
+    "arm": "docfinqa_qwen35_passive_nothink",
+    "id": "docfinqa_test_0373",
+    "domain": "docfinqa",
+    "question": "what was the average , in millions , reserve for losses in 2011 and 2012?",
+    "gold_answer": "45",
+    "gold_ids": [
+      "ch4"
+    ],
+    "pred_answer": "The average reserve for losses in 2011 and 2012 was $1,200 million.",
+    "cited_ids": [
+      "ch376"
+    ],
+    "j1_A": 0,
+    "j2_A": 1,
+    "G_hit": 1,
+    "stratum": "disagree",
+    "stratum_weight": 7.833333333333333,
+    "blind_id": "AUDIT_028"
+  },
+  {
+    "arm": "qasper_gemma4_generic_react",
+    "id": "2002.04815__df01e98095ba8765d9ab0d40c9e8ef34b64d3700",
+    "domain": "qasper",
+    "question": "What NLI dataset was used?",
+    "gold_answer": "Stanford Natural Language Inference BIBREF7",
+    "gold_ids": [
+      "p19"
+    ],
+    "pred_answer": "The Stanford Natural Language Inference BIBREF7 dataset was used, which contains 570k human annotated hypothesis/premise pairs and is the most widely used entailment dataset for natural language inference. The text also mentions the SNLI dataset in the context of describing datasets used in experiments.",
+    "cited_ids": [
+      "p19",
+      "p17"
+    ],
+    "j1_A": 0,
+    "j2_A": 1,
+    "G_hit": 1,
+    "stratum": "disagree",
+    "stratum_weight": 13.833333333333334,
+    "blind_id": "AUDIT_029"
+  },
+  {
+    "arm": "qasper_qwen35_active_bm25_rerank",
+    "id": "2002.04815__df01e98095ba8765d9ab0d40c9e8ef34b64d3700",
+    "domain": "qasper",
+    "question": "What NLI dataset was used?",
+    "gold_answer": "Stanford Natural Language Inference BIBREF7",
+    "gold_ids": [
+      "p19"
+    ],
+    "pred_answer": "The Stanford Natural Language Inference (SNLI) dataset was used.",
+    "cited_ids": [
+      "p19"
+    ],
+    "j1_A": 1,
+    "j2_A": 1,
+    "G_hit": 1,
+    "stratum": "agree_pos",
+    "stratum_weight": 31.88888888888889,
+    "blind_id": "AUDIT_030"
+  },
+  {
+    "arm": "qasper_qwen35_passive_nothink",
+    "id": "1911.10742__f7662b11e87c1e051e13799413f3db459ac3e19c",
+    "domain": "qasper",
+    "question": "What are the baselines outperformed by this work?",
+    "gold_answer": "TransferTransfo and Hybrid",
+    "gold_ids": [
+      "p27",
+      "p28",
+      "p29",
+      "p42"
+    ],
+    "pred_answer": "TransferTransfo, hybrid model",
+    "cited_ids": [
+      "p42",
+      "p43",
+      "p44"
+    ],
+    "j1_A": 1,
+    "j2_A": 1,
+    "G_hit": 1,
+    "stratum": "agree_pos",
+    "stratum_weight": 31.88888888888889,
+    "blind_id": "AUDIT_031"
+  },
+  {
+    "arm": "frames_qwen35_active_bm25_rerank",
+    "id": "frames_100",
+    "domain": "frames",
+    "question": "Who was older, the guitar player for the Dugites from 1982-1983 or the lead singer of The Sports?",
+    "gold_answer": "Andrew Pendlebury",
+    "gold_ids": [
+      "Andrew Pendlebury",
+      "Stephen Cummings",
+      "The Dugites"
+    ],
+    "pred_answer": "Andrew Pendlebury, the guitar player for The Dugites from 1982-1983, was older. He was born in 1952, while Stephen Cummings, the lead singer of The Sports, was born in 1954. Andrew Pendlebury is 2 years older than Stephen Cummings.",
+    "cited_ids": [
+      "Andrew Pendlebury",
+      "Stephen Cummings",
+      "The Dugites"
+    ],
+    "j1_A": 1,
+    "j2_A": 1,
+    "G_hit": 1,
+    "stratum": "agree_pos",
+    "stratum_weight": 47.55555555555556,
+    "blind_id": "AUDIT_032"
+  },
+  {
+    "arm": "financebench_qwen35_active_bm25",
+    "id": "financebench_id_01198",
+    "domain": "financebench",
+    "question": "What drove revenue change as of the FY22 for AMD?",
+    "gold_answer": "In 2022, AMD reported Higher sales of their EPYC server processors, higher semi-custom product sales, and the inclusion of Xilinx embedded product sales",
+    "gold_ids": [
+      "p43"
+    ],
+    "pred_answer": "AMD's FY22 revenue increased 44% from $16.4 billion to $23.6 billion, driven by: (1) a 64% increase in Data Center segment revenue primarily due to higher EPYC server processor sales; (2) a 21% increase in Gaming segment revenue primarily due to higher semi-custom product sales; and (3) a significant increase in Embedded segment revenue from the inclusion of Xilinx embedded product sales following the February 2022 Xilinx acquisition. These gains were partially offset by a 10% decrease in Client segment revenue due to challenging PC market conditions and inventory correction in the second half of 2022.",
+    "cited_ids": [
+      "p43",
+      "p48"
+    ],
+    "j1_A": 1,
+    "j2_A": 0,
+    "G_hit": 1,
+    "stratum": "disagree",
+    "stratum_weight": 21.428571428571427,
+    "blind_id": "AUDIT_033"
+  },
+  {
+    "arm": "frames_qwen35_passive_tokmatched",
+    "id": "frames_123",
+    "domain": "frames",
+    "question": "What is the birthplace and hometown of the winning goal scorer of the 2010 Vancouver Olympics, Men's Ice Hockey event?",
+    "gold_answer": "Halifax",
+    "gold_ids": [
+      "Ice hockey at the 2010 Winter Olympics \u2013 Men's tournament",
+      "Sidney Crosby"
+    ],
+    "pred_answer": "Halifax, Nova Scotia, Cole Harbour",
+    "cited_ids": [
+      "Sidney Crosby",
+      "Ice hockey at the 2010 Winter Olympics \u2013 Men's tournament"
+    ],
+    "j1_A": 0,
+    "j2_A": 1,
+    "G_hit": 1,
+    "stratum": "disagree",
+    "stratum_weight": 7.333333333333333,
+    "blind_id": "AUDIT_034"
+  },
+  {
+    "arm": "frames_qwen35_active_bm25",
+    "id": "frames_91",
+    "domain": "frames",
+    "question": "As of August 3, 2024, which rabbi worked for both Reform Congregation Keneseth Israel in Philadelphia and Congregation Beth Israel in West Hartford, Connecticut?",
+    "gold_answer": "Abraham J. Feldman worked for both congregations serving as an interim associate rabbi at the Reform Congregation Keneseth Israel and the leader of the Congregation Beth Israel.",
+    "gold_ids": [
+      "Congregation Beth Israel (West Hartford, Connecticut)",
+      "Reform Congregation Keneseth Israel (Philadelphia)"
+    ],
+    "pred_answer": "Rabbi Bertram Korn worked for both Reform Congregation Keneseth Israel in Philadelphia and Congregation Beth Israel in West Hartford, Connecticut.",
+    "cited_ids": [
+      "Reform Congregation Keneseth Israel (Philadelphia)",
+      "Congregation Beth Israel (West Hartford, Connecticut)"
+    ],
+    "j1_A": 0,
+    "j2_A": 0,
+    "G_hit": 1,
+    "stratum": "agree_neg",
+    "stratum_weight": 45.2,
+    "blind_id": "AUDIT_035"
+  },
+  {
+    "arm": "docfinqa_gemma4_active_bm25",
+    "id": "docfinqa_test_0677",
+    "domain": "docfinqa",
+    "question": "what was the percentage change in the excess of current cost over lifo cost was approximately between 2006 and 2005 .",
+    "gold_answer": "-7.9%",
+    "gold_ids": [
+      "ch73"
+    ],
+    "pred_answer": "The percentage change in the LIFO cost from January 28, 2005 ($6.3 million) to February 3, 2006 ($5.8 million) was approximately -7.94%. This calculation is based on the LIFO cost figures provided in the document.",
+    "cited_ids": [
+      "ch74"
+    ],
+    "j1_A": 1,
+    "j2_A": 0,
+    "G_hit": 1,
+    "stratum": "disagree",
+    "stratum_weight": 7.833333333333333,
+    "blind_id": "AUDIT_036"
+  },
+  {
+    "arm": "contractnli_qwen35_active_bm25",
+    "id": "cnli_99_nda-13",
+    "domain": "contractnli",
+    "question": "Does this contract entail or contradict the following hypothesis? Hypothesis: 'Receiving Party may acquire information similar to Confidential Information from a third party.'. Answer strictly Entailment or Contradiction and cite the exact supporting clause IDs.",
+    "gold_answer": "Entailment",
+    "gold_ids": [
+      "c16",
+      "c20"
+    ],
+    "pred_answer": "Entailment",
+    "cited_ids": [
+      "c20"
+    ],
+    "j1_A": 1,
+    "j2_A": 1,
+    "G_hit": 1,
+    "stratum": "agree_pos",
+    "stratum_weight": 87.57142857142857,
+    "blind_id": "AUDIT_037"
+  },
+  {
+    "arm": "qasper_dory2_k2_generic_react",
+    "id": "1908.10001__25a8d432bf94af1662837877bc6c284e2fc3fbe2",
+    "domain": "qasper",
+    "question": "How is their NER model trained?",
+    "gold_answer": "Using SpaCy",
+    "gold_ids": [
+      "p24"
+    ],
+    "pred_answer": "Their NER model is trained using SpaCy. They initialize the model with SpaCy's English NER model and then fine-tune it on their own dataset consisting of 21K messages labelled with hotel and location entities. They train two variants: one that treats hotels and locations as separate entities, and another that merges them into a single combined entity type. All models are evaluated using precision, recall, and F1 scores for each entity type.",
+    "cited_ids": [
+      "p24"
+    ],
+    "j1_A": 0,
+    "j2_A": 1,
+    "G_hit": 1,
+    "stratum": "disagree",
+    "stratum_weight": 13.833333333333334,
+    "blind_id": "AUDIT_038"
+  },
+  {
+    "arm": "financebench_lfm25_active_bm25",
+    "id": "financebench_id_00995",
+    "domain": "financebench",
+    "question": "What are the major products and services that AMD sells as of FY22?",
+    "gold_answer": "AMD sells server microprocessors (CPUs) and graphics processing units (GPUs), data processing units (DPUs), Field Programmable Gate Arrays (FPGAs), and Adaptive System-on-Chip (SoC) products for data centers; CPUs, accelerated processing units (APUs) that integrate CPUs and GPUs, and chipsets for desktop and notebook personal computers; discrete GPUs, and semi-custom SoC products and development services; and embedded CPUs, GPUs, APUs, FPGAs, and Adaptive SoC products.",
+    "gold_ids": [
+      "p4"
+    ],
+    "pred_answer": "As of FY22, AMD\u2019s major products and services include: \n- **High\u2011performance CPUs** (e.g., AMD EPYC\u2122 series, Ryzen\u2122, Athlon\u2122)\n- **Graphics Processing Units (GPUs)** \u2013 discrete Radeon\u2122 series, AMD Instinct\u2122 family, and visual\u2011cloud GPUs (Radeon\u202fPRO\u202fV)\n- **Data\u2011center solutions** \u2013 server CPUs, FPGAs, Adaptive SoCs, DPUs, Alveo\u2122 accelerator cards, and Instinct\u2122 GPUs\n- **Embedded solutions** \u2013 embedded CPUs, GPUs, APUs, FPGAs, and Adaptive SoCs\n- **Software and services** \u2013 development tools, compilers, drivers, licensing of IP portfolio, consulting and professional services, and custom silicon design (via Xilinx and Pensando acquisitions).",
+    "cited_ids": [
+      "p6",
+      "p7",
+      "p43"
+    ],
+    "j1_A": 1,
+    "j2_A": 0,
+    "G_hit": 0,
+    "stratum": "disagree",
+    "stratum_weight": 21.428571428571427,
+    "blind_id": "AUDIT_039"
+  },
+  {
+    "arm": "docfinqa_qwen35_active_bm25_rerank",
+    "id": "docfinqa_test_0071",
+    "domain": "docfinqa",
+    "question": "considering the years 2016-2018 , what is the average ending balance for valuation allowances for deferred income tax assets?",
+    "gold_answer": "338928",
+    "gold_ids": [
+      "ch132"
+    ],
+    "pred_answer": "The average ending balance for valuation allowances for deferred income tax assets for the years 2016-2018 is $338,928. The ending balances were: 2016: $383,221, 2017: $466,421, and 2018: $167,142. Average = ($383,221 + $466,421 + $167,142) / 3 = $338,928.",
+    "cited_ids": [
+      "ch133"
+    ],
+    "j1_A": 1,
+    "j2_A": 1,
+    "G_hit": 1,
+    "stratum": "agree_pos",
+    "stratum_weight": 33.888888888888886,
+    "blind_id": "AUDIT_040"
+  },
+  {
+    "arm": "financebench_qwen35_active_bgem3_hybrid_rerank",
+    "id": "financebench_id_04302",
+    "domain": "financebench",
+    "question": "We need to calculate a reasonable approximation (or exact number if possible) of a financial metric. Basing your judgment by information plainly provided in the statement of income, what is Nike's three year average of cost of goods sold as a % of revenue from FY2016 to FY2018? Answer in units of percents and round to one decimal place.",
+    "gold_answer": "55.1%",
+    "gold_ids": [
+      "p46"
+    ],
+    "pred_answer": "55.1%",
+    "cited_ids": [
+      "p46",
+      "p20"
+    ],
+    "j1_A": 1,
+    "j2_A": 1,
+    "G_hit": 0,
+    "stratum": "agree_pos",
+    "stratum_weight": 71.9090909090909,
+    "blind_id": "AUDIT_041"
+  },
+  {
+    "arm": "frames_qwen3_4b_generic_react",
+    "id": "frames_206",
+    "domain": "frames",
+    "question": "What are the combined ages of the Guildford 4 at the time of their trial, divided by the number of the Birmingham 6 who were originally from the capital of Northern Ireland? Round it and provide the answer in binary.",
+    "gold_answer": "10001",
+    "gold_ids": [
+      "Birmingham Six",
+      "Guildford Four and Maguire Seven",
+      "Northern Ireland"
+    ],
+    "pred_answer": "The combined ages of the Guildford 4 at trial were 21 + 21 + 25 + 17 = 84. The Birmingham 6 were all from Northern Ireland (Belfast is the capital), so 6 members. 84 / 6 = 14. Rounded binary: 1110.",
+    "cited_ids": [
+      "Guildford Four and Maguire Seven",
+      "Birmingham Six"
+    ],
+    "j1_A": 0,
+    "j2_A": 0,
+    "G_hit": 1,
+    "stratum": "agree_neg",
+    "stratum_weight": 45.2,
+    "blind_id": "AUDIT_042"
+  },
+  {
+    "arm": "docfinqa_qwen35_passive_tokmatched",
+    "id": "docfinqa_test_0370",
+    "domain": "docfinqa",
+    "question": "what is the net income margin in the q1 of 2014?",
+    "gold_answer": "5.6%",
+    "gold_ids": [
+      "ch214"
+    ],
+    "pred_answer": "5.65%",
+    "cited_ids": [
+      "ch214"
+    ],
+    "j1_A": 1,
+    "j2_A": 0,
+    "G_hit": 1,
+    "stratum": "disagree",
+    "stratum_weight": 7.833333333333333,
+    "blind_id": "AUDIT_043"
+  },
+  {
+    "arm": "docfinqa_qwen3_4b_active_bm25",
+    "id": "docfinqa_test_0127",
+    "domain": "docfinqa",
+    "question": "what were total distillates sales in millions for the three year period ? 365 346 345",
+    "gold_answer": "1056",
+    "gold_ids": [
+      "ch27"
+    ],
+    "pred_answer": "1.056 million barrels",
+    "cited_ids": [
+      "ch202"
+    ],
+    "j1_A": 0,
+    "j2_A": 1,
+    "G_hit": 1,
+    "stratum": "disagree",
+    "stratum_weight": 7.833333333333333,
+    "blind_id": "AUDIT_044"
+  },
+  {
+    "arm": "qasper_qwen35_passive_nothink",
+    "id": "1811.01183__47b7bc232af7bf93338bd3926345e23e9e80c0c1",
+    "domain": "qasper",
+    "question": "What is their binary classifier?",
+    "gold_answer": "Bernoulli Na\u00efve Bayes classifier",
+    "gold_ids": [
+      "p40"
+    ],
+    "pred_answer": "{\"answer\": \"Bernoulli Na\u00efve Bayes classifier\", \"citations\": ['p40']}",
+    "cited_ids": [
+      "p40"
+    ],
+    "j1_A": 1,
+    "j2_A": 1,
+    "G_hit": 1,
+    "stratum": "agree_pos",
+    "stratum_weight": 31.88888888888889,
+    "blind_id": "AUDIT_045"
+  },
+  {
+    "arm": "financebench_dory1_active_bm25",
+    "id": "financebench_id_01226",
+    "domain": "financebench",
+    "question": "What drove operating margin change as of FY2022 for 3M? If operating margin is not a useful metric for a company like this, then please state that and explain why.",
+    "gold_answer": "Operating Margin for 3M in FY2022 has decreased by 1.7% primarily due to: \n-Decrease in gross Margin\n-mostly one-off charges including Combat Arms Earplugs litigation, impairment related to exiting PFAS manufacturing, costs related to exiting Russia and divestiture-related restructuring\ncharges",
+    "gold_ids": [
+      "p27"
+    ],
+    "pred_answer": "For FY2022, 3M\u2019s GAAP total operating margin fell from 20.8% in FY2021 to 19.1% in FY2022 (operating income fell from $7,369M to $6,539M). The change was driven by: (1) demand\u2014declines in disposable respirator demand reduced operating margin by about 0.3 percentage points (EPS \u2212$0.29); (2) organic/pricing/spending\u2014net benefits from strong pricing, spending discipline and 2021 restructuring actions plus organic growth/productivity offsetting effects added about +1.3 pp to operating margin/EPS, but were offset by manufacturing headwinds from global supply-chain challenges, Russia/Ukraine geopolitical impacts and COVID-related challenges in China, a one-time Q2 2021 Brazilian Supreme Court benefit (~$91M pre-tax, ~$0.12/share after tax) and increased investments in growth, productivity and sustainability; (3) cost inflation\u2014continued year-over-year increases in raw material and logistics costs from geopolitical, logistics and disruptive events that imbalanced the global supply chain; and (4) special/non-recurring items\u2014net litigation costs (additional PFAS-related commitments at the Zwijndrecht, Belgium site; roughly a $1.2B pre-tax Combat Arms Earplugs charge in Q2 2022), PFAS manufa",
+    "cited_ids": [
+      "p21",
+      "p24",
+      "p27",
+      "p32"
+    ],
+    "j1_A": 0,
+    "j2_A": 0,
+    "G_hit": 1,
+    "stratum": "agree_neg",
+    "stratum_weight": 81.25,
+    "blind_id": "AUDIT_046"
+  },
+  {
+    "arm": "frames_qwen35_active_bm25",
+    "id": "frames_691",
+    "domain": "frames",
+    "question": "This blood pressure drug commonly used to treat gestational hypertension was patented the same year the first black student at the University of Mississippi was shot.",
+    "gold_answer": "Labetalol",
+    "gold_ids": [
+      "Gestational hypertension",
+      "James Meredith",
+      "Labetalol",
+      "University of Mississippi"
+    ],
+    "pred_answer": "Methyldopa (commercially known as Aldomet) is a blood pressure drug commonly used to treat gestational hypertension. It was patented in 1966, the same year James Meredith was shot at the University of Mississippi.",
+    "cited_ids": [
+      "Labetalol",
+      "James Meredith"
+    ],
+    "j1_A": 0,
+    "j2_A": 0,
+    "G_hit": 1,
+    "stratum": "agree_neg",
+    "stratum_weight": 45.2,
+    "blind_id": "AUDIT_047"
+  },
+  {
+    "arm": "financebench_qwen3_4b_active_bm25",
+    "id": "financebench_id_01865",
+    "domain": "financebench",
+    "question": "If we exclude the impact of M&A, which segment has dragged down 3M's overall growth in 2022?",
+    "gold_answer": "The consumer segment shrunk by 0.9% organically.",
+    "gold_ids": [
+      "p25"
+    ],
+    "pred_answer": "The Health Care segment dragged down 3M's overall growth in 2022 when excluding M&A impact.",
+    "cited_ids": [
+      "p21",
+      "p25"
+    ],
+    "j1_A": 0,
+    "j2_A": 0,
+    "G_hit": 0,
+    "stratum": "agree_neg",
+    "stratum_weight": 81.25,
+    "blind_id": "AUDIT_048"
+  },
+  {
+    "arm": "qasper_qwen35_active_bgem3_hybrid_rerank",
+    "id": "1906.04236__c2497552cf26671f6634b02814e63bb94ec7b273",
+    "domain": "qasper",
+    "question": "How many videos did they use?",
+    "gold_answer": "177",
+    "gold_ids": [
+      "p28"
+    ],
+    "pred_answer": "200 videos",
+    "cited_ids": [
+      "p17"
+    ],
+    "j1_A": 0,
+    "j2_A": 0,
+    "G_hit": 0,
+    "stratum": "agree_neg",
+    "stratum_weight": 35.5,
+    "blind_id": "AUDIT_049"
+  },
+  {
+    "arm": "contractnli_gemma4_generic_react",
+    "id": "cnli_11_nda-1",
+    "domain": "contractnli",
+    "question": "Does this contract entail or contradict the following hypothesis? Hypothesis: 'All Confidential Information shall be expressly identified by the Disclosing Party.'. Answer strictly Entailment or Contradiction and cite the exact supporting clause IDs.",
+    "gold_answer": "Contradiction",
+    "gold_ids": [
+      "c13"
+    ],
+    "pred_answer": "Contradiction",
+    "cited_ids": [
+      "c12"
+    ],
+    "j1_A": 1,
+    "j2_A": 1,
+    "G_hit": 0,
+    "stratum": "agree_pos",
+    "stratum_weight": 87.57142857142857,
+    "blind_id": "AUDIT_050"
+  },
+  {
+    "arm": "qasper_qwen35_passive_tokmatched",
+    "id": "1905.01347__5429add4f166a3a66bec2ba22232821d2cbafd62",
+    "domain": "qasper",
+    "question": "What is the most underrepresented person group in ILSVRC?",
+    "gold_answer": "people over the age of 60",
+    "gold_ids": [
+      "p13"
+    ],
+    "pred_answer": "individuals above the age of 60",
+    "cited_ids": [
+      "p0",
+      "p13"
+    ],
+    "j1_A": 1,
+    "j2_A": 1,
+    "G_hit": 1,
+    "stratum": "agree_pos",
+    "stratum_weight": 31.88888888888889,
+    "blind_id": "AUDIT_051"
+  },
+  {
+    "arm": "docfinqa_qwen35_passive_tokmatched",
+    "id": "docfinqa_test_0901",
+    "domain": "docfinqa",
+    "question": "what was the change in millions of average equity from 2009 to 2010?",
+    "gold_answer": "1224",
+    "gold_ids": [
+      "ch62"
+    ],
+    "pred_answer": "$1,224 million",
+    "cited_ids": [
+      "ch99"
+    ],
+    "j1_A": 1,
+    "j2_A": 1,
+    "G_hit": 0,
+    "stratum": "agree_pos",
+    "stratum_weight": 33.888888888888886,
+    "blind_id": "AUDIT_052"
+  },
+  {
+    "arm": "qasper_qwen35_passive_nothink",
+    "id": "1612.03762__ab37ae82e38f64d3fa95782f2c791488f26cd43f",
+    "domain": "qasper",
+    "question": "Do the authors offer a hypothesis as to why the system performs better on short descriptions than longer ones?",
+    "gold_answer": "No",
+    "gold_ids": [
+      "p115",
+      "p128"
+    ],
+    "pred_answer": "{\"answer\": \"Yes, the authors hypothesize that the system performs better on short descriptions because the stemming algorithm used is a 'light' stemmer that simply elides final vowels. This conservative approach is unsatisfactory for general text processing but is fruitful in their setting, as it helps maintain word recognition up to plurals and genres, whereas more refined stemmers might lose recognition up to noun or adjectival forms.\", \"citations\": ['p123', 'p115']}",
+    "cited_ids": [
+      "p123",
+      "p115"
+    ],
+    "j1_A": 0,
+    "j2_A": 0,
+    "G_hit": 1,
+    "stratum": "agree_neg",
+    "stratum_weight": 35.5,
+    "blind_id": "AUDIT_053"
+  },
+  {
+    "arm": "frames_gemma4_generic_react",
+    "id": "frames_434",
+    "domain": "frames",
+    "question": "Which one was longer and by how much? James Cameron's film Titanic (1997) or the actual sinking of the Titanic in 1912?",
+    "gold_answer": "James Cameron's film Titanic was longer than the actual sinking Titanic, with a running time of 195 minutes, 35 minutes longer than the actual sinking of the Titanic in 1912.",
+    "gold_ids": [
+      "Titanic",
+      "Titanic (1997 film)"
+    ],
+    "pred_answer": "I could not find the exact runtime of the film *Titanic* (1997) or the precise duration of the sinking of the RMS *Titanic* in 1912 in the provided search results. Therefore, I cannot determine which was longer or by how much.",
+    "cited_ids": [
+      "Titanic (1997 film)",
+      "Titanic"
+    ],
+    "j1_A": 0,
+    "j2_A": 0,
+    "G_hit": 1,
+    "stratum": "agree_neg",
+    "stratum_weight": 45.2,
+    "blind_id": "AUDIT_054"
+  },
+  {
+    "arm": "docfinqa_qwen35_passive_nothink",
+    "id": "docfinqa_test_0250",
+    "domain": "docfinqa",
+    "question": "what would the 2012 shares outstanding in millions have been without the acquisition of smith international?",
+    "gold_answer": "1152",
+    "gold_ids": [
+      "ch58"
+    ],
+    "pred_answer": "1,185",
+    "cited_ids": [
+      "ch58",
+      "ch30"
+    ],
+    "j1_A": 0,
+    "j2_A": 0,
+    "G_hit": 1,
+    "stratum": "agree_neg",
+    "stratum_weight": 58.6,
+    "blind_id": "AUDIT_055"
+  },
+  {
+    "arm": "financebench_gemma4_generic_react",
+    "id": "financebench_id_01244",
+    "domain": "financebench",
+    "question": "Has CVS Health paid dividends to common shareholders in Q2 of FY2022?",
+    "gold_answer": "Yes, CVS paid a $ 0.55 dividend per share every quarter in FY2022",
+    "gold_ids": [
+      "p68"
+    ],
+    "pred_answer": "Yes, CVS Health paid dividends every quarter in 2022. The quarterly cash dividend during 2022 was $0.55 per share.",
+    "cited_ids": [
+      "p68"
+    ],
+    "j1_A": 1,
+    "j2_A": 1,
+    "G_hit": 1,
+    "stratum": "agree_pos",
+    "stratum_weight": 71.9090909090909,
+    "blind_id": "AUDIT_056"
+  },
+  {
+    "arm": "contractnli_qwen35_active_bm25",
+    "id": "cnli_129_nda-7",
+    "domain": "contractnli",
+    "question": "Does this contract entail or contradict the following hypothesis? Hypothesis: 'Receiving Party may share some Confidential Information with some third-parties (including consultants, agents and professional advisors).'. Answer strictly Entailment or Contradiction and cite the exact supporting clause IDs.",
+    "gold_answer": "Entailment",
+    "gold_ids": [
+      "c28",
+      "c29",
+      "c30",
+      "c31"
+    ],
+    "pred_answer": "Contradiction",
+    "cited_ids": [
+      "c17",
+      "c24"
+    ],
+    "j1_A": 0,
+    "j2_A": 0,
+    "G_hit": 0,
+    "stratum": "agree_neg",
+    "stratum_weight": 17.125,
+    "blind_id": "AUDIT_057"
+  },
+  {
+    "arm": "docfinqa_dory1_active_bm25",
+    "id": "docfinqa_test_0574",
+    "domain": "docfinqa",
+    "question": "what is the growth rate for the ifs segment in 2016?",
+    "gold_answer": "18.7%",
+    "gold_ids": [
+      "ch7"
+    ],
+    "pred_answer": "The IFS segment\u2019s processing and services revenue grew from $3,846 million in 2015 to $4,566 million in 2016. The 2016 revenue growth rate is (4,566 \u2212 3,846) / 3,846 \u2248 0.1872, i.e. approximately 18.72%, or about 18.7%.",
+    "cited_ids": [
+      "ch172"
+    ],
+    "j1_A": 1,
+    "j2_A": 1,
+    "G_hit": 1,
+    "stratum": "agree_pos",
+    "stratum_weight": 33.888888888888886,
+    "blind_id": "AUDIT_058"
+  },
+  {
+    "arm": "docfinqa_qwen35_active_bm25",
+    "id": "docfinqa_test_0363",
+    "domain": "docfinqa",
+    "question": "for the vivo acquisition how many of the allowed towers were actually purchased under the final amended purchase agreement?",
+    "gold_answer": "94%",
+    "gold_ids": [
+      "ch172"
+    ],
+    "pred_answer": "1,692 towers were actually purchased under the final amended purchase agreement (800 on March 30, 2012; 700 on June 30, 2012; and 192 on August 31, 2012, out of 1,800 total allowed under the amended agreement)",
+    "cited_ids": [
+      "ch172"
+    ],
+    "j1_A": 0,
+    "j2_A": 0,
+    "G_hit": 1,
+    "stratum": "agree_neg",
+    "stratum_weight": 58.6,
+    "blind_id": "AUDIT_059"
+  },
+  {
+    "arm": "frames_qwen35_active_bgem3_hybrid_rerank",
+    "id": "frames_138",
+    "domain": "frames",
+    "question": "The manager of the Schenectady Blue Jays in 1953 also played Major League Baseball for which teams?",
+    "gold_answer": "Skeeter Newsome  - Philadelphia Athletics, Boston Red Sox, and Philadelphia Phillies",
+    "gold_ids": [
+      "Schenectady Blue Jays",
+      "Skeeter Newsome"
+    ],
+    "pred_answer": "Philadelphia Athletics, Boston Red Sox, and Philadelphia Phillies",
+    "cited_ids": [
+      "Skeeter Newsome",
+      "Schenectady Blue Jays"
+    ],
+    "j1_A": 0,
+    "j2_A": 1,
+    "G_hit": 1,
+    "stratum": "disagree",
+    "stratum_weight": 7.333333333333333,
+    "blind_id": "AUDIT_060"
+  },
+  {
+    "arm": "frames_qwen35_active_bgem3_hybrid_rerank",
+    "id": "frames_583",
+    "domain": "frames",
+    "question": "Who was the Prime Minister of Canada the first time that The Toronto Maple Leafs won The Stanley Cup?",
+    "gold_answer": "R. B. Bennett",
+    "gold_ids": [
+      "List of Stanley Cup champions",
+      "List of prime ministers of Canada"
+    ],
+    "pred_answer": "Robert Borden",
+    "cited_ids": [
+      "List of Stanley Cup champions",
+      "List of prime ministers of Canada"
+    ],
+    "j1_A": 0,
+    "j2_A": 0,
+    "G_hit": 1,
+    "stratum": "agree_neg",
+    "stratum_weight": 45.2,
+    "blind_id": "AUDIT_061"
+  },
+  {
+    "arm": "docfinqa_lfm25_active_bm25",
+    "id": "docfinqa_test_0379",
+    "domain": "docfinqa",
+    "question": "in 2004 what was the ratio of the snap-on incorporated to the peer group perfomance",
+    "gold_answer": "0.86",
+    "gold_ids": [
+      "ch34"
+    ],
+    "pred_answer": "The ratio of Snap\u2011On\u2019s 2004 performance to its peer group is not disclosed in the available documents.",
+    "cited_ids": [
+      "ch157",
+      "ch35"
+    ],
+    "j1_A": 0,
+    "j2_A": 0,
+    "G_hit": 0,
+    "stratum": "agree_neg",
+    "stratum_weight": 58.6,
+    "blind_id": "AUDIT_062"
+  },
+  {
+    "arm": "financebench_lfm25_active_bm25",
+    "id": "financebench_id_00702",
+    "domain": "financebench",
+    "question": "Were there any potential events that are not in Pfizer's standard business operations that substantially increased net income in 2019?",
+    "gold_answer": "Yes, the gain on completion of Consumer Healthcare JV Transaction",
+    "gold_ids": [
+      "p57"
+    ],
+    "pred_answer": "Yes, a non\u2011operational gain on the completion of the Consumer Healthcare JV transaction significantly boosted Pfizer\u2019s 2019 net income.",
+    "cited_ids": [
+      "p64",
+      "p73"
+    ],
+    "j1_A": 1,
+    "j2_A": 1,
+    "G_hit": 0,
+    "stratum": "agree_pos",
+    "stratum_weight": 71.9090909090909,
+    "blind_id": "AUDIT_063"
+  },
+  {
+    "arm": "qasper_qwen35_active_bgem3_hybrid_rerank",
+    "id": "1905.01347__5429add4f166a3a66bec2ba22232821d2cbafd62",
+    "domain": "qasper",
+    "question": "What is the most underrepresented person group in ILSVRC?",
+    "gold_answer": "people over the age of 60",
+    "gold_ids": [
+      "p13"
+    ],
+    "pred_answer": "People over the age of 60 (1.71%)",
+    "cited_ids": [
+      "p13"
+    ],
+    "j1_A": 1,
+    "j2_A": 1,
+    "G_hit": 1,
+    "stratum": "agree_pos",
+    "stratum_weight": 31.88888888888889,
+    "blind_id": "AUDIT_064"
+  },
+  {
+    "arm": "financebench_lfm25_active_bm25",
+    "id": "financebench_id_10285",
+    "domain": "financebench",
+    "question": "We need to calculate a financial metric by using information only provided within the balance sheet. Please answer the following question: what is Boeing's year end FY2018 net property, plant, and equipment (in USD millions)?",
+    "gold_answer": "$12645.00",
+    "gold_ids": [
+      "p52"
+    ],
+    "pred_answer": "$12,672 million",
+    "cited_ids": [
+      "p71"
+    ],
+    "j1_A": 1,
+    "j2_A": 0,
+    "G_hit": 0,
+    "stratum": "disagree",
+    "stratum_weight": 21.428571428571427,
+    "blind_id": "AUDIT_065"
+  },
+  {
+    "arm": "financebench_gemma4_active_bm25_rerank",
+    "id": "financebench_id_00499",
+    "domain": "financebench",
+    "question": "Is 3M a capital-intensive business based on FY2022 data?",
+    "gold_answer": "No, the company is managing its CAPEX and Fixed Assets pretty efficiently, which is evident from below key metrics:\nCAPEX/Revenue Ratio: 5.1%\nFixed assets/Total Assets: 20%\nReturn on Assets= 12.4%",
+    "gold_ids": [
+      "p48",
+      "p50",
+      "p52"
+    ],
+    "pred_answer": "Based on the FY2022 data provided in the filing, 3M appears to be highly capital-intensive. The Capital Spending in 2022 was \\$95,000 million, while the Net Property, Plant and Equipment as of December 31, 2022, was \\$9,429 million. This results in a Capital Spending to Net PP&E ratio of approximately 1007.53%. This high ratio suggests significant investment in fixed assets relative to the existing asset base.",
+    "cited_ids": [
+      "p34"
+    ],
+    "j1_A": 0,
+    "j2_A": 0,
+    "G_hit": 0,
+    "stratum": "agree_neg",
+    "stratum_weight": 81.25,
+    "blind_id": "AUDIT_066"
+  },
+  {
+    "arm": "docfinqa_qwen35_passive_nothink",
+    "id": "docfinqa_test_0228",
+    "domain": "docfinqa",
+    "question": "what percentage of scheduled maturities of total debt at december 31 , 2001 are due in 2002?",
+    "gold_answer": "12%",
+    "gold_ids": [
+      "ch71",
+      "ch148",
+      "ch147"
+    ],
+    "pred_answer": "1.8%",
+    "cited_ids": [
+      "ch146"
+    ],
+    "j1_A": 0,
+    "j2_A": 0,
+    "G_hit": 0,
+    "stratum": "agree_neg",
+    "stratum_weight": 58.6,
+    "blind_id": "AUDIT_067"
+  },
+  {
+    "arm": "frames_dory2_k2_generic_react",
+    "id": "frames_789",
+    "domain": "frames",
+    "question": "The creator of the animated series Family Guy was supposed to be on one of the planes that was involved in the 9/11 attacks but he arrived too late to board. Altogether, how many letters are in the name of the city from which his missed fight departed that day?",
+    "gold_answer": "6 (Boston)",
+    "gold_ids": [
+      "American Airlines Flight 11",
+      "Family Guy",
+      "Seth MacFarlane"
+    ],
+    "pred_answer": "6",
+    "cited_ids": [
+      "American Airlines Flight 11"
+    ],
+    "j1_A": 0,
+    "j2_A": 1,
+    "G_hit": 1,
+    "stratum": "disagree",
+    "stratum_weight": 7.333333333333333,
+    "blind_id": "AUDIT_068"
+  },
+  {
+    "arm": "docfinqa_gemma4_active_bm25",
+    "id": "docfinqa_test_0044",
+    "domain": "docfinqa",
+    "question": "what are the nuclear realized price changes as a percentage of the decrease in net revenue from 2011 to 2012?",
+    "gold_answer": "102%",
+    "gold_ids": [
+      "ch22"
+    ],
+    "pred_answer": "The nuclear realized price decreased by approximately 8.11% from 2011 to 2012. The net revenue decreased by approximately 7.23% from 2011 to 2012. Therefore, the nuclear realized price change as a percentage of the decrease in net revenue is calculated as:\n\n(Nuclear Price Change Percentage) / (Net Revenue Decrease Percentage) * 100\n\n(-8.112552530604782) / (7.231626312406257) * 100 $\\approx$ -112.11%",
+    "cited_ids": [
+      "ch15",
+      "ch496"
+    ],
+    "j1_A": 0,
+    "j2_A": 0,
+    "G_hit": 0,
+    "stratum": "agree_neg",
+    "stratum_weight": 58.6,
+    "blind_id": "AUDIT_069"
+  },
+  {
+    "arm": "financebench_lfm25_active_bm25",
+    "id": "financebench_id_00585",
+    "domain": "financebench",
+    "question": "How does Boeing's effective tax rate in FY2022 compare to FY2021?",
+    "gold_answer": "Effective tax rate in FY2022 was 0.62%, compared to  -14.76% in FY2021.",
+    "gold_ids": [
+      "p55"
+    ],
+    "pred_answer": "Boeing's effective tax rate in FY2022 was 0.6%, down from 14.8% in FY2021, representing a 14.2 percentage point (approximately 9.6%) decrease.",
+    "cited_ids": [
+      "p24"
+    ],
+    "j1_A": 0,
+    "j2_A": 0,
+    "G_hit": 0,
+    "stratum": "agree_neg",
+    "stratum_weight": 81.25,
+    "blind_id": "AUDIT_070"
+  },
+  {
+    "arm": "contractnli_qwen3_4b_generic_react",
+    "id": "cnli_565_nda-4",
+    "domain": "contractnli",
+    "question": "Does this contract entail or contradict the following hypothesis? Hypothesis: 'Receiving Party shall not use any Confidential Information for any purpose other than the purposes stated in Agreement.'. Answer strictly Entailment or Contradiction and cite the exact supporting clause IDs.",
+    "gold_answer": "Contradiction",
+    "gold_ids": [
+      "c70"
+    ],
+    "pred_answer": "Entailment",
+    "cited_ids": [
+      "c29",
+      "c6"
+    ],
+    "j1_A": 0,
+    "j2_A": 0,
+    "G_hit": 0,
+    "stratum": "agree_neg",
+    "stratum_weight": 17.125,
+    "blind_id": "AUDIT_071"
+  },
+  {
+    "arm": "frames_qwen35_passive_nothink",
+    "id": "frames_421",
+    "domain": "frames",
+    "question": "There was a popular movie that came out in 2016 starring Emma Stone and Ryan Gosling, tell me where the director of this movie was born.",
+    "gold_answer": "Providence, Rhode Island",
+    "gold_ids": [
+      "Damien Chazelle",
+      "Emma Stone",
+      "La La Land",
+      "Ryan Gosling"
+    ],
+    "pred_answer": "Providence, Rhode Island",
+    "cited_ids": [
+      "Damien Chazelle"
+    ],
+    "j1_A": 1,
+    "j2_A": 1,
+    "G_hit": 1,
+    "stratum": "agree_pos",
+    "stratum_weight": 47.55555555555556,
+    "blind_id": "AUDIT_072"
+  },
+  {
+    "arm": "qasper_qwen35_passive_tokmatched",
+    "id": "1906.08871__a77d38427639d54461ae308f3045434f81e497d0",
+    "domain": "qasper",
+    "question": "what eeg features were used?",
+    "gold_answer": "We extracted five statistical features for EEG, namely root mean square, zero crossing rate,moving window average,kurtosis and power spectral entropy BIBREF0; So in total we extracted 31(channels) X 5 or 155 features for EEG signals.The EEG features were extracted at a sampling frequency of 100Hz for each EEG channel; We extracted Mel-frequency cepstrum (MFCC) as features for speech signal. We first extracted MFCC 13 features and then computed first and second order differentials (delta and delta-delta) thus having total MFCC 39 features.",
+    "gold_ids": [
+      "p23",
+      "p24",
+      "p25"
+    ],
+    "pred_answer": "root mean square, zero crossing rate, moving window average, kurtosis and power spectral entropy",
+    "cited_ids": [
+      "p23"
+    ],
+    "j1_A": 0,
+    "j2_A": 1,
+    "G_hit": 1,
+    "stratum": "disagree",
+    "stratum_weight": 13.833333333333334,
+    "blind_id": "AUDIT_073"
+  },
+  {
+    "arm": "frames_gemma4_generic_react",
+    "id": "frames_144",
+    "domain": "frames",
+    "question": "What lake in Isreal supports a population of the state bird of the Indian state Haryana?",
+    "gold_answer": "The Sea of Galilee",
+    "gold_ids": [
+      "Black francolin",
+      "Sea of Galilee"
+    ],
+    "pred_answer": "The Black francolin is the state bird of Haryana, and the Sea of Galilee supports populations of black francolins.",
+    "cited_ids": [
+      "Black francolin",
+      "Sea of Galilee"
+    ],
+    "j1_A": 0,
+    "j2_A": 1,
+    "G_hit": 1,
+    "stratum": "disagree",
+    "stratum_weight": 7.333333333333333,
+    "blind_id": "AUDIT_074"
+  },
+  {
+    "arm": "docfinqa_gemma4_active_bm25",
+    "id": "docfinqa_test_0574",
+    "domain": "docfinqa",
+    "question": "what is the growth rate for the ifs segment in 2016?",
+    "gold_answer": "18.7%",
+    "gold_ids": [
+      "ch7"
+    ],
+    "pred_answer": "The growth rate for the IFS segment in 2016 was 18.72%. This was calculated using the IFS segment revenues of $4,566 million in 2016 and $3,846 million in 2015.",
+    "cited_ids": [
+      "ch7"
+    ],
+    "j1_A": 1,
+    "j2_A": 1,
+    "G_hit": 1,
+    "stratum": "agree_pos",
+    "stratum_weight": 33.888888888888886,
+    "blind_id": "AUDIT_075"
+  },
+  {
+    "arm": "frames_gemma4_generic_react",
+    "id": "frames_368",
+    "domain": "frames",
+    "question": "Renowned Abstract Expressionist painter Clyfford Still graduated from college in 1933. As of August 1, 2024, what other alumnus from that university was nominated for a Pulitzer Prize?",
+    "gold_answer": "Don Magnuson",
+    "gold_ids": [
+      "Clyfford Still",
+      "Don Magnuson",
+      "Spokane University"
+    ],
+    "pred_answer": "Don Magnuson, who attended Spokane University from 1926 to 1928, was nominated for a Pulitzer Prize for Local Reporting in 1949.",
+    "cited_ids": [
+      "Spokane University",
+      "Don Magnuson"
+    ],
+    "j1_A": 0,
+    "j2_A": 0,
+    "G_hit": 1,
+    "stratum": "agree_neg",
+    "stratum_weight": 45.2,
+    "blind_id": "AUDIT_076"
+  },
+  {
+    "arm": "frames_gemma4_active_qwen3_rerank",
+    "id": "frames_123",
+    "domain": "frames",
+    "question": "What is the birthplace and hometown of the winning goal scorer of the 2010 Vancouver Olympics, Men's Ice Hockey event?",
+    "gold_answer": "Halifax",
+    "gold_ids": [
+      "Ice hockey at the 2010 Winter Olympics \u2013 Men's tournament",
+      "Sidney Crosby"
+    ],
+    "pred_answer": "The winning goal scorer of the 2010 Vancouver Olympics Men's Ice Hockey event was Sidney Crosby. He was born in Halifax, Nova Scotia, and grew up in nearby Cole Harbour.",
+    "cited_ids": [],
+    "j1_A": 1,
+    "j2_A": 1,
+    "G_hit": 0,
+    "stratum": "agree_pos",
+    "stratum_weight": 47.55555555555556,
+    "blind_id": "AUDIT_077"
+  },
+  {
+    "arm": "docfinqa_qwen35_active_bm25",
+    "id": "docfinqa_test_0618",
+    "domain": "docfinqa",
+    "question": "was was the total amount spent on stock repurchases in the fourth quarter?",
+    "gold_answer": "45984064",
+    "gold_ids": [
+      "ch99",
+      "ch98",
+      "ch220"
+    ],
+    "pred_answer": "The total amount spent on stock repurchases in the fourth quarter was $45,983,910.68 (approximately $45.98 million). This was calculated from: October 2012: 27,524 shares \u00d7 $72.62 = $1,998,792.88; November 2012: 489,390 shares \u00d7 $74.22 = $36,322,525.80; December 2012: 102,400 shares \u00d7 $74.83 = $7,662,592.00.",
+    "cited_ids": [
+      "ch55"
+    ],
+    "j1_A": 1,
+    "j2_A": 1,
+    "G_hit": 0,
+    "stratum": "agree_pos",
+    "stratum_weight": 33.888888888888886,
+    "blind_id": "AUDIT_078"
+  },
+  {
+    "arm": "frames_gemma4_active_qwen3_rerank",
+    "id": "frames_51",
+    "domain": "frames",
+    "question": "What state is the home of the losing team of the World Series three years before \"Old Shufflefoot\" managed his team to victory?",
+    "gold_answer": "Illinois",
+    "gold_ids": [
+      "Chicago",
+      "List of World Series champions",
+      "Lou Boudreau"
+    ],
+    "pred_answer": "The home state of the losing team of the World Series three years before \"Old Shufflefoot\" (Louis Boudreau) managed his team to victory (1948) was Illinois.",
+    "cited_ids": [
+      "Lou Boudreau"
+    ],
+    "j1_A": 1,
+    "j2_A": 1,
+    "G_hit": 1,
+    "stratum": "agree_pos",
+    "stratum_weight": 47.55555555555556,
+    "blind_id": "AUDIT_079"
+  },
+  {
+    "arm": "docfinqa_qwen35_passive_nothink",
+    "id": "docfinqa_test_0432",
+    "domain": "docfinqa",
+    "question": "what is the percentage effect of the hedges on the anticipated increase in the 2014 increase in fuel expenses",
+    "gold_answer": "19.5%",
+    "gold_ids": [
+      "ch39"
+    ],
+    "pred_answer": "19%",
+    "cited_ids": [
+      "ch188",
+      "ch192"
+    ],
+    "j1_A": 1,
+    "j2_A": 0,
+    "G_hit": 0,
+    "stratum": "disagree",
+    "stratum_weight": 7.833333333333333,
+    "blind_id": "AUDIT_080"
+  },
+  {
+    "arm": "financebench_qwen35_active_bm25",
+    "id": "financebench_id_04660",
+    "domain": "financebench",
+    "question": "Considering the data in the balance sheet, what is Block's (formerly known as Square) FY2016 working capital ratio? Define working capital ratio as total current assets divided by total current liabilities. Round your answer to two decimal places.",
+    "gold_answer": "1.73",
+    "gold_ids": [
+      "p68"
+    ],
+    "pred_answer": "1.73",
+    "cited_ids": [
+      "p68"
+    ],
+    "j1_A": 1,
+    "j2_A": 1,
+    "G_hit": 1,
+    "stratum": "agree_pos",
+    "stratum_weight": 71.9090909090909,
+    "blind_id": "AUDIT_081"
+  },
+  {
+    "arm": "docfinqa_qwen35_passive_tokmatched",
+    "id": "docfinqa_test_0073",
+    "domain": "docfinqa",
+    "question": "what is the percentage change in inventory balance in 2014?",
+    "gold_answer": "-9.7%",
+    "gold_ids": [
+      "ch147"
+    ],
+    "pred_answer": "The provided excerpts do not contain inventory balance data for 2014.",
+    "cited_ids": [
+      "ch148"
+    ],
+    "j1_A": 0,
+    "j2_A": 0,
+    "G_hit": 1,
+    "stratum": "agree_neg",
+    "stratum_weight": 58.6,
+    "blind_id": "AUDIT_082"
+  },
+  {
+    "arm": "docfinqa_dory1_active_bm25",
+    "id": "docfinqa_test_0250",
+    "domain": "docfinqa",
+    "question": "what would the 2012 shares outstanding in millions have been without the acquisition of smith international?",
+    "gold_answer": "1152",
+    "gold_ids": [
+      "ch58"
+    ],
+    "pred_answer": "1,152 million shares",
+    "cited_ids": [
+      "ch58",
+      "ch57"
+    ],
+    "j1_A": 1,
+    "j2_A": 1,
+    "G_hit": 1,
+    "stratum": "agree_pos",
+    "stratum_weight": 33.888888888888886,
+    "blind_id": "AUDIT_083"
+  },
+  {
+    "arm": "qasper_qwen35_active_bm25",
+    "id": "1905.07894__870358f28a520cb4f01e7f5f780d599dfec510b4",
+    "domain": "qasper",
+    "question": "Do they attain state-of-the-art performance?",
+    "gold_answer": "No",
+    "gold_ids": [
+      "p32"
+    ],
+    "pred_answer": "The paper demonstrates improved performance over their baselines and fusion strategies (Late Fusion achieves 93.26 measure, outperforming Early and Hybrid Fusion), but does not explicitly claim state-of-the-art performance in the evidence reviewed.",
+    "cited_ids": [
+      "p24",
+      "p25",
+      "p27",
+      "p28"
+    ],
+    "j1_A": 1,
+    "j2_A": 1,
+    "G_hit": 0,
+    "stratum": "agree_pos",
+    "stratum_weight": 31.88888888888889,
+    "blind_id": "AUDIT_084"
+  },
+  {
+    "arm": "qasper_dory2_k2_generic_react",
+    "id": "1603.08868__cb7a00233502c4b7801d34bc95d6d22d79776ae8",
+    "domain": "qasper",
+    "question": "what dataset did they use?",
+    "gold_answer": "subset of COCTAILL",
+    "gold_ids": [
+      "p7"
+    ],
+    "pred_answer": "They primarily used a subset of COCTAILL, a corpus of course books covering five CEFR levels (A1\u2013C1). For sentence-level experiments they also tested on an independent dataset called SenRead, and for external validity they used a subset of L\u00e4SBarT.",
+    "cited_ids": [
+      "p7",
+      "p30",
+      "p23"
+    ],
+    "j1_A": 0,
+    "j2_A": 0,
+    "G_hit": 1,
+    "stratum": "agree_neg",
+    "stratum_weight": 35.5,
+    "blind_id": "AUDIT_085"
+  },
+  {
+    "arm": "financebench_lfm25_active_bm25",
+    "id": "financebench_id_00606",
+    "domain": "financebench",
+    "question": "Did Ulta Beauty's wages expense as a percent of net sales increase or decrease in FY2023?",
+    "gold_answer": "Wages expense as a percent of net sales increased in FY2023. The answer here assumes FY2023 refers to the 12 months ended on January 28, 2023 (although the company refers to this period as its fiscal 2022.",
+    "gold_ids": [
+      "p2"
+    ],
+    "pred_answer": "The wages expense as a percent of net sales decreased in FY2023.",
+    "cited_ids": [
+      "p6"
+    ],
+    "j1_A": 0,
+    "j2_A": 0,
+    "G_hit": 0,
+    "stratum": "agree_neg",
+    "stratum_weight": 81.25,
+    "blind_id": "AUDIT_086"
+  },
+  {
+    "arm": "financebench_qwen35_active_bm25",
+    "id": "financebench_id_00720",
+    "domain": "financebench",
+    "question": "What drove gross margin change as of the FY2022 for American Express? If gross margin is not a useful metric for a company like this, then please state that and explain why.",
+    "gold_answer": "Performance is not measured through gross margin",
+    "gold_ids": [
+      "p96"
+    ],
+    "pred_answer": "Gross margin is NOT a useful metric for American Express. This is because American Express operates on a fee-based business model rather than a traditional retail or manufacturing model. They do not have a clear \"cost of goods sold\" (COGS) - they don't manufacture products or sell inventory. Instead, their revenue comes from fees (card fees, service fees, interest income) and their costs are primarily operating expenses (salaries, marketing, technology, etc.).\n\nFor American Express, the appropriate metric is **pretax margin** (or spread), which measures pretax income as a percentage of total revenues net of interest expense.\n\n**FY2022 Margin Change Analysis:**\n- Pretax margin declined from 25.2% (2021) to 18.1% (2022)\n- Revenue increased 24.7% (from $42.38B to $52.86B)\n- Expenses increased 24.1% (from $33.11B to $41.10B)\n- Pretax income decreased 10.3% (from $10.69B to $9.59B)\n\n**What drove the margin deterioration:**\nThe primary drivers were significant expense growth across categories:\n- Card Member rewards: +74% ($8.04B \u2192 $14.00B)\n- Card Member services: +31% ($3.76B \u2192 $4.94B)\n- Business development: +49% ($1.99B \u2192 $2.96B)\n- Salaries and employee benefits: +27% ($5.72B \u2192 $7.25B)",
+    "cited_ids": [
+      "p44",
+      "p96",
+      "p54",
+      "p57"
+    ],
+    "j1_A": 1,
+    "j2_A": 1,
+    "G_hit": 1,
+    "stratum": "agree_pos",
+    "stratum_weight": 71.9090909090909,
+    "blind_id": "AUDIT_087"
+  },
+  {
+    "arm": "frames_gemma4_active_bm25_rerank",
+    "id": "frames_51",
+    "domain": "frames",
+    "question": "What state is the home of the losing team of the World Series three years before \"Old Shufflefoot\" managed his team to victory?",
+    "gold_answer": "Illinois",
+    "gold_ids": [
+      "Chicago",
+      "List of World Series champions",
+      "Lou Boudreau"
+    ],
+    "pred_answer": "The provided search results do not contain the necessary information to determine the state of the home of the losing team of the World Series three years before \"Old Shufflefoot\" managed his team to victory.",
+    "cited_ids": [
+      "Lou Boudreau"
+    ],
+    "j1_A": 0,
+    "j2_A": 0,
+    "G_hit": 1,
+    "stratum": "agree_neg",
+    "stratum_weight": 45.2,
+    "blind_id": "AUDIT_088"
+  },
+  {
+    "arm": "financebench_qwen35_active_bm25_rerank",
+    "id": "financebench_id_00206",
+    "domain": "financebench",
+    "question": "Are JPM's gross margins historically consistent (not fluctuating more than roughly 2% each year)? If gross margins are not a relevant metric for a company like this, then please state that and explain why.",
+    "gold_answer": "Since JPM is a financial institution, gross margin is not a relevant metric.",
+    "gold_ids": [
+      "p3"
+    ],
+    "pred_answer": "Gross margin is NOT a relevant metric for JPMorgan Chase. JPMorgan is a financial services company (bank/holding company), not a traditional goods-producing company. The concept of \"gross margin\" (revenue minus cost of goods sold) does not apply in the traditional sense because:\n\n1. JPMorgan's revenue comes from two distinct sources: net interest income and noninterest revenue, with no single \"cost of goods sold\" category\n2. Financial institutions have unique cost structures including interest expense, provision for credit losses, and operating expenses that don't map to traditional gross margin calculations\n3. Banking performance is better analyzed using metrics like pre-provision profit margin, net interest margin, or return on assets\n\nEven using banking-specific proxies:\n- Pre-provision profit margin fluctuated by 3.08 percentage points (2020-2021) and 0.52 pp (2021-2022)\n- Income before tax margin fluctuated by 19.10 pp (2020-2021) and 13.09 pp (2021-2022)\n- Net interest income margin fluctuated by 2.49 pp (2020-2021) and 8.83 pp (2021-2022)\n\nThese fluctuations exceed the 2% threshold mentioned in the question, but more importantly, gross margin is fundamentally not an appropri",
+    "cited_ids": [
+      "p46",
+      "p161"
+    ],
+    "j1_A": 1,
+    "j2_A": 1,
+    "G_hit": 0,
+    "stratum": "agree_pos",
+    "stratum_weight": 71.9090909090909,
+    "blind_id": "AUDIT_089"
+  },
+  {
+    "arm": "frames_qwen35_active_qwen3_rerank",
+    "id": "frames_459",
+    "domain": "frames",
+    "question": "David Fincher has two movies in the 90's that have numbers in the title. What is the number in the title of David Fincher's later-released movie multiplied by the ratio of the sum of all of the molars in an aardvark over the number of adult teeth in a dog?",
+    "gold_answer": "13/3 or 4.333... (infinitely repeating decimal)",
+    "gold_ids": [
+      "Aardvark",
+      "David Fincher",
+      "Puppy teething"
+    ],
+    "pred_answer": "David Fincher's two 90s movies with numbers in the title are Alien 3 (1992) and Seven (1995). The later-released movie is Seven (1995), which has the number 7. Aardvarks have 0 molars (they have tubular teeth, not true molars). Adult dogs have 42 permanent teeth. The ratio is 0/42 = 0. The answer is 7 \u00d7 0 = 0.",
+    "cited_ids": [
+      "David Fincher",
+      "Aardvark"
+    ],
+    "j1_A": 0,
+    "j2_A": 0,
+    "G_hit": 1,
+    "stratum": "agree_neg",
+    "stratum_weight": 45.2,
+    "blind_id": "AUDIT_090"
+  },
+  {
+    "arm": "docfinqa_qwen35_active_bm25",
+    "id": "docfinqa_test_0754",
+    "domain": "docfinqa",
+    "question": "what was the average amortization expense between 2015 and 2017",
+    "gold_answer": "81.6",
+    "gold_ids": [
+      "ch69"
+    ],
+    "pred_answer": "The average amortization expense between 2015 and 2017 was $81.67 million. This is calculated from the amortization expense for other intangible assets: $93 million in 2015, $77 million in 2016, and $75 million in 2017, giving an average of (93 + 77 + 75) / 3 = $81.67 million.",
+    "cited_ids": [
+      "ch196"
+    ],
+    "j1_A": 1,
+    "j2_A": 1,
+    "G_hit": 1,
+    "stratum": "agree_pos",
+    "stratum_weight": 33.888888888888886,
+    "blind_id": "AUDIT_091"
+  },
+  {
+    "arm": "financebench_dory1_active_bm25",
+    "id": "financebench_id_00606",
+    "domain": "financebench",
+    "question": "Did Ulta Beauty's wages expense as a percent of net sales increase or decrease in FY2023?",
+    "gold_answer": "Wages expense as a percent of net sales increased in FY2023. The answer here assumes FY2023 refers to the 12 months ended on January 28, 2023 (although the company refers to this period as its fiscal 2022.",
+    "gold_ids": [
+      "p2"
+    ],
+    "pred_answer": "Increased",
+    "cited_ids": [
+      "p2",
+      "p6"
+    ],
+    "j1_A": 1,
+    "j2_A": 1,
+    "G_hit": 1,
+    "stratum": "agree_pos",
+    "stratum_weight": 71.9090909090909,
+    "blind_id": "AUDIT_092"
+  },
+  {
+    "arm": "contractnli_qwen35_active_bgem3_hybrid_rerank",
+    "id": "cnli_357_nda-17",
+    "domain": "contractnli",
+    "question": "Does this contract entail or contradict the following hypothesis? Hypothesis: 'Receiving Party may create a copy of some Confidential Information in some circumstances.'. Answer strictly Entailment or Contradiction and cite the exact supporting clause IDs.",
+    "gold_answer": "Contradiction",
+    "gold_ids": [
+      "c14"
+    ],
+    "pred_answer": "Entailment",
+    "cited_ids": [
+      "c14"
+    ],
+    "j1_A": 0,
+    "j2_A": 0,
+    "G_hit": 1,
+    "stratum": "agree_neg",
+    "stratum_weight": 17.125,
+    "blind_id": "AUDIT_093"
+  },
+  {
+    "arm": "contractnli_qwen35_passive_tokmatched",
+    "id": "cnli_387_nda-15",
+    "domain": "contractnli",
+    "question": "Does this contract entail or contradict the following hypothesis? Hypothesis: 'Agreement shall not grant Receiving Party any right to Confidential Information.'. Answer strictly Entailment or Contradiction and cite the exact supporting clause IDs.",
+    "gold_answer": "Entailment",
+    "gold_ids": [
+      "c47",
+      "c50"
+    ],
+    "pred_answer": "Entailment",
+    "cited_ids": [
+      "c50"
+    ],
+    "j1_A": 1,
+    "j2_A": 1,
+    "G_hit": 1,
+    "stratum": "agree_pos",
+    "stratum_weight": 87.57142857142857,
+    "blind_id": "AUDIT_094"
+  },
+  {
+    "arm": "qasper_qwen35_active_qwen3_rerank",
+    "id": "1603.01547__70512cc9dcd45157e40c8d1f85e82d21ade7645b",
+    "domain": "qasper",
+    "question": "What datasets is the model evaluated on?",
+    "gold_answer": "CNN; Daily Mail; CBT CN and NE",
+    "gold_ids": [
+      "p11",
+      "p53"
+    ],
+    "pred_answer": "The model is evaluated on three datasets: CNN, Daily Mail, and CBT (Children's Book Test).",
+    "cited_ids": [
+      "p39",
+      "p54",
+      "p16"
+    ],
+    "j1_A": 0,
+    "j2_A": 1,
+    "G_hit": 0,
+    "stratum": "disagree",
+    "stratum_weight": 13.833333333333334,
+    "blind_id": "AUDIT_095"
+  },
+  {
+    "arm": "qasper_qwen35_passive_nothink",
+    "id": "1805.06648__8ba582939823faae6822a27448ea011ab6b90ed7",
+    "domain": "qasper",
+    "question": "How are global structures considered?",
+    "gold_answer": "global structure in the learned embeddings is related to a linearity in the training objective",
+    "gold_ids": [
+      "p20"
+    ],
+    "pred_answer": "Global structures are considered as dependencies between distant regions of the input space that support extrapolation to unseen data, contrasting with models that only maximize local fit to training data.",
+    "cited_ids": [
+      "p9",
+      "p0",
+      "p26"
+    ],
+    "j1_A": 0,
+    "j2_A": 0,
+    "G_hit": 0,
+    "stratum": "agree_neg",
+    "stratum_weight": 35.5,
+    "blind_id": "AUDIT_096"
+  },
+  {
+    "arm": "financebench_qwen3_4b_active_bm25",
+    "id": "financebench_id_00799",
+    "domain": "financebench",
+    "question": "Has AMCOR's quick ratio improved or declined between FY2023 and FY2022? If the quick ratio is not something that a financial analyst would ask about a company like this, then state that and explain why.",
+    "gold_answer": "The quick ratio has slightly improved from 0.67 times to 0.69 times between FY 2023 and FY 2022.(3.4% jump)",
+    "gold_ids": [
+      "p52"
+    ],
+    "pred_answer": "The quick ratio cannot be determined from the provided filing due to lack of specific component data (cash, short-term investments, net receivables). Additionally, a financial analyst would likely not focus on the quick ratio for AMCOR, as its operations involve significant inventory, making the current ratio a more relevant liquidity metric.",
+    "cited_ids": [
+      "p107",
+      "p52",
+      "p38"
+    ],
+    "j1_A": 1,
+    "j2_A": 0,
+    "G_hit": 0,
+    "stratum": "disagree",
+    "stratum_weight": 21.428571428571427,
+    "blind_id": "AUDIT_097"
+  },
+  {
+    "arm": "qasper_qwen35_generic_react",
+    "id": "1911.04474__cb4086ad022197da79f28dc609d0de90108c4543",
+    "domain": "qasper",
+    "question": "Do they outperform current NER state-of-the-art models?",
+    "gold_answer": "No",
+    "gold_ids": [
+      "p10",
+      "p51",
+      "p52",
+      "p53",
+      "p54",
+      "p55",
+      "p56",
+      "p57",
+      "p60",
+      "p61"
+    ],
+    "pred_answer": "TENER achieves state-of-the-art performance in some NER datasets, but with important caveats. According to the paper, TENER outperforms previous models in six NER datasets under the same pre-trained embeddings and external knowledge. Specifically, it achieves state-of-the-art performance in two English NER datasets when only using Glove 100d embedding and CNN character embedding (without pre-trained language models or designed features). The paper also notes that TENER outperforms BiLSTM-based models and vanilla Transformer models. However, the SOTA claim is qualified - it achieves state-of-the-art among models without considering pre-trained language models or designed features.",
+    "cited_ids": [
+      "p10",
+      "p62",
+      "p67"
+    ],
+    "j1_A": 0,
+    "j2_A": 0,
+    "G_hit": 1,
+    "stratum": "agree_neg",
+    "stratum_weight": 35.5,
+    "blind_id": "AUDIT_098"
+  },
+  {
+    "arm": "frames_qwen3_4b_generic_react",
+    "id": "frames_155",
+    "domain": "frames",
+    "question": "As of August 1 2024, what books has the author of the Harry Potter series written under an alias?",
+    "gold_answer": "The Cuckoo's Calling, The Silkworm, Career of Evil, Lethal White, Troubled Blood, The Ink Black Heart, The Running Grave",
+    "gold_ids": [
+      "Harry Potter",
+      "J. K. Rowling"
+    ],
+    "pred_answer": "As of August 1, 2024, J.K. Rowling has written the Cormoran Strike crime fiction series under her pen name 'Robert Galbraith.'",
+    "cited_ids": [
+      "J. K. Rowling"
+    ],
+    "j1_A": 0,
+    "j2_A": 1,
+    "G_hit": 0,
+    "stratum": "disagree",
+    "stratum_weight": 7.333333333333333,
+    "blind_id": "AUDIT_099"
+  },
+  {
+    "arm": "contractnli_qwen35_active_bm25",
+    "id": "cnli_36_nda-2",
+    "domain": "contractnli",
+    "question": "Does this contract entail or contradict the following hypothesis? Hypothesis: 'Confidential Information shall only include technical information.'. Answer strictly Entailment or Contradiction and cite the exact supporting clause IDs.",
+    "gold_answer": "Contradiction",
+    "gold_ids": [
+      "c15",
+      "c18",
+      "c19",
+      "c20"
+    ],
+    "pred_answer": "Contradiction",
+    "cited_ids": [
+      "c15"
+    ],
+    "j1_A": 1,
+    "j2_A": 1,
+    "G_hit": 1,
+    "stratum": "agree_pos",
+    "stratum_weight": 87.57142857142857,
+    "blind_id": "AUDIT_100"
+  },
+  {
+    "arm": "financebench_dory2_k4_generic_react",
+    "id": "financebench_id_06247",
+    "domain": "financebench",
+    "question": "What is FY2018 days payable outstanding (DPO) for Walmart? DPO is defined as: 365 * (average accounts payable between FY2017 and FY2018) / (FY2018 COGS + change in inventory between FY2017 and FY2018). Round your answer to two decimal places. Please base your judgments on the information provided primarily in the statement of financial position and the P&L statement.",
+    "gold_answer": "42.69",
+    "gold_ids": [
+      "p57",
+      "p59"
+    ],
+    "pred_answer": "42.69",
+    "cited_ids": [
+      "p59",
+      "p57"
+    ],
+    "j1_A": 1,
+    "j2_A": 1,
+    "G_hit": 1,
+    "stratum": "agree_pos",
+    "stratum_weight": 71.9090909090909,
+    "blind_id": "AUDIT_101"
+  },
+  {
+    "arm": "financebench_gemma4_active_bm25_rerank",
+    "id": "financebench_id_00669",
+    "domain": "financebench",
+    "question": "What drove gross margin change as of FY2022 for JnJ? If gross margin is not a useful metric for a company like this, then please state that and explain why.",
+    "gold_answer": "For FY22, JnJ had changes in gross margin due to: One-time COVID-19 vaccine manufacturing exit related costs, Currency impacts in the Pharmaceutical segment, Commodity inflation in the MedTech and Consumer Health segments, partially offset by Supply chain benefits in the Consumer Health segment.",
+    "gold_ids": [
+      "p34"
+    ],
+    "pred_answer": "The gross margin for Johnson & Johnson decreased by 0.91 percentage points, falling from 68.16% in 2021 to 67.26% in 2022. The specific drivers for this change in the Cost of Products Sold are not detailed in the provided excerpts. Gross margin is a useful metric for a company like Johnson & Johnson as it indicates the core profitability and pricing power of its products (Sales minus Cost of Goods Sold).",
+    "cited_ids": [
+      "p47"
+    ],
+    "j1_A": 0,
+    "j2_A": 0,
+    "G_hit": 0,
+    "stratum": "agree_neg",
+    "stratum_weight": 81.25,
+    "blind_id": "AUDIT_102"
+  },
+  {
+    "arm": "docfinqa_qwen35_active_bm25",
+    "id": "docfinqa_test_0044",
+    "domain": "docfinqa",
+    "question": "what are the nuclear realized price changes as a percentage of the decrease in net revenue from 2011 to 2012?",
+    "gold_answer": "102%",
+    "gold_ids": [
+      "ch22"
+    ],
+    "pred_answer": "101.57%",
+    "cited_ids": [
+      "ch23"
+    ],
+    "j1_A": 1,
+    "j2_A": 0,
+    "G_hit": 1,
+    "stratum": "disagree",
+    "stratum_weight": 7.833333333333333,
+    "blind_id": "AUDIT_103"
+  },
+  {
+    "arm": "qasper_qwen35_active_bm25",
+    "id": "1904.02306__3b4077776f4e828f0d1687d0ce8018c9bce4fdc6",
+    "domain": "qasper",
+    "question": "what previous work do they also look at?",
+    "gold_answer": "N18-1126; UDPipe; D15-1272; Morfette",
+    "gold_ids": [
+      "p28",
+      "p29",
+      "p30",
+      "p31",
+      "p32"
+    ],
+    "pred_answer": "The paper compares against several previous works: (1) N18-1126 - the current state of the art with a direct context-to-lemma approach avoiding morphological tags; (2) K17-3009 (UDPipe system) - uses averaged perceptron tagger predicting (lemma rule, UPOS) pairs; (3) D15-1272 - strongest non-neural baseline with joint model of morphological tagging lemmatization using global normalization; (4) Morfette - relies on edit trees with simple perceptron classification; and (5) follows previous work using v2.0 of Universal Dependencies treebanks for all languages except Dutch.",
+    "cited_ids": [
+      "p25",
+      "p28",
+      "p29",
+      "p30",
+      "p31",
+      "p32"
+    ],
+    "j1_A": 0,
+    "j2_A": 0,
+    "G_hit": 1,
+    "stratum": "agree_neg",
+    "stratum_weight": 35.5,
+    "blind_id": "AUDIT_104"
+  },
+  {
+    "arm": "financebench_gemma4_generic_react",
+    "id": "financebench_id_03718",
+    "domain": "financebench",
+    "question": "What is Lockheed Martin's 2 year total revenue CAGR from FY2020 to FY2022 (in units of percents and round to one decimal place)? Provide a response to the question by primarily using the statement of income.",
+    "gold_answer": "0.4%",
+    "gold_ids": [
+      "p63"
+    ],
+    "pred_answer": "Lockheed Martin's total net sales (revenue) for the years ended December 31, 2020, 2021, and 2022, as reported in the Consolidated Statements of Earnings, are:\n*   **FY2020:** \\$65,398 million\n*   **FY2021:** \\$67,044 million\n*   **FY2022:** \\$55,466 million\n\nTo calculate the 2-year Total Revenue CAGR from FY2020 to FY2022, we use the formula:\n$$\\text{CAGR} = \\left( \\frac{\\text{Ending Value}}{\\text{Beginning Value}} \\right)^{\\left(\\frac{1}{\\text{Number of Years}}\\right)} - 1$$\n\nIn this case, the period is from the end of FY2020 to the end of FY2022, which is a 2-year period ($n=2$).\n$$\\text{CAGR} = \\left( \\frac{\\text{Total Net Sales}_{2022}}{\\text{Total Net Sales}_{2020}} \\right)^{\\left(\\frac{1}{2}\\right)} - 1$$\n$$\\text{CAGR} = \\left( \\frac{55,466}{65,398} \\right)^{0.5} - 1$$\n$$\\text{CAGR} = (0.84955)^{0.5} - 1$$\n$$\\text{CAGR} = 0.92160 - 1$$\n$$\\text{CAGR} = -0.0784$$\n\nExpressed as a percentage and rounded to one decimal place, the 2-year total revenue CAGR from FY2020 to FY2022 is **-7.8%**.",
+    "cited_ids": [
+      "p63"
+    ],
+    "j1_A": 0,
+    "j2_A": 0,
+    "G_hit": 1,
+    "stratum": "agree_neg",
+    "stratum_weight": 81.25,
+    "blind_id": "AUDIT_105"
+  },
+  {
+    "arm": "financebench_qwen35_active_bm25",
+    "id": "financebench_id_02024",
+    "domain": "financebench",
+    "question": "As of FY 2021, how much did Verizon expect to pay for its retirees in 2024?",
+    "gold_answer": "The estimated pension benefits were $1097 million, and the estimated health care and life insurance benefits were $862 million.",
+    "gold_ids": [
+      "p63",
+      "p94"
+    ],
+    "pred_answer": "As of FY 2021, Verizon expected to pay $2,531 million for its retirees in 2024, consisting of $1,648 million in pension benefits and $883 million in health care and life insurance benefits.",
+    "cited_ids": [
+      "p94"
+    ],
+    "j1_A": 0,
+    "j2_A": 0,
+    "G_hit": 1,
+    "stratum": "agree_neg",
+    "stratum_weight": 81.25,
+    "blind_id": "AUDIT_106"
+  },
+  {
+    "arm": "financebench_gemma4_generic_react",
+    "id": "financebench_id_03620",
+    "domain": "financebench",
+    "question": "What is the FY2022 unadjusted EBITDA less capex for PepsiCo? Define unadjusted EBITDA as unadjusted operating income + depreciation and amortization [from cash flow statement]. Answer in USD millions. Respond to the question by assuming the perspective of an investment analyst who can only use the details shown within the statement of cash flows and the income statement.",
+    "gold_answer": "$9068.00",
+    "gold_ids": [
+      "p62",
+      "p64"
+    ],
+    "pred_answer": "As an investment analyst relying solely on the Statement of Cash Flows and Income Statement, the calculation for FY2022 unadjusted EBITDA less capex is as follows:\n\n**1. Define Unadjusted EBITDA:**\nUnadjusted EBITDA is defined as Unadjusted Operating Income + Depreciation and Amortization (from the Cash Flow Statement).\n\n*   **Operating Profit (from Income Statement, p62):** \\$11,512 million\n*   **Depreciation and Amortization (from Cash Flow Statement, p64):** \\$2,685 million\n\n*Note: The Cash Flow Statement lists \"Depreciation and amortization\" as a line item under Operating Activities, which is used here as the proxy for the required component.*\n\n**2. Calculate Unadjusted EBITDA:**\nUnadjusted EBITDA = Operating Profit + Depreciation and Amortization\nUnadjusted EBITDA = \\$11,512 million + \\$2,685 million\nUnadjusted EBITDA = \\$14,197 million\n\n**3. Calculate Unadjusted EBITDA less Capex:**\n*   **Unadjusted EBITDA:** \\$14,197 million\n*   **Capital Spending (from Cash Flow Statement, p64):** \\$3,618 million\n\nUnadjusted EBITDA less Capex = \\$14,197 million - \\$3,618 million\nUnadjusted EBITDA less Capex = **\\$10,579 million**\n\nTherefore, the FY2022 unadjusted EBITDA less capex for Pepsi",
+    "cited_ids": [
+      "p62",
+      "p64",
+      "p74"
+    ],
+    "j1_A": 0,
+    "j2_A": 0,
+    "G_hit": 1,
+    "stratum": "agree_neg",
+    "stratum_weight": 81.25,
+    "blind_id": "AUDIT_107"
+  },
+  {
+    "arm": "financebench_gemma4_generic_react",
+    "id": "financebench_id_00605",
+    "domain": "financebench",
+    "question": "What percent of Ulta Beauty's total spend on stock repurchases for FY 2023 occurred in Q4 of FY2023?",
+    "gold_answer": "36%. The answer here assumes FY2023 refers to the 12 months ended on January 28, 2023 (although the company refers to this period as its fiscal 2022.",
+    "gold_ids": [
+      "p3"
+    ],
+    "pred_answer": "The provided SEC filing excerpts contain the total amount spent on the repurchase of common shares for the full 52 weeks ended January 28, 2023, which was $(\\$900,033)$ thousand (or \\$900.033 million). However, the documents do not provide a quarterly breakdown of this spending, so it is not possible to determine what percentage of the total spend occurred in Q4 of FY2023.",
+    "cited_ids": [
+      "p8"
+    ],
+    "j1_A": 0,
+    "j2_A": 0,
+    "G_hit": 0,
+    "stratum": "agree_neg",
+    "stratum_weight": 81.25,
+    "blind_id": "AUDIT_108"
+  },
+  {
+    "arm": "qasper_qwen35_passive_nothink",
+    "id": "2003.00864__9ec0527bda2c302f4e82949cc0ae7f7769b7bfb8",
+    "domain": "qasper",
+    "question": "What is meant by domain missmatch occuring?",
+    "gold_answer": "tasks whose domain does not match that of the training data",
+    "gold_ids": [
+      "p30"
+    ],
+    "pred_answer": "Domain mismatch occurs when the data used to train a model (e.g., a specific language or task type) differs from the data used to test or apply the model (e.g., a different language or task type), such as training on European Portuguese and testing on Spanish, or using read sentences for training but spontaneous speech for testing.",
+    "cited_ids": [
+      "p0",
+      "p28",
+      "p27",
+      "p9"
+    ],
+    "j1_A": 1,
+    "j2_A": 1,
+    "G_hit": 0,
+    "stratum": "agree_pos",
+    "stratum_weight": 31.88888888888889,
+    "blind_id": "AUDIT_109"
+  },
+  {
+    "arm": "contractnli_qwen35_active_bm25_rerank",
+    "id": "cnli_1_nda-19",
+    "domain": "contractnli",
+    "question": "Does this contract entail or contradict the following hypothesis? Hypothesis: 'Some obligations of Agreement may survive termination of Agreement.'. Answer strictly Entailment or Contradiction and cite the exact supporting clause IDs.",
+    "gold_answer": "Entailment",
+    "gold_ids": [
+      "c76"
+    ],
+    "pred_answer": "Entailment",
+    "cited_ids": [
+      "c75",
+      "c76"
+    ],
+    "j1_A": 1,
+    "j2_A": 1,
+    "G_hit": 1,
+    "stratum": "agree_pos",
+    "stratum_weight": 87.57142857142857,
+    "blind_id": "AUDIT_110"
+  },
+  {
+    "arm": "frames_gemma4_active_qwen3_rerank",
+    "id": "frames_710",
+    "domain": "frames",
+    "question": "What drug did the male founder of the company that first cloned a U.S. endangered species help study with the International Foundation for Advanced Study?",
+    "gold_answer": "LSD",
+    "gold_ids": [
+      "Elizabeth Ann",
+      "Revive & Restore",
+      "Stewart Brand"
+    ],
+    "pred_answer": "Stewart Brand participated in a scientific study of LSD with Myron Stolaroff's International Foundation for Advanced Study.",
+    "cited_ids": [
+      "Stewart Brand"
+    ],
+    "j1_A": 0,
+    "j2_A": 1,
+    "G_hit": 1,
+    "stratum": "disagree",
+    "stratum_weight": 7.333333333333333,
+    "blind_id": "AUDIT_111"
+  },
+  {
+    "arm": "docfinqa_qwen35_active_bm25",
+    "id": "docfinqa_test_0032",
+    "domain": "docfinqa",
+    "question": "what is the total value of securities issued and approved by security holders , ( in millions ) ?",
+    "gold_answer": "31.3",
+    "gold_ids": [
+      "ch143"
+    ],
+    "pred_answer": "$1,000 million",
+    "cited_ids": [
+      "ch143"
+    ],
+    "j1_A": 0,
+    "j2_A": 0,
+    "G_hit": 0,
+    "stratum": "agree_neg",
+    "stratum_weight": 58.6,
+    "blind_id": "AUDIT_112"
+  },
+  {
+    "arm": "financebench_qwen3_4b_active_bm25",
+    "id": "financebench_id_04980",
+    "domain": "financebench",
+    "question": "What is the FY2021 capital expenditure amount (in USD billions) for PepsiCo? Respond to the question by assuming the perspective of an investment analyst who can only use the details shown within the statement of cash flows.",
+    "gold_answer": "$4.60",
+    "gold_ids": [
+      "p63"
+    ],
+    "pred_answer": "The FY2021 capital expenditure amount is not disclosed in the provided text.",
+    "cited_ids": [
+      "p47",
+      "p51"
+    ],
+    "j1_A": 0,
+    "j2_A": 0,
+    "G_hit": 0,
+    "stratum": "agree_neg",
+    "stratum_weight": 81.25,
+    "blind_id": "AUDIT_113"
+  },
+  {
+    "arm": "docfinqa_qwen35_active_bm25",
+    "id": "docfinqa_test_0901",
+    "domain": "docfinqa",
+    "question": "what was the change in millions of average equity from 2009 to 2010?",
+    "gold_answer": "1224",
+    "gold_ids": [
+      "ch62"
+    ],
+    "pred_answer": "The change in average equity from 2009 to 2010 was $1,224 million (increasing from $16,058 million in 2009 to $17,282 million in 2010).",
+    "cited_ids": [
+      "ch63"
+    ],
+    "j1_A": 1,
+    "j2_A": 1,
+    "G_hit": 1,
+    "stratum": "agree_pos",
+    "stratum_weight": 33.888888888888886,
+    "blind_id": "AUDIT_114"
+  },
+  {
+    "arm": "frames_qwen35_passive_nothink",
+    "id": "frames_144",
+    "domain": "frames",
+    "question": "What lake in Isreal supports a population of the state bird of the Indian state Haryana?",
+    "gold_answer": "The Sea of Galilee",
+    "gold_ids": [
+      "Black francolin",
+      "Sea of Galilee"
+    ],
+    "pred_answer": "Sea of Galilee",
+    "cited_ids": [
+      "Sea of Galilee",
+      "Black francolin"
+    ],
+    "j1_A": 1,
+    "j2_A": 1,
+    "G_hit": 1,
+    "stratum": "agree_pos",
+    "stratum_weight": 47.55555555555556,
+    "blind_id": "AUDIT_115"
+  },
+  {
+    "arm": "contractnli_qwen35_passive_nothink",
+    "id": "cnli_138_nda-20",
+    "domain": "contractnli",
+    "question": "Does this contract entail or contradict the following hypothesis? Hypothesis: 'Receiving Party may retain some Confidential Information even after the return or destruction of Confidential Information.'. Answer strictly Entailment or Contradiction and cite the exact supporting clause IDs.",
+    "gold_answer": "Contradiction",
+    "gold_ids": [
+      "c25"
+    ],
+    "pred_answer": "Entailment",
+    "cited_ids": [
+      "c25"
+    ],
+    "j1_A": 0,
+    "j2_A": 0,
+    "G_hit": 1,
+    "stratum": "agree_neg",
+    "stratum_weight": 17.125,
+    "blind_id": "AUDIT_116"
+  },
+  {
+    "arm": "frames_gemma4_active_qwen3_rerank",
+    "id": "frames_144",
+    "domain": "frames",
+    "question": "What lake in Isreal supports a population of the state bird of the Indian state Haryana?",
+    "gold_answer": "The Sea of Galilee",
+    "gold_ids": [
+      "Black francolin",
+      "Sea of Galilee"
+    ],
+    "pred_answer": "The lake in Israel that supports a population of the Black francolin (a bird native to the Indian subcontinent) is the Sea of Galilee.",
+    "cited_ids": [
+      "Sea of Galilee"
+    ],
+    "j1_A": 1,
+    "j2_A": 1,
+    "G_hit": 0,
+    "stratum": "agree_pos",
+    "stratum_weight": 47.55555555555556,
+    "blind_id": "AUDIT_117"
+  },
+  {
+    "arm": "frames_qwen35_passive_nothink",
+    "id": "frames_528",
+    "domain": "frames",
+    "question": "Baldur's Gate 3 was released in 2023 and the game and its staff have received countless awards. How old will Astarion's voice actor be on August 15, 2035?",
+    "gold_answer": "57 years old",
+    "gold_ids": [
+      "Baldur's Gate 3",
+      "Neil Newbon"
+    ],
+    "pred_answer": "58",
+    "cited_ids": [
+      "Neil Newbon"
+    ],
+    "j1_A": 0,
+    "j2_A": 0,
+    "G_hit": 1,
+    "stratum": "agree_neg",
+    "stratum_weight": 45.2,
+    "blind_id": "AUDIT_118"
+  },
+  {
+    "arm": "financebench_gemma4_active_bm25",
+    "id": "financebench_id_00603",
+    "domain": "financebench",
+    "question": "What drove the increase in Ulta Beauty's merchandise inventories balance at end of FY2023?",
+    "gold_answer": "Increase in Merchandise inventories balance was driven by the opening of 47 new stores. The answer here assumes FY2023 refers to the 12 months ended on January 28, 2023 (although the company refers to this period as its fiscal 2022.",
+    "gold_ids": [
+      "p3"
+    ],
+    "pred_answer": "The increase in Ulta Beauty's merchandise inventories balance at the end of FY2023 compared to the end of FY2022 was $79.48 million. The provided text details the drivers for the increase between FY2021 and FY2022 (new store openings, new brand launches/expansions, and inventory cost increases), but does not specify the drivers for the FY2022 to FY2023 increase.",
+    "cited_ids": [
+      "p7"
+    ],
+    "j1_A": 0,
+    "j2_A": 0,
+    "G_hit": 0,
+    "stratum": "agree_neg",
+    "stratum_weight": 81.25,
+    "blind_id": "AUDIT_119"
+  },
+  {
+    "arm": "docfinqa_qwen35_active_bm25",
+    "id": "docfinqa_test_0464",
+    "domain": "docfinqa",
+    "question": "what is the net change amount of unrecognized tax benefits during 2007 , ( in millions ) ?",
+    "gold_answer": "17",
+    "gold_ids": [
+      "ch37"
+    ],
+    "pred_answer": "$17 million",
+    "cited_ids": [
+      "ch132"
+    ],
+    "j1_A": 1,
+    "j2_A": 1,
+    "G_hit": 1,
+    "stratum": "agree_pos",
+    "stratum_weight": 33.888888888888886,
+    "blind_id": "AUDIT_120"
+  }
+]

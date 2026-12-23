@@ -1,0 +1,6179 @@
+{
+  "loop_tax": {
+    "qwen35": {
+      "financebench": {
+        "irharness_vs_gold": {
+          "N": 150,
+          "a_pct": 48.67,
+          "b_pct": 36.0,
+          "delta_pp": 12.67,
+          "ci95": [
+            2.0,
+            22.67
+          ],
+          "ci90": [
+            4.0,
+            21.33
+          ],
+          "wins_losses": "+41/-22",
+          "p": 0.022575
+        },
+        "react_vs_gold": {
+          "N": 150,
+          "a_pct": 44.0,
+          "b_pct": 36.0,
+          "delta_pp": 8.0,
+          "ci95": [
+            -2.0,
+            18.0
+          ],
+          "ci90": [
+            -0.67,
+            16.0
+          ],
+          "wins_losses": "+36/-24",
+          "p": 0.155002
+        },
+        "irharness_vs_react": {
+          "N": 150,
+          "a_pct": 48.67,
+          "b_pct": 44.0,
+          "delta_pp": 4.67,
+          "ci95": [
+            -4.0,
+            13.33
+          ],
+          "ci90": [
+            -2.67,
+            12.0
+          ],
+          "wins_losses": "+26/-19",
+          "p": 0.371298
+        }
+      },
+      "docfinqa": {
+        "irharness_vs_gold": {
+          "N": 100,
+          "a_pct": 36.0,
+          "b_pct": 25.0,
+          "delta_pp": 11.0,
+          "ci95": [
+            -1.02,
+            24.0
+          ],
+          "ci90": [
+            0.0,
+            22.0
+          ],
+          "wins_losses": "+27/-16",
+          "p": 0.126289
+        },
+        "react_vs_gold": {
+          "N": 100,
+          "a_pct": 31.0,
+          "b_pct": 25.0,
+          "delta_pp": 6.0,
+          "ci95": [
+            -6.0,
+            18.0
+          ],
+          "ci90": [
+            -4.0,
+            16.0
+          ],
+          "wins_losses": "+22/-16",
+          "p": 0.417692
+        },
+        "irharness_vs_react": {
+          "N": 100,
+          "a_pct": 36.0,
+          "b_pct": 31.0,
+          "delta_pp": 5.0,
+          "ci95": [
+            -3.0,
+            13.0
+          ],
+          "ci90": [
+            -2.0,
+            12.0
+          ],
+          "wins_losses": "+12/-7",
+          "p": 0.359283
+        }
+      },
+      "contractnli": {
+        "irharness_vs_gold": {
+          "N": 100,
+          "a_pct": 76.0,
+          "b_pct": 94.0,
+          "delta_pp": -18.0,
+          "ci95": [
+            -27.0,
+            -10.0
+          ],
+          "ci90": [
+            -25.0,
+            -11.0
+          ],
+          "wins_losses": "+2/-20",
+          "p": 0.000121
+        },
+        "react_vs_gold": {
+          "N": 100,
+          "a_pct": 53.0,
+          "b_pct": 94.0,
+          "delta_pp": -41.0,
+          "ci95": [
+            -51.0,
+            -31.0
+          ],
+          "ci90": [
+            -50.0,
+            -32.0
+          ],
+          "wins_losses": "+2/-43",
+          "p": 0.0
+        },
+        "irharness_vs_react": {
+          "N": 100,
+          "a_pct": 76.0,
+          "b_pct": 53.0,
+          "delta_pp": 23.0,
+          "ci95": [
+            12.0,
+            34.0
+          ],
+          "ci90": [
+            14.0,
+            32.0
+          ],
+          "wins_losses": "+29/-6",
+          "p": 0.000117
+        }
+      },
+      "qasper": {
+        "irharness_vs_gold": {
+          "N": 100,
+          "a_pct": 46.0,
+          "b_pct": 47.0,
+          "delta_pp": -1.0,
+          "ci95": [
+            -12.0,
+            10.0
+          ],
+          "ci90": [
+            -10.0,
+            8.0
+          ],
+          "wins_losses": "+16/-17",
+          "p": 1.0
+        },
+        "react_vs_gold": {
+          "N": 100,
+          "a_pct": 44.0,
+          "b_pct": 47.0,
+          "delta_pp": -3.0,
+          "ci95": [
+            -15.0,
+            9.0
+          ],
+          "ci90": [
+            -13.0,
+            7.0
+          ],
+          "wins_losses": "+17/-20",
+          "p": 0.742829
+        },
+        "irharness_vs_react": {
+          "N": 100,
+          "a_pct": 46.0,
+          "b_pct": 44.0,
+          "delta_pp": 2.0,
+          "ci95": [
+            -7.0,
+            11.0
+          ],
+          "ci90": [
+            -5.0,
+            9.0
+          ],
+          "wins_losses": "+11/-9",
+          "p": 0.823803
+        }
+      },
+      "frames": {
+        "irharness_vs_gold": {
+          "N": 100,
+          "a_pct": 44.0,
+          "b_pct": 40.0,
+          "delta_pp": 4.0,
+          "ci95": [
+            -6.0,
+            15.0
+          ],
+          "ci90": [
+            -4.0,
+            13.0
+          ],
+          "wins_losses": "+16/-12",
+          "p": 0.571588
+        },
+        "react_vs_gold": {
+          "N": 100,
+          "a_pct": 39.0,
+          "b_pct": 40.0,
+          "delta_pp": -1.0,
+          "ci95": [
+            -11.0,
+            9.0
+          ],
+          "ci90": [
+            -9.0,
+            8.0
+          ],
+          "wins_losses": "+13/-14",
+          "p": 1.0
+        },
+        "irharness_vs_react": {
+          "N": 100,
+          "a_pct": 44.0,
+          "b_pct": 39.0,
+          "delta_pp": 5.0,
+          "ci95": [
+            -3.0,
+            13.0
+          ],
+          "ci90": [
+            -2.0,
+            12.0
+          ],
+          "wins_losses": "+11/-6",
+          "p": 0.332306
+        }
+      }
+    },
+    "qwen35_think_gold": {
+      "financebench": {
+        "irharness_vs_gold": {
+          "N": 150,
+          "a_pct": 48.67,
+          "b_pct": 24.0,
+          "delta_pp": 24.67,
+          "ci95": [
+            15.33,
+            34.0
+          ],
+          "ci90": [
+            16.67,
+            32.67
+          ],
+          "wins_losses": "+50/-13",
+          "p": 3e-06
+        },
+        "react_vs_gold": {
+          "N": 150,
+          "a_pct": 44.0,
+          "b_pct": 24.0,
+          "delta_pp": 20.0,
+          "ci95": [
+            11.33,
+            28.67
+          ],
+          "ci90": [
+            12.67,
+            27.33
+          ],
+          "wins_losses": "+41/-11",
+          "p": 3.6e-05
+        },
+        "irharness_vs_react": {
+          "N": 150,
+          "a_pct": 48.67,
+          "b_pct": 44.0,
+          "delta_pp": 4.67,
+          "ci95": [
+            -4.0,
+            13.33
+          ],
+          "ci90": [
+            -2.67,
+            12.0
+          ],
+          "wins_losses": "+26/-19",
+          "p": 0.371298
+        }
+      },
+      "docfinqa": {
+        "irharness_vs_gold": {
+          "N": 100,
+          "a_pct": 36.0,
+          "b_pct": 33.0,
+          "delta_pp": 3.0,
+          "ci95": [
+            -9.0,
+            15.0
+          ],
+          "ci90": [
+            -7.0,
+            13.0
+          ],
+          "wins_losses": "+19/-16",
+          "p": 0.735879
+        },
+        "react_vs_gold": {
+          "N": 100,
+          "a_pct": 31.0,
+          "b_pct": 33.0,
+          "delta_pp": -2.0,
+          "ci95": [
+            -13.0,
+            9.0
+          ],
+          "ci90": [
+            -11.0,
+            7.0
+          ],
+          "wins_losses": "+15/-17",
+          "p": 0.86005
+        },
+        "irharness_vs_react": {
+          "N": 100,
+          "a_pct": 36.0,
+          "b_pct": 31.0,
+          "delta_pp": 5.0,
+          "ci95": [
+            -3.0,
+            13.0
+          ],
+          "ci90": [
+            -2.0,
+            12.0
+          ],
+          "wins_losses": "+12/-7",
+          "p": 0.359283
+        }
+      },
+      "contractnli": {
+        "irharness_vs_gold": {
+          "N": 100,
+          "a_pct": 76.0,
+          "b_pct": 66.0,
+          "delta_pp": 10.0,
+          "ci95": [
+            0.0,
+            20.0
+          ],
+          "ci90": [
+            2.0,
+            19.0
+          ],
+          "wins_losses": "+19/-9",
+          "p": 0.087159
+        },
+        "react_vs_gold": {
+          "N": 100,
+          "a_pct": 53.0,
+          "b_pct": 66.0,
+          "delta_pp": -13.0,
+          "ci95": [
+            -25.0,
+            -1.0
+          ],
+          "ci90": [
+            -23.0,
+            -3.0
+          ],
+          "wins_losses": "+13/-26",
+          "p": 0.053252
+        },
+        "irharness_vs_react": {
+          "N": 100,
+          "a_pct": 76.0,
+          "b_pct": 53.0,
+          "delta_pp": 23.0,
+          "ci95": [
+            12.98,
+            34.0
+          ],
+          "ci90": [
+            14.0,
+            32.0
+          ],
+          "wins_losses": "+29/-6",
+          "p": 0.000117
+        }
+      },
+      "qasper": {
+        "irharness_vs_gold": {
+          "N": 100,
+          "a_pct": 46.0,
+          "b_pct": 40.0,
+          "delta_pp": 6.0,
+          "ci95": [
+            -5.0,
+            17.0
+          ],
+          "ci90": [
+            -3.0,
+            15.0
+          ],
+          "wins_losses": "+19/-13",
+          "p": 0.377086
+        },
+        "react_vs_gold": {
+          "N": 100,
+          "a_pct": 44.0,
+          "b_pct": 40.0,
+          "delta_pp": 4.0,
+          "ci95": [
+            -7.0,
+            14.0
+          ],
+          "ci90": [
+            -5.0,
+            13.0
+          ],
+          "wins_losses": "+17/-13",
+          "p": 0.584665
+        },
+        "irharness_vs_react": {
+          "N": 100,
+          "a_pct": 46.0,
+          "b_pct": 44.0,
+          "delta_pp": 2.0,
+          "ci95": [
+            -7.0,
+            11.0
+          ],
+          "ci90": [
+            -5.0,
+            9.0
+          ],
+          "wins_losses": "+11/-9",
+          "p": 0.823803
+        }
+      },
+      "frames": {
+        "irharness_vs_gold": {
+          "N": 100,
+          "a_pct": 44.0,
+          "b_pct": 36.0,
+          "delta_pp": 8.0,
+          "ci95": [
+            -2.0,
+            18.0
+          ],
+          "ci90": [
+            0.0,
+            16.0
+          ],
+          "wins_losses": "+17/-9",
+          "p": 0.168638
+        },
+        "react_vs_gold": {
+          "N": 100,
+          "a_pct": 39.0,
+          "b_pct": 36.0,
+          "delta_pp": 3.0,
+          "ci95": [
+            -7.0,
+            12.0
+          ],
+          "ci90": [
+            -5.0,
+            11.0
+          ],
+          "wins_losses": "+13/-10",
+          "p": 0.677639
+        },
+        "irharness_vs_react": {
+          "N": 100,
+          "a_pct": 44.0,
+          "b_pct": 39.0,
+          "delta_pp": 5.0,
+          "ci95": [
+            -3.0,
+            13.0
+          ],
+          "ci90": [
+            -2.0,
+            12.0
+          ],
+          "wins_losses": "+11/-6",
+          "p": 0.332306
+        }
+      }
+    },
+    "qwen3_4b": {
+      "financebench": {
+        "irharness_vs_gold": {
+          "N": 150,
+          "a_pct": 31.33,
+          "b_pct": 42.0,
+          "delta_pp": -10.67,
+          "ci95": [
+            -20.0,
+            -0.67
+          ],
+          "ci90": [
+            -18.67,
+            -2.67
+          ],
+          "wins_losses": "+20/-36",
+          "p": 0.044047
+        },
+        "react_vs_gold": {
+          "N": 150,
+          "a_pct": 24.67,
+          "b_pct": 42.0,
+          "delta_pp": -17.33,
+          "ci95": [
+            -27.33,
+            -7.33
+          ],
+          "ci90": [
+            -25.37,
+            -9.3
+          ],
+          "wins_losses": "+18/-44",
+          "p": 0.001299
+        },
+        "irharness_vs_react": {
+          "N": 150,
+          "a_pct": 31.33,
+          "b_pct": 24.67,
+          "delta_pp": 6.67,
+          "ci95": [
+            -1.33,
+            15.33
+          ],
+          "ci90": [
+            0.0,
+            14.0
+          ],
+          "wins_losses": "+26/-16",
+          "p": 0.164149
+        }
+      },
+      "docfinqa": {
+        "irharness_vs_gold": {
+          "N": 100,
+          "a_pct": 20.0,
+          "b_pct": 33.0,
+          "delta_pp": -13.0,
+          "ci95": [
+            -24.0,
+            -2.0
+          ],
+          "ci90": [
+            -22.0,
+            -4.0
+          ],
+          "wins_losses": "+11/-24",
+          "p": 0.04096
+        }
+      },
+      "contractnli": {
+        "irharness_vs_gold": {
+          "N": 100,
+          "a_pct": 74.0,
+          "b_pct": 83.0,
+          "delta_pp": -9.0,
+          "ci95": [
+            -18.0,
+            0.0
+          ],
+          "ci90": [
+            -17.0,
+            -1.0
+          ],
+          "wins_losses": "+7/-16",
+          "p": 0.09314
+        },
+        "react_vs_gold": {
+          "N": 100,
+          "a_pct": 24.0,
+          "b_pct": 83.0,
+          "delta_pp": -59.0,
+          "ci95": [
+            -69.0,
+            -48.0
+          ],
+          "ci90": [
+            -68.0,
+            -50.0
+          ],
+          "wins_losses": "+2/-61",
+          "p": 0.0
+        },
+        "irharness_vs_react": {
+          "N": 100,
+          "a_pct": 74.0,
+          "b_pct": 24.0,
+          "delta_pp": 50.0,
+          "ci95": [
+            39.0,
+            61.0
+          ],
+          "ci90": [
+            41.0,
+            59.0
+          ],
+          "wins_losses": "+53/-3",
+          "p": 0.0
+        }
+      },
+      "qasper": {
+        "irharness_vs_gold": {
+          "N": 100,
+          "a_pct": 37.0,
+          "b_pct": 48.0,
+          "delta_pp": -11.0,
+          "ci95": [
+            -22.0,
+            0.0
+          ],
+          "ci90": [
+            -21.0,
+            -1.0
+          ],
+          "wins_losses": "+12/-23",
+          "p": 0.089531
+        },
+        "react_vs_gold": {
+          "N": 100,
+          "a_pct": 9.0,
+          "b_pct": 48.0,
+          "delta_pp": -39.0,
+          "ci95": [
+            -49.0,
+            -29.0
+          ],
+          "ci90": [
+            -48.0,
+            -30.0
+          ],
+          "wins_losses": "+2/-41",
+          "p": 0.0
+        },
+        "irharness_vs_react": {
+          "N": 100,
+          "a_pct": 37.0,
+          "b_pct": 9.0,
+          "delta_pp": 28.0,
+          "ci95": [
+            19.0,
+            37.0
+          ],
+          "ci90": [
+            21.0,
+            36.0
+          ],
+          "wins_losses": "+29/-1",
+          "p": 0.0
+        }
+      },
+      "frames": {
+        "irharness_vs_gold": {
+          "N": 100,
+          "a_pct": 30.0,
+          "b_pct": 46.0,
+          "delta_pp": -16.0,
+          "ci95": [
+            -25.0,
+            -7.0
+          ],
+          "ci90": [
+            -24.0,
+            -8.0
+          ],
+          "wins_losses": "+4/-20",
+          "p": 0.001544
+        },
+        "react_vs_gold": {
+          "N": 100,
+          "a_pct": 20.0,
+          "b_pct": 46.0,
+          "delta_pp": -26.0,
+          "ci95": [
+            -37.0,
+            -16.0
+          ],
+          "ci90": [
+            -35.0,
+            -17.0
+          ],
+          "wins_losses": "+5/-31",
+          "p": 1.3e-05
+        },
+        "irharness_vs_react": {
+          "N": 100,
+          "a_pct": 30.0,
+          "b_pct": 20.0,
+          "delta_pp": 10.0,
+          "ci95": [
+            2.0,
+            19.0
+          ],
+          "ci90": [
+            3.0,
+            17.0
+          ],
+          "wins_losses": "+15/-5",
+          "p": 0.041389
+        }
+      }
+    },
+    "gemma4": {
+      "financebench": {
+        "irharness_vs_gold": {
+          "N": 150,
+          "a_pct": 37.33,
+          "b_pct": 31.33,
+          "delta_pp": 6.0,
+          "ci95": [
+            -3.33,
+            15.33
+          ],
+          "ci90": [
+            -1.33,
+            14.0
+          ],
+          "wins_losses": "+29/-20",
+          "p": 0.25287
+        },
+        "react_vs_gold": {
+          "N": 150,
+          "a_pct": 32.67,
+          "b_pct": 31.33,
+          "delta_pp": 1.33,
+          "ci95": [
+            -7.33,
+            10.0
+          ],
+          "ci90": [
+            -6.0,
+            8.67
+          ],
+          "wins_losses": "+22/-20",
+          "p": 0.877614
+        },
+        "irharness_vs_react": {
+          "N": 150,
+          "a_pct": 37.33,
+          "b_pct": 32.67,
+          "delta_pp": 4.67,
+          "ci95": [
+            -3.33,
+            12.67
+          ],
+          "ci90": [
+            -2.0,
+            11.33
+          ],
+          "wins_losses": "+23/-16",
+          "p": 0.336784
+        }
+      },
+      "docfinqa": {
+        "irharness_vs_gold": {
+          "N": 100,
+          "a_pct": 30.0,
+          "b_pct": 19.0,
+          "delta_pp": 11.0,
+          "ci95": [
+            1.0,
+            21.0
+          ],
+          "ci90": [
+            3.0,
+            19.0
+          ],
+          "wins_losses": "+19/-8",
+          "p": 0.052239
+        }
+      },
+      "contractnli": {
+        "irharness_vs_gold": {
+          "N": 100,
+          "a_pct": 77.0,
+          "b_pct": 91.0,
+          "delta_pp": -14.0,
+          "ci95": [
+            -23.0,
+            -6.0
+          ],
+          "ci90": [
+            -22.0,
+            -7.0
+          ],
+          "wins_losses": "+4/-18",
+          "p": 0.004344
+        },
+        "react_vs_gold": {
+          "N": 100,
+          "a_pct": 56.0,
+          "b_pct": 91.0,
+          "delta_pp": -35.0,
+          "ci95": [
+            -45.0,
+            -25.0
+          ],
+          "ci90": [
+            -44.0,
+            -26.0
+          ],
+          "wins_losses": "+2/-37",
+          "p": 0.0
+        },
+        "irharness_vs_react": {
+          "N": 100,
+          "a_pct": 77.0,
+          "b_pct": 56.0,
+          "delta_pp": 21.0,
+          "ci95": [
+            10.0,
+            32.0
+          ],
+          "ci90": [
+            12.0,
+            30.0
+          ],
+          "wins_losses": "+27/-6",
+          "p": 0.000324
+        }
+      },
+      "qasper": {
+        "irharness_vs_gold": {
+          "N": 100,
+          "a_pct": 34.0,
+          "b_pct": 54.0,
+          "delta_pp": -20.0,
+          "ci95": [
+            -30.0,
+            -10.0
+          ],
+          "ci90": [
+            -28.0,
+            -11.0
+          ],
+          "wins_losses": "+6/-26",
+          "p": 0.000535
+        },
+        "react_vs_gold": {
+          "N": 100,
+          "a_pct": 24.0,
+          "b_pct": 54.0,
+          "delta_pp": -30.0,
+          "ci95": [
+            -40.0,
+            -20.0
+          ],
+          "ci90": [
+            -39.0,
+            -22.0
+          ],
+          "wins_losses": "+3/-33",
+          "p": 0.0
+        },
+        "irharness_vs_react": {
+          "N": 100,
+          "a_pct": 34.0,
+          "b_pct": 24.0,
+          "delta_pp": 10.0,
+          "ci95": [
+            1.0,
+            19.0
+          ],
+          "ci90": [
+            3.0,
+            18.0
+          ],
+          "wins_losses": "+16/-6",
+          "p": 0.052479
+        }
+      },
+      "frames": {
+        "irharness_vs_gold": {
+          "N": 100,
+          "a_pct": 26.0,
+          "b_pct": 36.0,
+          "delta_pp": -10.0,
+          "ci95": [
+            -20.0,
+            0.0
+          ],
+          "ci90": [
+            -18.0,
+            -2.0
+          ],
+          "wins_losses": "+8/-18",
+          "p": 0.075519
+        },
+        "react_vs_gold": {
+          "N": 100,
+          "a_pct": 25.0,
+          "b_pct": 36.0,
+          "delta_pp": -11.0,
+          "ci95": [
+            -21.0,
+            -1.0
+          ],
+          "ci90": [
+            -19.0,
+            -3.0
+          ],
+          "wins_losses": "+8/-19",
+          "p": 0.052239
+        },
+        "irharness_vs_react": {
+          "N": 100,
+          "a_pct": 26.0,
+          "b_pct": 25.0,
+          "delta_pp": 1.0,
+          "ci95": [
+            -8.0,
+            10.0
+          ],
+          "ci90": [
+            -6.0,
+            9.0
+          ],
+          "wins_losses": "+11/-10",
+          "p": 1.0
+        }
+      }
+    },
+    "lfm25": {
+      "financebench": {
+        "irharness_vs_gold": {
+          "N": 150,
+          "a_pct": 20.67,
+          "b_pct": 19.33,
+          "delta_pp": 1.33,
+          "ci95": [
+            -6.67,
+            9.33
+          ],
+          "ci90": [
+            -5.33,
+            8.0
+          ],
+          "wins_losses": "+20/-18",
+          "p": 0.871415
+        }
+      },
+      "docfinqa": {
+        "irharness_vs_gold": {
+          "N": 100,
+          "a_pct": 11.0,
+          "b_pct": 19.0,
+          "delta_pp": -8.0,
+          "ci95": [
+            -19.0,
+            3.0
+          ],
+          "ci90": [
+            -17.0,
+            1.0
+          ],
+          "wins_losses": "+11/-19",
+          "p": 0.200488
+        }
+      },
+      "contractnli": {
+        "irharness_vs_gold": {
+          "N": 100,
+          "a_pct": 72.0,
+          "b_pct": 0.0,
+          "delta_pp": 72.0,
+          "ci95": [
+            63.0,
+            81.0
+          ],
+          "ci90": [
+            65.0,
+            79.0
+          ],
+          "wins_losses": "+72/-0",
+          "p": 0.0
+        }
+      },
+      "qasper": {
+        "irharness_vs_gold": {
+          "N": 100,
+          "a_pct": 42.0,
+          "b_pct": 32.0,
+          "delta_pp": 10.0,
+          "ci95": [
+            -1.0,
+            21.0
+          ],
+          "ci90": [
+            1.0,
+            19.0
+          ],
+          "wins_losses": "+22/-12",
+          "p": 0.121449
+        }
+      },
+      "frames": {
+        "irharness_vs_gold": {
+          "N": 100,
+          "a_pct": 25.0,
+          "b_pct": 20.0,
+          "delta_pp": 5.0,
+          "ci95": [
+            -5.0,
+            15.0
+          ],
+          "ci90": [
+            -3.0,
+            13.0
+          ],
+          "wins_losses": "+15/-10",
+          "p": 0.424356
+        }
+      }
+    },
+    "dory1": {
+      "financebench": {
+        "irharness_vs_gold": {
+          "N": 150,
+          "a_pct": 46.67,
+          "b_pct": 42.0,
+          "delta_pp": 4.67,
+          "ci95": [
+            -4.0,
+            13.33
+          ],
+          "ci90": [
+            -2.67,
+            12.0
+          ],
+          "wins_losses": "+27/-20",
+          "p": 0.381693
+        }
+      },
+      "docfinqa": {
+        "irharness_vs_gold": {
+          "N": 100,
+          "a_pct": 39.0,
+          "b_pct": 35.0,
+          "delta_pp": 4.0,
+          "ci95": [
+            -7.0,
+            16.0
+          ],
+          "ci90": [
+            -6.0,
+            14.0
+          ],
+          "wins_losses": "+20/-16",
+          "p": 0.617719
+        }
+      },
+      "contractnli": {
+        "irharness_vs_gold": {
+          "N": 100,
+          "a_pct": 62.0,
+          "b_pct": 84.0,
+          "delta_pp": -22.0,
+          "ci95": [
+            -32.0,
+            -13.0
+          ],
+          "ci90": [
+            -30.0,
+            -14.0
+          ],
+          "wins_losses": "+3/-25",
+          "p": 2.7e-05
+        }
+      },
+      "qasper": {
+        "irharness_vs_gold": {
+          "N": 100,
+          "a_pct": 40.0,
+          "b_pct": 59.0,
+          "delta_pp": -19.0,
+          "ci95": [
+            -30.0,
+            -8.0
+          ],
+          "ci90": [
+            -28.0,
+            -10.0
+          ],
+          "wins_losses": "+7/-26",
+          "p": 0.001319
+        }
+      },
+      "frames": {
+        "irharness_vs_gold": {
+          "N": 100,
+          "a_pct": 51.0,
+          "b_pct": 41.0,
+          "delta_pp": 10.0,
+          "ci95": [
+            0.0,
+            20.0
+          ],
+          "ci90": [
+            2.0,
+            19.0
+          ],
+          "wins_losses": "+19/-9",
+          "p": 0.087159
+        }
+      }
+    },
+    "dory2_k1": {
+      "financebench": {
+        "irharness_vs_gold": {
+          "N": 150,
+          "a_pct": 30.67,
+          "b_pct": 26.67,
+          "delta_pp": 4.0,
+          "ci95": [
+            -4.0,
+            12.67
+          ],
+          "ci90": [
+            -3.33,
+            11.33
+          ],
+          "wins_losses": "+24/-18",
+          "p": 0.440799
+        },
+        "react_vs_gold": {
+          "N": 150,
+          "a_pct": 6.0,
+          "b_pct": 26.67,
+          "delta_pp": -20.67,
+          "ci95": [
+            -28.67,
+            -12.67
+          ],
+          "ci90": [
+            -27.33,
+            -14.0
+          ],
+          "wins_losses": "+6/-37",
+          "p": 2e-06
+        },
+        "irharness_vs_react": {
+          "N": 150,
+          "a_pct": 30.67,
+          "b_pct": 6.0,
+          "delta_pp": 24.67,
+          "ci95": [
+            16.67,
+            32.67
+          ],
+          "ci90": [
+            18.0,
+            31.33
+          ],
+          "wins_losses": "+42/-5",
+          "p": 0.0
+        }
+      },
+      "contractnli": {
+        "irharness_vs_gold": {
+          "N": 100,
+          "a_pct": 42.0,
+          "b_pct": 76.0,
+          "delta_pp": -34.0,
+          "ci95": [
+            -45.0,
+            -23.0
+          ],
+          "ci90": [
+            -43.0,
+            -25.0
+          ],
+          "wins_losses": "+4/-38",
+          "p": 0.0
+        },
+        "react_vs_gold": {
+          "N": 100,
+          "a_pct": 10.0,
+          "b_pct": 76.0,
+          "delta_pp": -66.0,
+          "ci95": [
+            -75.0,
+            -57.0
+          ],
+          "ci90": [
+            -74.0,
+            -58.0
+          ],
+          "wins_losses": "+0/-66",
+          "p": 0.0
+        },
+        "irharness_vs_react": {
+          "N": 100,
+          "a_pct": 42.0,
+          "b_pct": 10.0,
+          "delta_pp": 32.0,
+          "ci95": [
+            23.0,
+            42.0
+          ],
+          "ci90": [
+            24.0,
+            40.0
+          ],
+          "wins_losses": "+33/-1",
+          "p": 0.0
+        }
+      },
+      "qasper": {
+        "irharness_vs_gold": {
+          "N": 100,
+          "a_pct": 34.0,
+          "b_pct": 46.0,
+          "delta_pp": -12.0,
+          "ci95": [
+            -23.0,
+            -1.0
+          ],
+          "ci90": [
+            -21.0,
+            -3.0
+          ],
+          "wins_losses": "+11/-23",
+          "p": 0.057613
+        },
+        "react_vs_gold": {
+          "N": 100,
+          "a_pct": 1.0,
+          "b_pct": 46.0,
+          "delta_pp": -45.0,
+          "ci95": [
+            -55.0,
+            -35.0
+          ],
+          "ci90": [
+            -53.0,
+            -37.0
+          ],
+          "wins_losses": "+0/-45",
+          "p": 0.0
+        },
+        "irharness_vs_react": {
+          "N": 100,
+          "a_pct": 34.0,
+          "b_pct": 1.0,
+          "delta_pp": 33.0,
+          "ci95": [
+            24.0,
+            42.0
+          ],
+          "ci90": [
+            25.0,
+            41.0
+          ],
+          "wins_losses": "+33/-0",
+          "p": 0.0
+        }
+      },
+      "frames": {
+        "irharness_vs_gold": {
+          "N": 100,
+          "a_pct": 29.0,
+          "b_pct": 41.0,
+          "delta_pp": -12.0,
+          "ci95": [
+            -22.0,
+            -2.0
+          ],
+          "ci90": [
+            -20.0,
+            -4.0
+          ],
+          "wins_losses": "+8/-20",
+          "p": 0.035698
+        },
+        "react_vs_gold": {
+          "N": 100,
+          "a_pct": 11.0,
+          "b_pct": 41.0,
+          "delta_pp": -30.0,
+          "ci95": [
+            -40.0,
+            -20.0
+          ],
+          "ci90": [
+            -38.0,
+            -22.0
+          ],
+          "wins_losses": "+2/-32",
+          "p": 0.0
+        },
+        "irharness_vs_react": {
+          "N": 100,
+          "a_pct": 29.0,
+          "b_pct": 11.0,
+          "delta_pp": 18.0,
+          "ci95": [
+            11.0,
+            26.0
+          ],
+          "ci90": [
+            12.0,
+            24.0
+          ],
+          "wins_losses": "+18/-0",
+          "p": 8e-06
+        }
+      }
+    },
+    "dory2_k2": {
+      "financebench": {
+        "irharness_vs_gold": {
+          "N": 150,
+          "a_pct": 42.67,
+          "b_pct": 36.67,
+          "delta_pp": 6.0,
+          "ci95": [
+            -3.33,
+            15.33
+          ],
+          "ci90": [
+            -1.33,
+            14.0
+          ],
+          "wins_losses": "+29/-20",
+          "p": 0.25287
+        },
+        "react_vs_gold": {
+          "N": 150,
+          "a_pct": 8.67,
+          "b_pct": 36.67,
+          "delta_pp": -28.0,
+          "ci95": [
+            -36.0,
+            -20.0
+          ],
+          "ci90": [
+            -34.67,
+            -21.33
+          ],
+          "wins_losses": "+3/-45",
+          "p": 0.0
+        },
+        "irharness_vs_react": {
+          "N": 150,
+          "a_pct": 42.67,
+          "b_pct": 8.67,
+          "delta_pp": 34.0,
+          "ci95": [
+            26.0,
+            42.0
+          ],
+          "ci90": [
+            27.33,
+            40.67
+          ],
+          "wins_losses": "+54/-3",
+          "p": 0.0
+        }
+      },
+      "contractnli": {
+        "irharness_vs_gold": {
+          "N": 100,
+          "a_pct": 56.0,
+          "b_pct": 82.0,
+          "delta_pp": -26.0,
+          "ci95": [
+            -36.0,
+            -16.0
+          ],
+          "ci90": [
+            -34.0,
+            -18.0
+          ],
+          "wins_losses": "+3/-29",
+          "p": 3e-06
+        },
+        "react_vs_gold": {
+          "N": 100,
+          "a_pct": 23.0,
+          "b_pct": 82.0,
+          "delta_pp": -59.0,
+          "ci95": [
+            -69.0,
+            -49.0
+          ],
+          "ci90": [
+            -67.0,
+            -51.0
+          ],
+          "wins_losses": "+0/-59",
+          "p": 0.0
+        },
+        "irharness_vs_react": {
+          "N": 100,
+          "a_pct": 56.0,
+          "b_pct": 23.0,
+          "delta_pp": 33.0,
+          "ci95": [
+            23.0,
+            43.0
+          ],
+          "ci90": [
+            25.0,
+            41.0
+          ],
+          "wins_losses": "+35/-2",
+          "p": 0.0
+        }
+      },
+      "qasper": {
+        "irharness_vs_gold": {
+          "N": 100,
+          "a_pct": 50.0,
+          "b_pct": 55.0,
+          "delta_pp": -5.0,
+          "ci95": [
+            -17.0,
+            7.0
+          ],
+          "ci90": [
+            -15.0,
+            5.0
+          ],
+          "wins_losses": "+15/-20",
+          "p": 0.49956
+        },
+        "react_vs_gold": {
+          "N": 100,
+          "a_pct": 2.0,
+          "b_pct": 55.0,
+          "delta_pp": -53.0,
+          "ci95": [
+            -63.0,
+            -43.0
+          ],
+          "ci90": [
+            -61.0,
+            -44.0
+          ],
+          "wins_losses": "+1/-54",
+          "p": 0.0
+        },
+        "irharness_vs_react": {
+          "N": 100,
+          "a_pct": 50.0,
+          "b_pct": 2.0,
+          "delta_pp": 48.0,
+          "ci95": [
+            38.0,
+            58.0
+          ],
+          "ci90": [
+            40.0,
+            56.0
+          ],
+          "wins_losses": "+48/-0",
+          "p": 0.0
+        }
+      },
+      "frames": {
+        "irharness_vs_gold": {
+          "N": 100,
+          "a_pct": 35.0,
+          "b_pct": 52.0,
+          "delta_pp": -17.0,
+          "ci95": [
+            -27.0,
+            -7.0
+          ],
+          "ci90": [
+            -25.0,
+            -8.0
+          ],
+          "wins_losses": "+6/-23",
+          "p": 0.002316
+        },
+        "react_vs_gold": {
+          "N": 100,
+          "a_pct": 15.0,
+          "b_pct": 52.0,
+          "delta_pp": -37.0,
+          "ci95": [
+            -48.0,
+            -26.0
+          ],
+          "ci90": [
+            -46.0,
+            -28.0
+          ],
+          "wins_losses": "+4/-41",
+          "p": 0.0
+        },
+        "irharness_vs_react": {
+          "N": 100,
+          "a_pct": 35.0,
+          "b_pct": 15.0,
+          "delta_pp": 20.0,
+          "ci95": [
+            11.0,
+            30.0
+          ],
+          "ci90": [
+            12.0,
+            28.0
+          ],
+          "wins_losses": "+24/-4",
+          "p": 0.00018
+        }
+      }
+    },
+    "dory2_k4": {
+      "financebench": {
+        "irharness_vs_gold": {
+          "N": 150,
+          "a_pct": 48.67,
+          "b_pct": 37.33,
+          "delta_pp": 11.33,
+          "ci95": [
+            2.0,
+            20.67
+          ],
+          "ci90": [
+            3.33,
+            19.33
+          ],
+          "wins_losses": "+35/-18",
+          "p": 0.027008
+        },
+        "react_vs_gold": {
+          "N": 150,
+          "a_pct": 14.0,
+          "b_pct": 37.33,
+          "delta_pp": -23.33,
+          "ci95": [
+            -32.0,
+            -14.67
+          ],
+          "ci90": [
+            -30.67,
+            -16.0
+          ],
+          "wins_losses": "+9/-44",
+          "p": 1e-06
+        },
+        "irharness_vs_react": {
+          "N": 150,
+          "a_pct": 48.67,
+          "b_pct": 14.0,
+          "delta_pp": 34.67,
+          "ci95": [
+            26.0,
+            43.33
+          ],
+          "ci90": [
+            27.33,
+            42.0
+          ],
+          "wins_losses": "+57/-5",
+          "p": 0.0
+        }
+      },
+      "contractnli": {
+        "irharness_vs_gold": {
+          "N": 100,
+          "a_pct": 63.0,
+          "b_pct": 84.0,
+          "delta_pp": -21.0,
+          "ci95": [
+            -30.0,
+            -13.0
+          ],
+          "ci90": [
+            -28.0,
+            -14.0
+          ],
+          "wins_losses": "+1/-22",
+          "p": 6e-06
+        },
+        "react_vs_gold": {
+          "N": 100,
+          "a_pct": 22.0,
+          "b_pct": 84.0,
+          "delta_pp": -62.0,
+          "ci95": [
+            -71.0,
+            -53.0
+          ],
+          "ci90": [
+            -70.0,
+            -54.0
+          ],
+          "wins_losses": "+0/-62",
+          "p": 0.0
+        },
+        "irharness_vs_react": {
+          "N": 100,
+          "a_pct": 63.0,
+          "b_pct": 22.0,
+          "delta_pp": 41.0,
+          "ci95": [
+            32.0,
+            51.0
+          ],
+          "ci90": [
+            33.0,
+            49.0
+          ],
+          "wins_losses": "+41/-0",
+          "p": 0.0
+        }
+      },
+      "qasper": {
+        "irharness_vs_gold": {
+          "N": 100,
+          "a_pct": 50.0,
+          "b_pct": 50.0,
+          "delta_pp": 0.0,
+          "ci95": [
+            -11.0,
+            11.0
+          ],
+          "ci90": [
+            -9.0,
+            9.0
+          ],
+          "wins_losses": "+16/-16",
+          "p": 1.0
+        },
+        "react_vs_gold": {
+          "N": 100,
+          "a_pct": 1.0,
+          "b_pct": 50.0,
+          "delta_pp": -49.0,
+          "ci95": [
+            -59.0,
+            -39.0
+          ],
+          "ci90": [
+            -57.0,
+            -41.0
+          ],
+          "wins_losses": "+0/-49",
+          "p": 0.0
+        },
+        "irharness_vs_react": {
+          "N": 100,
+          "a_pct": 50.0,
+          "b_pct": 1.0,
+          "delta_pp": 49.0,
+          "ci95": [
+            39.0,
+            59.0
+          ],
+          "ci90": [
+            41.0,
+            57.0
+          ],
+          "wins_losses": "+49/-0",
+          "p": 0.0
+        }
+      },
+      "frames": {
+        "irharness_vs_gold": {
+          "N": 100,
+          "a_pct": 45.0,
+          "b_pct": 46.0,
+          "delta_pp": -1.0,
+          "ci95": [
+            -11.0,
+            9.0
+          ],
+          "ci90": [
+            -9.0,
+            7.0
+          ],
+          "wins_losses": "+12/-13",
+          "p": 1.0
+        },
+        "react_vs_gold": {
+          "N": 100,
+          "a_pct": 28.0,
+          "b_pct": 46.0,
+          "delta_pp": -18.0,
+          "ci95": [
+            -28.0,
+            -8.0
+          ],
+          "ci90": [
+            -26.0,
+            -10.0
+          ],
+          "wins_losses": "+5/-23",
+          "p": 0.000912
+        },
+        "irharness_vs_react": {
+          "N": 100,
+          "a_pct": 45.0,
+          "b_pct": 28.0,
+          "delta_pp": 17.0,
+          "ci95": [
+            7.0,
+            27.0
+          ],
+          "ci90": [
+            9.0,
+            25.0
+          ],
+          "wins_losses": "+22/-5",
+          "p": 0.001514
+        }
+      }
+    }
+  },
+  "doc_length_crossover": {
+    "<20k": {
+      "N": 125,
+      "full_context_Acc": 40.0,
+      "irharness_Acc": 61.6,
+      "delta_Acc": 21.6,
+      "full_context_G_acc": 40.0,
+      "irharness_G_acc": 55.2
+    },
+    "20k-50k": {
+      "N": 87,
+      "full_context_Acc": 28.7,
+      "irharness_Acc": 58.6,
+      "delta_Acc": 29.9,
+      "full_context_G_acc": 26.4,
+      "irharness_G_acc": 50.6
+    },
+    "50k-180k": {
+      "N": 14,
+      "full_context_Acc": 14.3,
+      "irharness_Acc": 50.0,
+      "delta_Acc": 35.7,
+      "full_context_G_acc": 14.3,
+      "irharness_G_acc": 35.7
+    },
+    "180k-380k": {
+      "N": 59,
+      "full_context_Acc": 15.3,
+      "irharness_Acc": 44.1,
+      "delta_Acc": 28.8,
+      "full_context_G_acc": 10.2,
+      "irharness_G_acc": 37.3
+    },
+    ">380k (overflow)": {
+      "N": 165,
+      "full_context_Acc": 0.0,
+      "irharness_Acc": 42.4,
+      "delta_Acc": 42.4,
+      "full_context_G_acc": 0.0,
+      "irharness_G_acc": 29.1
+    }
+  },
+  "retrieval_matrix": {
+    "per_domain": {
+      "financebench": {
+        "closed_book": {
+          "N": 150,
+          "E": 0.0,
+          "F_given_E": 0.0,
+          "A_given_EF": 0.0,
+          "G_given_EFA": 0.0,
+          "Acc": 12.67,
+          "G_acc": 0.0,
+          "F": 100.0
+        },
+        "full_context": {
+          "N": 150,
+          "E": 34.0,
+          "F_given_E": 39.22,
+          "A_given_EF": 65.0,
+          "G_given_EFA": 76.92,
+          "Acc": 8.67,
+          "G_acc": 6.67,
+          "F": 13.33
+        },
+        "passive_nothink": {
+          "N": 150,
+          "E": 60.67,
+          "F_given_E": 100.0,
+          "A_given_EF": 37.36,
+          "G_given_EFA": 94.12,
+          "Acc": 30.67,
+          "G_acc": 21.33,
+          "F": 100.0
+        },
+        "passive_tokmatched": {
+          "N": 150,
+          "E": 60.67,
+          "F_given_E": 46.15,
+          "A_given_EF": 64.29,
+          "G_given_EFA": 100.0,
+          "Acc": 22.0,
+          "G_acc": 18.0,
+          "F": 40.0
+        },
+        "generic_react": {
+          "N": 150,
+          "E": 70.0,
+          "F_given_E": 85.71,
+          "A_given_EF": 60.0,
+          "G_given_EFA": 98.15,
+          "Acc": 44.0,
+          "G_acc": 35.33,
+          "F": 77.33
+        },
+        "active_bm25": {
+          "N": 150,
+          "E": 72.67,
+          "F_given_E": 84.4,
+          "A_given_EF": 57.61,
+          "G_given_EFA": 96.23,
+          "Acc": 48.67,
+          "G_acc": 34.0,
+          "F": 84.0
+        },
+        "active_bm25_rerank": {
+          "N": 150,
+          "E": 64.0,
+          "F_given_E": 81.25,
+          "A_given_EF": 46.15,
+          "G_given_EFA": 97.22,
+          "Acc": 39.33,
+          "G_acc": 23.33,
+          "F": 82.67
+        },
+        "active_qwen3_rerank": {
+          "N": 150,
+          "E": 65.33,
+          "F_given_E": 86.73,
+          "A_given_EF": 55.29,
+          "G_given_EFA": 95.74,
+          "Acc": 48.0,
+          "G_acc": 30.0,
+          "F": 84.67
+        },
+        "active_bgem3_hybrid_rerank": {
+          "N": 150,
+          "E": 68.67,
+          "F_given_E": 82.52,
+          "A_given_EF": 55.29,
+          "G_given_EFA": 97.87,
+          "Acc": 46.0,
+          "G_acc": 30.67,
+          "F": 84.0
+        }
+      },
+      "docfinqa": {
+        "closed_book": {
+          "N": 100,
+          "E": 0.0,
+          "F_given_E": 0.0,
+          "A_given_EF": 0.0,
+          "G_given_EFA": 0.0,
+          "Acc": 2.0,
+          "G_acc": 0.0,
+          "F": 100.0
+        },
+        "full_context": {
+          "N": 100,
+          "E": 31.0,
+          "F_given_E": 9.68,
+          "A_given_EF": 33.33,
+          "G_given_EFA": 0.0,
+          "Acc": 2.0,
+          "G_acc": 1.0,
+          "F": 4.0
+        },
+        "passive_nothink": {
+          "N": 100,
+          "E": 75.0,
+          "F_given_E": 100.0,
+          "A_given_EF": 25.33,
+          "G_given_EFA": 84.21,
+          "Acc": 22.0,
+          "G_acc": 17.0,
+          "F": 100.0
+        },
+        "passive_tokmatched": {
+          "N": 100,
+          "E": 75.0,
+          "F_given_E": 56.0,
+          "A_given_EF": 66.67,
+          "G_given_EFA": 78.57,
+          "Acc": 34.0,
+          "G_acc": 25.0,
+          "F": 51.0
+        },
+        "generic_react": {
+          "N": 100,
+          "E": 39.0,
+          "F_given_E": 79.49,
+          "A_given_EF": 64.52,
+          "G_given_EFA": 100.0,
+          "Acc": 31.0,
+          "G_acc": 25.0,
+          "F": 53.0
+        },
+        "active_bm25": {
+          "N": 100,
+          "E": 45.0,
+          "F_given_E": 93.33,
+          "A_given_EF": 61.9,
+          "G_given_EFA": 100.0,
+          "Acc": 36.0,
+          "G_acc": 30.0,
+          "F": 94.0
+        },
+        "active_bm25_rerank": {
+          "N": 100,
+          "E": 46.0,
+          "F_given_E": 91.3,
+          "A_given_EF": 64.29,
+          "G_given_EFA": 100.0,
+          "Acc": 36.0,
+          "G_acc": 30.0,
+          "F": 95.0
+        },
+        "active_qwen3_rerank": {
+          "N": 100,
+          "E": 51.0,
+          "F_given_E": 90.2,
+          "A_given_EF": 58.7,
+          "G_given_EFA": 100.0,
+          "Acc": 35.0,
+          "G_acc": 29.0,
+          "F": 94.0
+        },
+        "active_bgem3_hybrid_rerank": {
+          "N": 100,
+          "E": 46.0,
+          "F_given_E": 91.3,
+          "A_given_EF": 57.14,
+          "G_given_EFA": 100.0,
+          "Acc": 38.0,
+          "G_acc": 27.0,
+          "F": 96.0
+        }
+      },
+      "contractnli": {
+        "full_context": {
+          "N": 100,
+          "E": 100.0,
+          "F_given_E": 45.0,
+          "A_given_EF": 91.11,
+          "G_given_EFA": 100.0,
+          "Acc": 41.0,
+          "G_acc": 41.0,
+          "F": 45.0
+        },
+        "passive_nothink": {
+          "N": 100,
+          "E": 82.0,
+          "F_given_E": 100.0,
+          "A_given_EF": 82.93,
+          "G_given_EFA": 94.12,
+          "Acc": 80.0,
+          "G_acc": 64.0,
+          "F": 100.0
+        },
+        "passive_tokmatched": {
+          "N": 100,
+          "E": 82.0,
+          "F_given_E": 62.2,
+          "A_given_EF": 90.2,
+          "G_given_EFA": 100.0,
+          "Acc": 50.0,
+          "G_acc": 46.0,
+          "F": 56.0
+        },
+        "generic_react": {
+          "N": 100,
+          "E": 80.0,
+          "F_given_E": 77.5,
+          "A_given_EF": 82.26,
+          "G_given_EFA": 100.0,
+          "Acc": 53.0,
+          "G_acc": 51.0,
+          "F": 67.0
+        },
+        "active_bm25": {
+          "N": 100,
+          "E": 83.0,
+          "F_given_E": 91.57,
+          "A_given_EF": 88.16,
+          "G_given_EFA": 97.01,
+          "Acc": 76.0,
+          "G_acc": 65.0,
+          "F": 92.0
+        },
+        "active_bm25_rerank": {
+          "N": 100,
+          "E": 85.0,
+          "F_given_E": 89.41,
+          "A_given_EF": 82.89,
+          "G_given_EFA": 95.24,
+          "Acc": 72.0,
+          "G_acc": 60.0,
+          "F": 89.0
+        },
+        "active_qwen3_rerank": {
+          "N": 100,
+          "E": 84.0,
+          "F_given_E": 90.48,
+          "A_given_EF": 86.84,
+          "G_given_EFA": 96.97,
+          "Acc": 72.0,
+          "G_acc": 64.0,
+          "F": 90.0
+        },
+        "active_bgem3_hybrid_rerank": {
+          "N": 100,
+          "E": 89.0,
+          "F_given_E": 89.89,
+          "A_given_EF": 87.5,
+          "G_given_EFA": 98.57,
+          "Acc": 75.0,
+          "G_acc": 69.0,
+          "F": 90.0
+        }
+      },
+      "qasper": {
+        "closed_book": {
+          "N": 100,
+          "E": 0.0,
+          "F_given_E": 0.0,
+          "A_given_EF": 0.0,
+          "G_given_EFA": 0.0,
+          "Acc": 7.0,
+          "G_acc": 0.0,
+          "F": 100.0
+        },
+        "full_context": {
+          "N": 100,
+          "E": 100.0,
+          "F_given_E": 55.0,
+          "A_given_EF": 54.55,
+          "G_given_EFA": 96.67,
+          "Acc": 30.0,
+          "G_acc": 29.0,
+          "F": 55.0
+        },
+        "passive_nothink": {
+          "N": 100,
+          "E": 81.0,
+          "F_given_E": 100.0,
+          "A_given_EF": 39.51,
+          "G_given_EFA": 90.62,
+          "Acc": 36.0,
+          "G_acc": 29.0,
+          "F": 100.0
+        },
+        "passive_tokmatched": {
+          "N": 100,
+          "E": 81.0,
+          "F_given_E": 49.38,
+          "A_given_EF": 65.0,
+          "G_given_EFA": 96.15,
+          "Acc": 27.0,
+          "G_acc": 25.0,
+          "F": 48.0
+        },
+        "generic_react": {
+          "N": 100,
+          "E": 82.0,
+          "F_given_E": 86.59,
+          "A_given_EF": 54.93,
+          "G_given_EFA": 100.0,
+          "Acc": 44.0,
+          "G_acc": 39.0,
+          "F": 87.0
+        },
+        "active_bm25": {
+          "N": 100,
+          "E": 76.0,
+          "F_given_E": 98.68,
+          "A_given_EF": 56.0,
+          "G_given_EFA": 100.0,
+          "Acc": 46.0,
+          "G_acc": 42.0,
+          "F": 98.0
+        },
+        "active_bm25_rerank": {
+          "N": 100,
+          "E": 82.0,
+          "F_given_E": 98.78,
+          "A_given_EF": 46.91,
+          "G_given_EFA": 94.74,
+          "Acc": 43.0,
+          "G_acc": 36.0,
+          "F": 99.0
+        },
+        "active_qwen3_rerank": {
+          "N": 100,
+          "E": 79.0,
+          "F_given_E": 96.2,
+          "A_given_EF": 53.95,
+          "G_given_EFA": 97.56,
+          "Acc": 47.0,
+          "G_acc": 40.0,
+          "F": 97.0
+        },
+        "active_bgem3_hybrid_rerank": {
+          "N": 100,
+          "E": 81.0,
+          "F_given_E": 97.53,
+          "A_given_EF": 49.37,
+          "G_given_EFA": 97.44,
+          "Acc": 46.0,
+          "G_acc": 38.0,
+          "F": 96.0
+        }
+      },
+      "frames": {
+        "closed_book": {
+          "N": 100,
+          "E": 0.0,
+          "F_given_E": 0.0,
+          "A_given_EF": 0.0,
+          "G_given_EFA": 0.0,
+          "Acc": 9.0,
+          "G_acc": 0.0,
+          "F": 97.0
+        },
+        "passive_nothink": {
+          "N": 100,
+          "E": 100.0,
+          "F_given_E": 100.0,
+          "A_given_EF": 33.0,
+          "G_given_EFA": 100.0,
+          "Acc": 33.0,
+          "G_acc": 33.0,
+          "F": 100.0
+        },
+        "passive_tokmatched": {
+          "N": 100,
+          "E": 100.0,
+          "F_given_E": 26.0,
+          "A_given_EF": 65.38,
+          "G_given_EFA": 100.0,
+          "Acc": 17.0,
+          "G_acc": 17.0,
+          "F": 26.0
+        },
+        "generic_react": {
+          "N": 100,
+          "E": 92.0,
+          "F_given_E": 53.26,
+          "A_given_EF": 79.59,
+          "G_given_EFA": 100.0,
+          "Acc": 39.0,
+          "G_acc": 39.0,
+          "F": 50.0
+        },
+        "active_bm25": {
+          "N": 100,
+          "E": 94.0,
+          "F_given_E": 88.3,
+          "A_given_EF": 53.01,
+          "G_given_EFA": 100.0,
+          "Acc": 44.0,
+          "G_acc": 44.0,
+          "F": 89.0
+        },
+        "active_bm25_rerank": {
+          "N": 100,
+          "E": 95.0,
+          "F_given_E": 90.53,
+          "A_given_EF": 59.3,
+          "G_given_EFA": 96.08,
+          "Acc": 52.0,
+          "G_acc": 49.0,
+          "F": 91.0
+        },
+        "active_qwen3_rerank": {
+          "N": 100,
+          "E": 96.0,
+          "F_given_E": 88.54,
+          "A_given_EF": 49.41,
+          "G_given_EFA": 100.0,
+          "Acc": 42.0,
+          "G_acc": 42.0,
+          "F": 89.0
+        },
+        "active_bgem3_hybrid_rerank": {
+          "N": 100,
+          "E": 92.0,
+          "F_given_E": 91.3,
+          "A_given_EF": 52.38,
+          "G_given_EFA": 97.73,
+          "Acc": 46.0,
+          "G_acc": 43.0,
+          "F": 91.0
+        }
+      }
+    },
+    "pooled_vs_bm25": {
+      "passive_nothink": {
+        "Acc": {
+          "N": 550,
+          "a_pct": 50.0,
+          "b_pct": 39.45,
+          "delta_pp": 10.55,
+          "ci95": [
+            5.64,
+            15.27
+          ],
+          "ci90": [
+            6.36,
+            14.55
+          ],
+          "wins_losses": "+120/-62",
+          "p": 2.1e-05,
+          "q_fdr": 9.4e-05
+        },
+        "G_acc": {
+          "N": 550,
+          "a_pct": 42.18,
+          "b_pct": 31.82,
+          "delta_pp": 10.36,
+          "ci95": [
+            5.64,
+            14.91
+          ],
+          "ci90": [
+            6.54,
+            14.18
+          ],
+          "wins_losses": "+115/-58",
+          "p": 1.8e-05,
+          "q_fdr": 9.4e-05
+        },
+        "E": {
+          "N": 550,
+          "a_pct": 74.0,
+          "b_pct": 78.0,
+          "delta_pp": -4.0,
+          "ci95": [
+            -8.18,
+            0.0
+          ],
+          "ci90": [
+            -7.45,
+            -0.55
+          ],
+          "wins_losses": "+58/-80",
+          "p": 0.073451,
+          "q_fdr": 0.146902
+        },
+        "Acc_audit_mistral": {
+          "N": 550,
+          "a_pct": 50.18,
+          "b_pct": 39.64,
+          "delta_pp": 10.55,
+          "ci95": [
+            5.82,
+            15.27
+          ],
+          "ci90": [
+            6.55,
+            14.55
+          ],
+          "wins_losses": "+119/-61",
+          "p": 1.8e-05
+        }
+      },
+      "passive_tokmatched": {
+        "Acc": {
+          "N": 550,
+          "a_pct": 50.0,
+          "b_pct": 29.27,
+          "delta_pp": 20.73,
+          "ci95": [
+            16.0,
+            25.45
+          ],
+          "ci90": [
+            16.73,
+            24.73
+          ],
+          "wins_losses": "+156/-42",
+          "p": 0.0,
+          "q_fdr": 0.0
+        },
+        "G_acc": {
+          "N": 550,
+          "a_pct": 42.18,
+          "b_pct": 25.45,
+          "delta_pp": 16.73,
+          "ci95": [
+            12.18,
+            21.27
+          ],
+          "ci90": [
+            12.91,
+            20.55
+          ],
+          "wins_losses": "+133/-41",
+          "p": 0.0,
+          "q_fdr": 0.0
+        },
+        "E": {
+          "N": 550,
+          "a_pct": 74.0,
+          "b_pct": 78.0,
+          "delta_pp": -4.0,
+          "ci95": [
+            -8.18,
+            0.18
+          ],
+          "ci90": [
+            -7.45,
+            -0.36
+          ],
+          "wins_losses": "+58/-80",
+          "p": 0.073451,
+          "q_fdr": 0.146902
+        },
+        "Acc_audit_mistral": {
+          "N": 550,
+          "a_pct": 50.18,
+          "b_pct": 29.45,
+          "delta_pp": 20.73,
+          "ci95": [
+            16.0,
+            25.45
+          ],
+          "ci90": [
+            16.73,
+            24.73
+          ],
+          "wins_losses": "+159/-45",
+          "p": 0.0
+        }
+      },
+      "generic_react": {
+        "Acc": {
+          "N": 550,
+          "a_pct": 50.0,
+          "b_pct": 42.36,
+          "delta_pp": 7.64,
+          "ci95": [
+            3.63,
+            11.82
+          ],
+          "ci90": [
+            4.18,
+            11.09
+          ],
+          "wins_losses": "+89/-47",
+          "p": 0.000399,
+          "q_fdr": 0.001436
+        },
+        "G_acc": {
+          "N": 550,
+          "a_pct": 42.18,
+          "b_pct": 37.64,
+          "delta_pp": 4.55,
+          "ci95": [
+            0.73,
+            8.36
+          ],
+          "ci90": [
+            1.27,
+            7.82
+          ],
+          "wins_losses": "+70/-45",
+          "p": 0.024794,
+          "q_fdr": 0.074382
+        },
+        "E": {
+          "N": 550,
+          "a_pct": 74.0,
+          "b_pct": 72.36,
+          "delta_pp": 1.64,
+          "ci95": [
+            -1.45,
+            4.73
+          ],
+          "ci90": [
+            -0.91,
+            4.18
+          ],
+          "wins_losses": "+43/-34",
+          "p": 0.362032,
+          "q_fdr": 0.543048
+        },
+        "Acc_audit_mistral": {
+          "N": 550,
+          "a_pct": 50.18,
+          "b_pct": 42.36,
+          "delta_pp": 7.82,
+          "ci95": [
+            3.64,
+            12.0
+          ],
+          "ci90": [
+            4.36,
+            11.27
+          ],
+          "wins_losses": "+90/-47",
+          "p": 0.0003
+        }
+      },
+      "active_bm25_rerank": {
+        "Acc": {
+          "N": 550,
+          "a_pct": 50.0,
+          "b_pct": 47.64,
+          "delta_pp": 2.36,
+          "ci95": [
+            -0.91,
+            5.64
+          ],
+          "ci90": [
+            -0.36,
+            5.09
+          ],
+          "wins_losses": "+48/-35",
+          "p": 0.18746,
+          "q_fdr": 0.337428
+        },
+        "G_acc": {
+          "N": 550,
+          "a_pct": 42.18,
+          "b_pct": 38.18,
+          "delta_pp": 4.0,
+          "ci95": [
+            0.55,
+            7.45
+          ],
+          "ci90": [
+            1.09,
+            6.91
+          ],
+          "wins_losses": "+59/-37",
+          "p": 0.031548,
+          "q_fdr": 0.081123
+        },
+        "E": {
+          "N": 550,
+          "a_pct": 74.0,
+          "b_pct": 73.45,
+          "delta_pp": 0.55,
+          "ci95": [
+            -2.91,
+            4.0
+          ],
+          "ci90": [
+            -2.36,
+            3.45
+          ],
+          "wins_losses": "+48/-45",
+          "p": 0.835846,
+          "q_fdr": 0.940327
+        },
+        "Acc_audit_mistral": {
+          "N": 550,
+          "a_pct": 50.18,
+          "b_pct": 48.18,
+          "delta_pp": 2.0,
+          "ci95": [
+            -1.27,
+            5.45
+          ],
+          "ci90": [
+            -0.91,
+            4.91
+          ],
+          "wins_losses": "+52/-41",
+          "p": 0.299732
+        }
+      },
+      "active_qwen3_rerank": {
+        "Acc": {
+          "N": 550,
+          "a_pct": 50.0,
+          "b_pct": 48.73,
+          "delta_pp": 1.27,
+          "ci95": [
+            -2.18,
+            4.73
+          ],
+          "ci90": [
+            -1.64,
+            4.18
+          ],
+          "wins_losses": "+49/-42",
+          "p": 0.529602,
+          "q_fdr": 0.680917
+        },
+        "G_acc": {
+          "N": 550,
+          "a_pct": 42.18,
+          "b_pct": 40.0,
+          "delta_pp": 2.18,
+          "ci95": [
+            -1.27,
+            5.82
+          ],
+          "ci90": [
+            -0.73,
+            5.09
+          ],
+          "wins_losses": "+53/-41",
+          "p": 0.256442,
+          "q_fdr": 0.419632
+        },
+        "E": {
+          "N": 550,
+          "a_pct": 74.0,
+          "b_pct": 74.18,
+          "delta_pp": -0.18,
+          "ci95": [
+            -3.45,
+            2.91
+          ],
+          "ci90": [
+            -2.91,
+            2.36
+          ],
+          "wins_losses": "+39/-40",
+          "p": 1.0,
+          "q_fdr": 1.0
+        },
+        "Acc_audit_mistral": {
+          "N": 550,
+          "a_pct": 50.18,
+          "b_pct": 49.09,
+          "delta_pp": 1.09,
+          "ci95": [
+            -2.55,
+            4.73
+          ],
+          "ci90": [
+            -2.0,
+            4.18
+          ],
+          "wins_losses": "+54/-48",
+          "p": 0.620768
+        }
+      },
+      "active_bgem3_hybrid_rerank": {
+        "Acc": {
+          "N": 550,
+          "a_pct": 50.0,
+          "b_pct": 49.82,
+          "delta_pp": 0.18,
+          "ci95": [
+            -3.45,
+            3.64
+          ],
+          "ci90": [
+            -2.73,
+            3.09
+          ],
+          "wins_losses": "+49/-48",
+          "p": 1.0,
+          "q_fdr": 1.0
+        },
+        "G_acc": {
+          "N": 550,
+          "a_pct": 42.18,
+          "b_pct": 40.55,
+          "delta_pp": 1.64,
+          "ci95": [
+            -1.82,
+            5.1
+          ],
+          "ci90": [
+            -1.27,
+            4.55
+          ],
+          "wins_losses": "+52/-43",
+          "p": 0.41191,
+          "q_fdr": 0.570337
+        },
+        "E": {
+          "N": 550,
+          "a_pct": 74.0,
+          "b_pct": 74.73,
+          "delta_pp": -0.73,
+          "ci95": [
+            -4.0,
+            2.73
+          ],
+          "ci90": [
+            -3.64,
+            2.0
+          ],
+          "wins_losses": "+43/-47",
+          "p": 0.752033,
+          "q_fdr": 0.90244
+        },
+        "Acc_audit_mistral": {
+          "N": 550,
+          "a_pct": 50.18,
+          "b_pct": 48.73,
+          "delta_pp": 1.45,
+          "ci95": [
+            -2.18,
+            5.09
+          ],
+          "ci90": [
+            -1.45,
+            4.36
+          ],
+          "wins_losses": "+55/-47",
+          "p": 0.488434
+        }
+      }
+    }
+  },
+  "second_reader_gemma4": {
+    "financebench": {
+      "generic_react": {
+        "N": 150,
+        "E": 55.33,
+        "F_given_E": 90.36,
+        "A_given_EF": 42.67,
+        "G_given_EFA": 93.75,
+        "Acc": 32.67,
+        "G_acc": 20.0,
+        "F": 93.33
+      },
+      "active_bm25": {
+        "N": 150,
+        "E": 56.67,
+        "F_given_E": 95.29,
+        "A_given_EF": 48.15,
+        "G_given_EFA": 94.87,
+        "Acc": 37.33,
+        "G_acc": 24.67,
+        "F": 96.67
+      },
+      "active_bm25_rerank": {
+        "N": 150,
+        "E": 53.33,
+        "F_given_E": 96.25,
+        "A_given_EF": 41.56,
+        "G_given_EFA": 100.0,
+        "Acc": 35.33,
+        "G_acc": 21.33,
+        "F": 96.0
+      },
+      "active_qwen3_rerank": {
+        "N": 150,
+        "E": 58.67,
+        "F_given_E": 97.73,
+        "A_given_EF": 50.0,
+        "G_given_EFA": 95.35,
+        "Acc": 44.67,
+        "G_acc": 27.33,
+        "F": 98.67
+      }
+    },
+    "frames": {
+      "generic_react": {
+        "N": 100,
+        "E": 64.0,
+        "F_given_E": 85.94,
+        "A_given_EF": 40.0,
+        "G_given_EFA": 95.45,
+        "Acc": 25.0,
+        "G_acc": 21.0,
+        "F": 84.0
+      },
+      "active_bm25": {
+        "N": 100,
+        "E": 100.0,
+        "F_given_E": 98.0,
+        "A_given_EF": 26.53,
+        "G_given_EFA": 100.0,
+        "Acc": 26.0,
+        "G_acc": 26.0,
+        "F": 98.0
+      },
+      "active_bm25_rerank": {
+        "N": 100,
+        "E": 95.0,
+        "F_given_E": 87.37,
+        "A_given_EF": 36.14,
+        "G_given_EFA": 100.0,
+        "Acc": 33.0,
+        "G_acc": 30.0,
+        "F": 87.0
+      },
+      "active_qwen3_rerank": {
+        "N": 100,
+        "E": 94.0,
+        "F_given_E": 89.36,
+        "A_given_EF": 36.9,
+        "G_given_EFA": 100.0,
+        "Acc": 33.0,
+        "G_acc": 31.0,
+        "F": 89.0
+      }
+    }
+  },
+  "primitive_proofs": {
+    "run_python_fb150": {
+      "N": 150,
+      "a_pct": 48.67,
+      "b_pct": 46.0,
+      "delta_pp": 2.67,
+      "ci95": [
+        -4.67,
+        10.0
+      ],
+      "ci90": [
+        -4.0,
+        9.33
+      ],
+      "wins_losses": "+19/-15",
+      "p": 0.607591
+    },
+    "run_python_fb150_numeric": {
+      "N": 126,
+      "a_pct": 44.44,
+      "b_pct": 44.44,
+      "delta_pp": 0.0,
+      "ci95": [
+        -7.94,
+        7.94
+      ],
+      "ci90": [
+        -7.14,
+        7.14
+      ],
+      "wins_losses": "+14/-14",
+      "p": 1.0
+    },
+    "run_python_docfinqa100": {
+      "N": 100,
+      "a_pct": 36.0,
+      "b_pct": 38.0,
+      "delta_pp": -2.0,
+      "ci95": [
+        -10.0,
+        6.0
+      ],
+      "ci90": [
+        -9.0,
+        5.0
+      ],
+      "wins_losses": "+7/-9",
+      "p": 0.803619
+    },
+    "run_python_finance250_pooled": {
+      "N": 250,
+      "a_pct": 43.6,
+      "b_pct": 42.8,
+      "delta_pp": 0.8,
+      "ci95": [
+        -4.8,
+        6.4
+      ],
+      "ci90": [
+        -4.0,
+        5.6
+      ],
+      "wins_losses": "+26/-24",
+      "p": 0.887725
+    },
+    "run_python_finance_numeric_pooled": {
+      "N": 226,
+      "a_pct": 40.71,
+      "b_pct": 41.59,
+      "delta_pp": -0.88,
+      "ci95": [
+        -6.64,
+        4.87
+      ],
+      "ci90": [
+        -5.75,
+        3.98
+      ],
+      "wins_losses": "+21/-23",
+      "p": 0.880396
+    },
+    "ledger_fb150_3seed_Gacc": {
+      "N_items": 150,
+      "a_mean_sd": [
+        33.11,
+        2.78
+      ],
+      "b_mean_sd": [
+        33.56,
+        3.91
+      ],
+      "delta_pp": -0.44,
+      "se_pp": 2.42,
+      "t": -0.184,
+      "ci95": [
+        -5.11,
+        4.22
+      ],
+      "p": 0.93191
+    },
+    "ledger_fb150_3seed_Acc": {
+      "N_items": 150,
+      "a_mean_sd": [
+        46.44,
+        1.39
+      ],
+      "b_mean_sd": [
+        47.56,
+        3.01
+      ],
+      "delta_pp": -1.11,
+      "se_pp": 2.59,
+      "t": -0.429,
+      "ci95": [
+        -6.22,
+        4.0
+      ],
+      "p": 0.72963
+    },
+    "ledger_frames_comp0_3seed_Gacc": {
+      "N_items": 100,
+      "a_mean_sd": [
+        47.33,
+        3.06
+      ],
+      "b_mean_sd": [
+        46.0,
+        4.36
+      ],
+      "delta_pp": 1.33,
+      "se_pp": 2.68,
+      "t": 0.498,
+      "ci95": [
+        -3.67,
+        6.67
+      ],
+      "p": 0.71903
+    },
+    "ledger_frames_comp70_3seed_Gacc": {
+      "N_items": 100,
+      "a_mean_sd": [
+        45.67,
+        3.21
+      ],
+      "b_mean_sd": [
+        44.0,
+        2.0
+      ],
+      "delta_pp": 1.67,
+      "se_pp": 2.48,
+      "t": 0.672,
+      "ci95": [
+        -3.33,
+        6.34
+      ],
+      "p": 0.59904
+    },
+    "ledger_frames_comp100_3seed_Gacc": {
+      "N_items": 100,
+      "a_mean_sd": [
+        35.67,
+        1.53
+      ],
+      "b_mean_sd": [
+        26.0,
+        4.36
+      ],
+      "delta_pp": 9.67,
+      "se_pp": 2.81,
+      "t": 3.434,
+      "ci95": [
+        4.33,
+        15.33
+      ],
+      "p": 0.001
+    }
+  },
+  "spillover_heatmap": {
+    "IRHarness_vs_ReAct_pooled": {
+      "E": 1.64,
+      "F_given_E": 14.29,
+      "A_given_EF": -3.96,
+      "G_given_EFA": -1.23,
+      "Acc": 7.64,
+      "G_acc": 4.54
+    },
+    "run_python_FinanceBench150": {
+      "E": -1.33,
+      "F_given_E": 3.32,
+      "A_given_EF": -3.5,
+      "G_given_EFA": -1.95,
+      "Acc": 2.67,
+      "G_acc": -2.0
+    },
+    "run_python_DocFinQA100": {
+      "E": -1.0,
+      "F_given_E": 2.03,
+      "A_given_EF": 2.38,
+      "G_given_EFA": 0.0,
+      "Acc": -2.0,
+      "G_acc": 0.0
+    },
+    "ReceiptLedger_FB150_s101": {
+      "E": 0.66,
+      "F_given_E": -8.28,
+      "A_given_EF": 10.01,
+      "G_given_EFA": -1.73,
+      "Acc": 1.33,
+      "G_acc": 2.0
+    },
+    "ReceiptLedger_FRAMES_comp70_s101": {
+      "E": 4.0,
+      "F_given_E": -3.02,
+      "A_given_EF": -3.71,
+      "G_given_EFA": 2.22,
+      "Acc": -3.0,
+      "G_acc": -2.0
+    },
+    "ReceiptLedger_FRAMES_comp100_s101": {
+      "E": 0.0,
+      "F_given_E": -4.0,
+      "A_given_EF": 10.5,
+      "G_given_EFA": 9.25,
+      "Acc": 9.0,
+      "G_acc": 11.0
+    },
+    "StepA_Dory2_K1_FRAMES": {
+      "E": 4.0,
+      "F_given_E": 58.55,
+      "A_given_EF": -12.67,
+      "G_given_EFA": -22.22,
+      "Acc": 26.0,
+      "G_acc": 19.0
+    },
+    "StepA_Dory2_K2_FRAMES": {
+      "E": 2.0,
+      "F_given_E": 57.79,
+      "A_given_EF": -38.6,
+      "G_given_EFA": -28.57,
+      "Acc": 29.0,
+      "G_acc": 19.0
+    },
+    "StepA_Dory2_K4_FRAMES": {
+      "E": -1.0,
+      "F_given_E": 56.08,
+      "A_given_EF": -12.84,
+      "G_given_EFA": -31.11,
+      "Acc": 33.0,
+      "G_acc": 19.0
+    },
+    "StepA_Qwen3_4B_FRAMES": {
+      "E": 10.0,
+      "F_given_E": 46.53,
+      "A_given_EF": 0.0,
+      "G_given_EFA": 0.0,
+      "Acc": 16.0,
+      "G_acc": 10.0
+    }
+  },
+  "step_a_did": {
+    "dory2_k1": {
+      "contractnli": {
+        "Acc": {
+          "N": 100,
+          "unmod": 13.0,
+          "ctx_only": 20.0,
+          "fin_only": 23.0,
+          "full": 42.0,
+          "did_pp": 12.0,
+          "ci95": [
+            -1.0,
+            24.0
+          ],
+          "p": 0.09359,
+          "vs_ctx": {
+            "N": 100,
+            "a_pct": 42.0,
+            "b_pct": 20.0,
+            "delta_pp": 22.0,
+            "ci95": [
+              11.0,
+              33.0
+            ],
+            "ci90": [
+              13.0,
+              31.0
+            ],
+            "wins_losses": "+29/-7",
+            "p": 0.000313
+          },
+          "vs_fin": {
+            "N": 100,
+            "a_pct": 42.0,
+            "b_pct": 23.0,
+            "delta_pp": 19.0,
+            "ci95": [
+              9.0,
+              29.0
+            ],
+            "ci90": [
+              10.0,
+              27.0
+            ],
+            "wins_losses": "+25/-6",
+            "p": 0.000878
+          },
+          "q_fdr": 0.178267
+        },
+        "F": {
+          "N": 100,
+          "unmod": 14.0,
+          "ctx_only": 22.0,
+          "fin_only": 26.0,
+          "full": 50.0,
+          "did_pp": 16.0,
+          "ci95": [
+            2.0,
+            30.0
+          ],
+          "p": 0.0411,
+          "vs_ctx": {
+            "N": 100,
+            "a_pct": 50.0,
+            "b_pct": 22.0,
+            "delta_pp": 28.0,
+            "ci95": [
+              16.0,
+              40.0
+            ],
+            "ci90": [
+              18.0,
+              38.0
+            ],
+            "wins_losses": "+36/-8",
+            "p": 2.5e-05
+          },
+          "vs_fin": {
+            "N": 100,
+            "a_pct": 50.0,
+            "b_pct": 26.0,
+            "delta_pp": 24.0,
+            "ci95": [
+              13.0,
+              35.0
+            ],
+            "ci90": [
+              14.0,
+              34.0
+            ],
+            "wins_losses": "+32/-8",
+            "p": 0.000182
+          },
+          "q_fdr": 0.091333
+        }
+      },
+      "qasper": {
+        "Acc": {
+          "N": 100,
+          "unmod": 1.0,
+          "ctx_only": 1.0,
+          "fin_only": 30.0,
+          "full": 34.0,
+          "did_pp": 4.0,
+          "ci95": [
+            -4.0,
+            12.0
+          ],
+          "p": 0.48815,
+          "vs_ctx": {
+            "N": 100,
+            "a_pct": 34.0,
+            "b_pct": 1.0,
+            "delta_pp": 33.0,
+            "ci95": [
+              24.0,
+              42.0
+            ],
+            "ci90": [
+              25.0,
+              41.0
+            ],
+            "wins_losses": "+33/-0",
+            "p": 0.0
+          },
+          "vs_fin": {
+            "N": 100,
+            "a_pct": 34.0,
+            "b_pct": 30.0,
+            "delta_pp": 4.0,
+            "ci95": [
+              -3.0,
+              11.0
+            ],
+            "ci90": [
+              -2.0,
+              10.0
+            ],
+            "wins_losses": "+9/-5",
+            "p": 0.42395
+          },
+          "q_fdr": 0.574294
+        },
+        "F": {
+          "N": 100,
+          "unmod": 2.0,
+          "ctx_only": 4.0,
+          "fin_only": 78.0,
+          "full": 88.0,
+          "did_pp": 8.0,
+          "ci95": [
+            -1.0,
+            17.0
+          ],
+          "p": 0.13599,
+          "vs_ctx": {
+            "N": 100,
+            "a_pct": 88.0,
+            "b_pct": 4.0,
+            "delta_pp": 84.0,
+            "ci95": [
+              77.0,
+              91.0
+            ],
+            "ci90": [
+              78.0,
+              90.0
+            ],
+            "wins_losses": "+84/-0",
+            "p": 0.0
+          },
+          "vs_fin": {
+            "N": 100,
+            "a_pct": 88.0,
+            "b_pct": 78.0,
+            "delta_pp": 10.0,
+            "ci95": [
+              3.0,
+              18.0
+            ],
+            "ci90": [
+              4.0,
+              16.0
+            ],
+            "wins_losses": "+13/-3",
+            "p": 0.021271
+          },
+          "q_fdr": 0.215393
+        }
+      },
+      "frames": {
+        "Acc": {
+          "N": 100,
+          "unmod": 3.0,
+          "ctx_only": 6.0,
+          "fin_only": 19.0,
+          "full": 29.0,
+          "did_pp": 7.0,
+          "ci95": [
+            -2.0,
+            15.0
+          ],
+          "p": 0.16948,
+          "vs_ctx": {
+            "N": 100,
+            "a_pct": 29.0,
+            "b_pct": 6.0,
+            "delta_pp": 23.0,
+            "ci95": [
+              15.0,
+              32.0
+            ],
+            "ci90": [
+              16.0,
+              30.0
+            ],
+            "wins_losses": "+24/-1",
+            "p": 2e-06
+          },
+          "vs_fin": {
+            "N": 100,
+            "a_pct": 29.0,
+            "b_pct": 19.0,
+            "delta_pp": 10.0,
+            "ci95": [
+              2.0,
+              18.0
+            ],
+            "ci90": [
+              3.0,
+              17.0
+            ],
+            "wins_losses": "+14/-4",
+            "p": 0.030884
+          },
+          "q_fdr": 0.236938
+        },
+        "F": {
+          "N": 100,
+          "unmod": 4.0,
+          "ctx_only": 6.0,
+          "fin_only": 34.0,
+          "full": 62.0,
+          "did_pp": 26.0,
+          "ci95": [
+            14.0,
+            38.0
+          ],
+          "p": 0.0002,
+          "vs_ctx": {
+            "N": 100,
+            "a_pct": 62.0,
+            "b_pct": 6.0,
+            "delta_pp": 56.0,
+            "ci95": [
+              46.0,
+              66.0
+            ],
+            "ci90": [
+              47.0,
+              64.0
+            ],
+            "wins_losses": "+57/-1",
+            "p": 0.0
+          },
+          "vs_fin": {
+            "N": 100,
+            "a_pct": 62.0,
+            "b_pct": 34.0,
+            "delta_pp": 28.0,
+            "ci95": [
+              17.0,
+              39.0
+            ],
+            "ci90": [
+              19.0,
+              37.05
+            ],
+            "wins_losses": "+34/-6",
+            "p": 8e-06
+          },
+          "q_fdr": 0.001143
+        }
+      },
+      "financebench": {
+        "Acc": {
+          "N": 150,
+          "unmod": 4.7,
+          "ctx_only": 6.0,
+          "fin_only": 22.7,
+          "full": 30.7,
+          "did_pp": 6.67,
+          "ci95": [
+            -0.67,
+            14.0
+          ],
+          "p": 0.10559,
+          "vs_ctx": {
+            "N": 150,
+            "a_pct": 30.67,
+            "b_pct": 6.0,
+            "delta_pp": 24.67,
+            "ci95": [
+              17.33,
+              32.0
+            ],
+            "ci90": [
+              18.67,
+              30.67
+            ],
+            "wins_losses": "+39/-2",
+            "p": 0.0
+          },
+          "vs_fin": {
+            "N": 150,
+            "a_pct": 30.67,
+            "b_pct": 22.67,
+            "delta_pp": 8.0,
+            "ci95": [
+              1.33,
+              14.67
+            ],
+            "ci90": [
+              2.67,
+              13.33
+            ],
+            "wins_losses": "+20/-8",
+            "p": 0.035698
+          },
+          "q_fdr": 0.191982
+        },
+        "F": {
+          "N": 150,
+          "unmod": 6.7,
+          "ctx_only": 9.3,
+          "fin_only": 34.7,
+          "full": 47.3,
+          "did_pp": 10.0,
+          "ci95": [
+            0.0,
+            20.0
+          ],
+          "p": 0.06339,
+          "vs_ctx": {
+            "N": 150,
+            "a_pct": 47.33,
+            "b_pct": 9.33,
+            "delta_pp": 38.0,
+            "ci95": [
+              29.33,
+              46.67
+            ],
+            "ci90": [
+              30.67,
+              45.33
+            ],
+            "wins_losses": "+62/-5",
+            "p": 0.0
+          },
+          "vs_fin": {
+            "N": 150,
+            "a_pct": 47.33,
+            "b_pct": 34.67,
+            "delta_pp": 12.67,
+            "ci95": [
+              4.67,
+              20.67
+            ],
+            "ci90": [
+              6.0,
+              19.33
+            ],
+            "wins_losses": "+30/-11",
+            "p": 0.004324
+          },
+          "q_fdr": 0.12678
+        }
+      }
+    },
+    "dory2_k2": {
+      "contractnli": {
+        "Acc": {
+          "N": 100,
+          "unmod": 12.0,
+          "ctx_only": 21.0,
+          "fin_only": 25.0,
+          "full": 56.0,
+          "did_pp": 22.0,
+          "ci95": [
+            10.0,
+            34.0
+          ],
+          "p": 0.0009,
+          "vs_ctx": {
+            "N": 100,
+            "a_pct": 56.0,
+            "b_pct": 21.0,
+            "delta_pp": 35.0,
+            "ci95": [
+              25.0,
+              45.0
+            ],
+            "ci90": [
+              26.0,
+              43.0
+            ],
+            "wins_losses": "+37/-2",
+            "p": 0.0
+          },
+          "vs_fin": {
+            "N": 100,
+            "a_pct": 56.0,
+            "b_pct": 25.0,
+            "delta_pp": 31.0,
+            "ci95": [
+              21.0,
+              41.0
+            ],
+            "ci90": [
+              22.0,
+              39.0
+            ],
+            "wins_losses": "+34/-3",
+            "p": 0.0
+          },
+          "q_fdr": 0.003273
+        },
+        "F": {
+          "N": 100,
+          "unmod": 14.0,
+          "ctx_only": 25.0,
+          "fin_only": 27.0,
+          "full": 68.0,
+          "did_pp": 30.0,
+          "ci95": [
+            17.0,
+            43.0
+          ],
+          "p": 0.0002,
+          "vs_ctx": {
+            "N": 100,
+            "a_pct": 68.0,
+            "b_pct": 25.0,
+            "delta_pp": 43.0,
+            "ci95": [
+              33.0,
+              53.0
+            ],
+            "ci90": [
+              35.0,
+              52.0
+            ],
+            "wins_losses": "+44/-1",
+            "p": 0.0
+          },
+          "vs_fin": {
+            "N": 100,
+            "a_pct": 68.0,
+            "b_pct": 27.0,
+            "delta_pp": 41.0,
+            "ci95": [
+              30.0,
+              52.0
+            ],
+            "ci90": [
+              31.0,
+              50.0
+            ],
+            "wins_losses": "+46/-5",
+            "p": 0.0
+          },
+          "q_fdr": 0.001143
+        }
+      },
+      "qasper": {
+        "Acc": {
+          "N": 100,
+          "unmod": 4.0,
+          "ctx_only": 8.0,
+          "fin_only": 47.0,
+          "full": 50.0,
+          "did_pp": -1.0,
+          "ci95": [
+            -11.0,
+            8.0
+          ],
+          "p": 1.0,
+          "vs_ctx": {
+            "N": 100,
+            "a_pct": 50.0,
+            "b_pct": 8.0,
+            "delta_pp": 42.0,
+            "ci95": [
+              33.0,
+              52.0
+            ],
+            "ci90": [
+              34.0,
+              50.0
+            ],
+            "wins_losses": "+42/-0",
+            "p": 0.0
+          },
+          "vs_fin": {
+            "N": 100,
+            "a_pct": 50.0,
+            "b_pct": 47.0,
+            "delta_pp": 3.0,
+            "ci95": [
+              -5.0,
+              11.0
+            ],
+            "ci90": [
+              -4.0,
+              10.0
+            ],
+            "wins_losses": "+10/-7",
+            "p": 0.629059
+          },
+          "q_fdr": 1.0
+        },
+        "F": {
+          "N": 100,
+          "unmod": 5.0,
+          "ctx_only": 10.0,
+          "fin_only": 83.0,
+          "full": 95.0,
+          "did_pp": 7.0,
+          "ci95": [
+            -2.0,
+            16.0
+          ],
+          "p": 0.19328,
+          "vs_ctx": {
+            "N": 100,
+            "a_pct": 95.0,
+            "b_pct": 10.0,
+            "delta_pp": 85.0,
+            "ci95": [
+              78.0,
+              92.0
+            ],
+            "ci90": [
+              79.0,
+              91.0
+            ],
+            "wins_losses": "+85/-0",
+            "p": 0.0
+          },
+          "vs_fin": {
+            "N": 100,
+            "a_pct": 95.0,
+            "b_pct": 83.0,
+            "delta_pp": 12.0,
+            "ci95": [
+              5.0,
+              19.0
+            ],
+            "ci90": [
+              6.0,
+              18.0
+            ],
+            "wins_losses": "+13/-1",
+            "p": 0.001831
+          },
+          "q_fdr": 0.257707
+        }
+      },
+      "frames": {
+        "Acc": {
+          "N": 100,
+          "unmod": 6.0,
+          "ctx_only": 15.0,
+          "fin_only": 28.0,
+          "full": 35.0,
+          "did_pp": -2.0,
+          "ci95": [
+            -12.0,
+            8.0
+          ],
+          "p": 0.84292,
+          "vs_ctx": {
+            "N": 100,
+            "a_pct": 35.0,
+            "b_pct": 15.0,
+            "delta_pp": 20.0,
+            "ci95": [
+              11.0,
+              30.0
+            ],
+            "ci90": [
+              12.0,
+              28.0
+            ],
+            "wins_losses": "+24/-4",
+            "p": 0.00018
+          },
+          "vs_fin": {
+            "N": 100,
+            "a_pct": 35.0,
+            "b_pct": 28.0,
+            "delta_pp": 7.0,
+            "ci95": [
+              1.0,
+              13.0
+            ],
+            "ci90": [
+              2.0,
+              12.0
+            ],
+            "wins_losses": "+9/-2",
+            "p": 0.06543
+          },
+          "q_fdr": 0.911265
+        },
+        "F": {
+          "N": 100,
+          "unmod": 6.0,
+          "ctx_only": 17.0,
+          "fin_only": 41.0,
+          "full": 63.0,
+          "did_pp": 11.0,
+          "ci95": [
+            -2.0,
+            24.0
+          ],
+          "p": 0.12669,
+          "vs_ctx": {
+            "N": 100,
+            "a_pct": 63.0,
+            "b_pct": 17.0,
+            "delta_pp": 46.0,
+            "ci95": [
+              35.0,
+              57.0
+            ],
+            "ci90": [
+              37.0,
+              55.0
+            ],
+            "wins_losses": "+49/-3",
+            "p": 0.0
+          },
+          "vs_fin": {
+            "N": 100,
+            "a_pct": 63.0,
+            "b_pct": 41.0,
+            "delta_pp": 22.0,
+            "ci95": [
+              12.0,
+              32.0
+            ],
+            "ci90": [
+              14.0,
+              30.0
+            ],
+            "wins_losses": "+26/-4",
+            "p": 5.9e-05
+          },
+          "q_fdr": 0.21115
+        }
+      },
+      "financebench": {
+        "Acc": {
+          "N": 150,
+          "unmod": 6.0,
+          "ctx_only": 8.0,
+          "fin_only": 30.0,
+          "full": 42.7,
+          "did_pp": 10.67,
+          "ci95": [
+            2.67,
+            18.67
+          ],
+          "p": 0.0168,
+          "vs_ctx": {
+            "N": 150,
+            "a_pct": 42.67,
+            "b_pct": 8.0,
+            "delta_pp": 34.67,
+            "ci95": [
+              26.67,
+              42.67
+            ],
+            "ci90": [
+              28.0,
+              41.33
+            ],
+            "wins_losses": "+53/-1",
+            "p": 0.0
+          },
+          "vs_fin": {
+            "N": 150,
+            "a_pct": 42.67,
+            "b_pct": 30.0,
+            "delta_pp": 12.67,
+            "ci95": [
+              6.0,
+              19.33
+            ],
+            "ci90": [
+              7.33,
+              18.0
+            ],
+            "wins_losses": "+24/-5",
+            "p": 0.000546
+          },
+          "q_fdr": 0.048
+        },
+        "F": {
+          "N": 150,
+          "unmod": 8.0,
+          "ctx_only": 13.3,
+          "fin_only": 38.7,
+          "full": 67.3,
+          "did_pp": 23.33,
+          "ci95": [
+            13.33,
+            32.67
+          ],
+          "p": 0.0001,
+          "vs_ctx": {
+            "N": 150,
+            "a_pct": 67.33,
+            "b_pct": 13.33,
+            "delta_pp": 54.0,
+            "ci95": [
+              45.33,
+              62.0
+            ],
+            "ci90": [
+              46.67,
+              60.67
+            ],
+            "wins_losses": "+83/-2",
+            "p": 0.0
+          },
+          "vs_fin": {
+            "N": 150,
+            "a_pct": 67.33,
+            "b_pct": 38.67,
+            "delta_pp": 28.67,
+            "ci95": [
+              20.67,
+              36.67
+            ],
+            "ci90": [
+              22.0,
+              35.33
+            ],
+            "wins_losses": "+46/-3",
+            "p": 0.0
+          },
+          "q_fdr": 0.001
+        }
+      }
+    },
+    "dory2_k4": {
+      "contractnli": {
+        "Acc": {
+          "N": 100,
+          "unmod": 16.0,
+          "ctx_only": 20.0,
+          "fin_only": 37.0,
+          "full": 63.0,
+          "did_pp": 22.0,
+          "ci95": [
+            10.0,
+            34.0
+          ],
+          "p": 0.001,
+          "vs_ctx": {
+            "N": 100,
+            "a_pct": 63.0,
+            "b_pct": 20.0,
+            "delta_pp": 43.0,
+            "ci95": [
+              34.0,
+              53.0
+            ],
+            "ci90": [
+              35.0,
+              51.0
+            ],
+            "wins_losses": "+43/-0",
+            "p": 0.0
+          },
+          "vs_fin": {
+            "N": 100,
+            "a_pct": 63.0,
+            "b_pct": 37.0,
+            "delta_pp": 26.0,
+            "ci95": [
+              17.0,
+              35.0
+            ],
+            "ci90": [
+              18.0,
+              34.0
+            ],
+            "wins_losses": "+28/-2",
+            "p": 1e-06
+          },
+          "q_fdr": 0.003333
+        },
+        "F": {
+          "N": 100,
+          "unmod": 18.0,
+          "ctx_only": 22.0,
+          "fin_only": 42.0,
+          "full": 74.0,
+          "did_pp": 28.0,
+          "ci95": [
+            15.0,
+            41.0
+          ],
+          "p": 0.0002,
+          "vs_ctx": {
+            "N": 100,
+            "a_pct": 74.0,
+            "b_pct": 22.0,
+            "delta_pp": 52.0,
+            "ci95": [
+              42.0,
+              62.0
+            ],
+            "ci90": [
+              44.0,
+              60.0
+            ],
+            "wins_losses": "+52/-0",
+            "p": 0.0
+          },
+          "vs_fin": {
+            "N": 100,
+            "a_pct": 74.0,
+            "b_pct": 42.0,
+            "delta_pp": 32.0,
+            "ci95": [
+              22.0,
+              42.0
+            ],
+            "ci90": [
+              23.0,
+              41.0
+            ],
+            "wins_losses": "+35/-3",
+            "p": 0.0
+          },
+          "q_fdr": 0.001143
+        }
+      },
+      "qasper": {
+        "Acc": {
+          "N": 100,
+          "unmod": 7.0,
+          "ctx_only": 8.0,
+          "fin_only": 43.0,
+          "full": 50.0,
+          "did_pp": 6.0,
+          "ci95": [
+            -4.0,
+            16.0
+          ],
+          "p": 0.31207,
+          "vs_ctx": {
+            "N": 100,
+            "a_pct": 50.0,
+            "b_pct": 8.0,
+            "delta_pp": 42.0,
+            "ci95": [
+              33.0,
+              52.0
+            ],
+            "ci90": [
+              34.0,
+              50.0
+            ],
+            "wins_losses": "+42/-0",
+            "p": 0.0
+          },
+          "vs_fin": {
+            "N": 100,
+            "a_pct": 50.0,
+            "b_pct": 43.0,
+            "delta_pp": 7.0,
+            "ci95": [
+              -2.0,
+              17.0
+            ],
+            "ci90": [
+              -1.0,
+              15.0
+            ],
+            "wins_losses": "+15/-8",
+            "p": 0.21004
+          },
+          "q_fdr": 0.390088
+        },
+        "F": {
+          "N": 100,
+          "unmod": 10.0,
+          "ctx_only": 11.0,
+          "fin_only": 78.0,
+          "full": 93.0,
+          "did_pp": 14.0,
+          "ci95": [
+            3.0,
+            25.0
+          ],
+          "p": 0.0274,
+          "vs_ctx": {
+            "N": 100,
+            "a_pct": 93.0,
+            "b_pct": 11.0,
+            "delta_pp": 82.0,
+            "ci95": [
+              74.0,
+              90.0
+            ],
+            "ci90": [
+              75.0,
+              88.0
+            ],
+            "wins_losses": "+83/-1",
+            "p": 0.0
+          },
+          "vs_fin": {
+            "N": 100,
+            "a_pct": 93.0,
+            "b_pct": 78.0,
+            "delta_pp": 15.0,
+            "ci95": [
+              6.0,
+              24.0
+            ],
+            "ci90": [
+              8.0,
+              23.0
+            ],
+            "wins_losses": "+19/-4",
+            "p": 0.002599
+          },
+          "q_fdr": 0.073067
+        }
+      },
+      "frames": {
+        "Acc": {
+          "N": 100,
+          "unmod": 12.0,
+          "ctx_only": 20.0,
+          "fin_only": 26.0,
+          "full": 45.0,
+          "did_pp": 11.0,
+          "ci95": [
+            -1.0,
+            23.0
+          ],
+          "p": 0.11699,
+          "vs_ctx": {
+            "N": 100,
+            "a_pct": 45.0,
+            "b_pct": 20.0,
+            "delta_pp": 25.0,
+            "ci95": [
+              14.0,
+              35.0
+            ],
+            "ci90": [
+              16.0,
+              34.0
+            ],
+            "wins_losses": "+30/-5",
+            "p": 2.2e-05
+          },
+          "vs_fin": {
+            "N": 100,
+            "a_pct": 45.0,
+            "b_pct": 26.0,
+            "delta_pp": 19.0,
+            "ci95": [
+              10.0,
+              29.0
+            ],
+            "ci90": [
+              11.0,
+              27.0
+            ],
+            "wins_losses": "+23/-4",
+            "p": 0.000311
+          },
+          "q_fdr": 0.203461
+        },
+        "F": {
+          "N": 100,
+          "unmod": 15.0,
+          "ctx_only": 24.0,
+          "fin_only": 33.0,
+          "full": 69.0,
+          "did_pp": 27.0,
+          "ci95": [
+            14.0,
+            40.0
+          ],
+          "p": 0.0006,
+          "vs_ctx": {
+            "N": 100,
+            "a_pct": 69.0,
+            "b_pct": 24.0,
+            "delta_pp": 45.0,
+            "ci95": [
+              33.0,
+              56.0
+            ],
+            "ci90": [
+              35.0,
+              55.0
+            ],
+            "wins_losses": "+50/-5",
+            "p": 0.0
+          },
+          "vs_fin": {
+            "N": 100,
+            "a_pct": 69.0,
+            "b_pct": 33.0,
+            "delta_pp": 36.0,
+            "ci95": [
+              25.0,
+              47.0
+            ],
+            "ci90": [
+              27.0,
+              45.0
+            ],
+            "wins_losses": "+39/-3",
+            "p": 0.0
+          },
+          "q_fdr": 0.002667
+        }
+      },
+      "financebench": {
+        "Acc": {
+          "N": 150,
+          "unmod": 9.3,
+          "ctx_only": 13.3,
+          "fin_only": 26.0,
+          "full": 48.7,
+          "did_pp": 18.67,
+          "ci95": [
+            9.33,
+            28.67
+          ],
+          "p": 0.0005,
+          "vs_ctx": {
+            "N": 150,
+            "a_pct": 48.67,
+            "b_pct": 13.33,
+            "delta_pp": 35.33,
+            "ci95": [
+              26.67,
+              44.0
+            ],
+            "ci90": [
+              28.0,
+              42.67
+            ],
+            "wins_losses": "+58/-5",
+            "p": 0.0
+          },
+          "vs_fin": {
+            "N": 150,
+            "a_pct": 48.67,
+            "b_pct": 26.0,
+            "delta_pp": 22.67,
+            "ci95": [
+              15.33,
+              30.0
+            ],
+            "ci90": [
+              16.67,
+              28.67
+            ],
+            "wins_losses": "+36/-2",
+            "p": 0.0
+          },
+          "q_fdr": 0.0025
+        },
+        "F": {
+          "N": 150,
+          "unmod": 11.3,
+          "ctx_only": 18.7,
+          "fin_only": 36.7,
+          "full": 70.0,
+          "did_pp": 26.0,
+          "ci95": [
+            15.33,
+            36.67
+          ],
+          "p": 0.0001,
+          "vs_ctx": {
+            "N": 150,
+            "a_pct": 70.0,
+            "b_pct": 18.67,
+            "delta_pp": 51.33,
+            "ci95": [
+              42.67,
+              60.0
+            ],
+            "ci90": [
+              44.0,
+              58.67
+            ],
+            "wins_losses": "+80/-3",
+            "p": 0.0
+          },
+          "vs_fin": {
+            "N": 150,
+            "a_pct": 70.0,
+            "b_pct": 36.67,
+            "delta_pp": 33.33,
+            "ci95": [
+              26.0,
+              41.33
+            ],
+            "ci90": [
+              26.67,
+              40.0
+            ],
+            "wins_losses": "+51/-1",
+            "p": 0.0
+          },
+          "q_fdr": 0.001
+        }
+      }
+    },
+    "qwen3_4b": {
+      "contractnli": {
+        "Acc": {
+          "N": 100,
+          "unmod": 31.0,
+          "ctx_only": 36.0,
+          "fin_only": 80.0,
+          "full": 74.0,
+          "did_pp": -11.0,
+          "ci95": [
+            -24.0,
+            3.0
+          ],
+          "p": 0.14539,
+          "vs_ctx": {
+            "N": 100,
+            "a_pct": 74.0,
+            "b_pct": 36.0,
+            "delta_pp": 38.0,
+            "ci95": [
+              26.0,
+              50.0
+            ],
+            "ci90": [
+              28.0,
+              48.0
+            ],
+            "wins_losses": "+45/-7",
+            "p": 0.0
+          },
+          "vs_fin": {
+            "N": 100,
+            "a_pct": 74.0,
+            "b_pct": 80.0,
+            "delta_pp": -6.0,
+            "ci95": [
+              -14.0,
+              2.0
+            ],
+            "ci90": [
+              -13.0,
+              0.0
+            ],
+            "wins_losses": "+5/-11",
+            "p": 0.210114
+          },
+          "q_fdr": 0.215393
+        },
+        "F": {
+          "N": 100,
+          "unmod": 40.0,
+          "ctx_only": 50.0,
+          "fin_only": 100.0,
+          "full": 100.0,
+          "did_pp": -10.0,
+          "ci95": [
+            -22.0,
+            2.0
+          ],
+          "p": 0.14539,
+          "vs_ctx": {
+            "N": 100,
+            "a_pct": 100.0,
+            "b_pct": 50.0,
+            "delta_pp": 50.0,
+            "ci95": [
+              40.0,
+              60.0
+            ],
+            "ci90": [
+              42.0,
+              58.0
+            ],
+            "wins_losses": "+50/-0",
+            "p": 0.0
+          },
+          "vs_fin": {
+            "N": 100,
+            "a_pct": 100.0,
+            "b_pct": 100.0,
+            "delta_pp": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "ci90": [
+              0.0,
+              0.0
+            ],
+            "wins_losses": "+0/-0",
+            "p": 1.0
+          },
+          "q_fdr": 0.215393
+        }
+      },
+      "qasper": {
+        "Acc": {
+          "N": 100,
+          "unmod": 2.0,
+          "ctx_only": 4.0,
+          "fin_only": 34.0,
+          "full": 37.0,
+          "did_pp": 1.0,
+          "ci95": [
+            -7.0,
+            9.0
+          ],
+          "p": 1.0,
+          "vs_ctx": {
+            "N": 100,
+            "a_pct": 37.0,
+            "b_pct": 4.0,
+            "delta_pp": 33.0,
+            "ci95": [
+              23.0,
+              43.0
+            ],
+            "ci90": [
+              25.0,
+              41.0
+            ],
+            "wins_losses": "+34/-1",
+            "p": 0.0
+          },
+          "vs_fin": {
+            "N": 100,
+            "a_pct": 37.0,
+            "b_pct": 34.0,
+            "delta_pp": 3.0,
+            "ci95": [
+              -4.0,
+              10.0
+            ],
+            "ci90": [
+              -3.0,
+              9.0
+            ],
+            "wins_losses": "+8/-5",
+            "p": 0.581055
+          },
+          "q_fdr": 1.0
+        },
+        "F": {
+          "N": 100,
+          "unmod": 6.0,
+          "ctx_only": 8.0,
+          "fin_only": 99.0,
+          "full": 100.0,
+          "did_pp": -1.0,
+          "ci95": [
+            -8.0,
+            6.0
+          ],
+          "p": 1.0,
+          "vs_ctx": {
+            "N": 100,
+            "a_pct": 100.0,
+            "b_pct": 8.0,
+            "delta_pp": 92.0,
+            "ci95": [
+              86.0,
+              97.0
+            ],
+            "ci90": [
+              87.0,
+              96.0
+            ],
+            "wins_losses": "+92/-0",
+            "p": 0.0
+          },
+          "vs_fin": {
+            "N": 100,
+            "a_pct": 100.0,
+            "b_pct": 99.0,
+            "delta_pp": 1.0,
+            "ci95": [
+              0.0,
+              3.0
+            ],
+            "ci90": [
+              0.0,
+              3.0
+            ],
+            "wins_losses": "+1/-0",
+            "p": 1.0
+          },
+          "q_fdr": 1.0
+        }
+      },
+      "frames": {
+        "Acc": {
+          "N": 100,
+          "unmod": 14.0,
+          "ctx_only": 14.0,
+          "fin_only": 21.0,
+          "full": 30.0,
+          "did_pp": 9.0,
+          "ci95": [
+            -2.0,
+            20.0
+          ],
+          "p": 0.17178,
+          "vs_ctx": {
+            "N": 100,
+            "a_pct": 30.0,
+            "b_pct": 14.0,
+            "delta_pp": 16.0,
+            "ci95": [
+              8.0,
+              24.0
+            ],
+            "ci90": [
+              9.0,
+              23.0
+            ],
+            "wins_losses": "+18/-2",
+            "p": 0.000402
+          },
+          "vs_fin": {
+            "N": 100,
+            "a_pct": 30.0,
+            "b_pct": 21.0,
+            "delta_pp": 9.0,
+            "ci95": [
+              2.0,
+              16.0
+            ],
+            "ci90": [
+              3.0,
+              15.0
+            ],
+            "wins_losses": "+11/-2",
+            "p": 0.022461
+          },
+          "q_fdr": 0.236938
+        },
+        "F": {
+          "N": 100,
+          "unmod": 36.0,
+          "ctx_only": 39.0,
+          "fin_only": 79.0,
+          "full": 86.0,
+          "did_pp": 4.0,
+          "ci95": [
+            -12.0,
+            19.0
+          ],
+          "p": 0.70363,
+          "vs_ctx": {
+            "N": 100,
+            "a_pct": 86.0,
+            "b_pct": 39.0,
+            "delta_pp": 47.0,
+            "ci95": [
+              35.0,
+              58.0
+            ],
+            "ci90": [
+              37.0,
+              57.0
+            ],
+            "wins_losses": "+53/-6",
+            "p": 0.0
+          },
+          "vs_fin": {
+            "N": 100,
+            "a_pct": 86.0,
+            "b_pct": 79.0,
+            "delta_pp": 7.0,
+            "ci95": [
+              -2.0,
+              16.0
+            ],
+            "ci90": [
+              -1.0,
+              15.0
+            ],
+            "wins_losses": "+15/-8",
+            "p": 0.21004
+          },
+          "q_fdr": 0.781811
+        }
+      },
+      "financebench": {
+        "Acc": {
+          "N": 150,
+          "unmod": 8.7,
+          "ctx_only": 14.7,
+          "fin_only": 27.3,
+          "full": 28.7,
+          "did_pp": -4.67,
+          "ci95": [
+            -13.33,
+            4.0
+          ],
+          "p": 0.37466,
+          "vs_ctx": {
+            "N": 150,
+            "a_pct": 28.67,
+            "b_pct": 14.67,
+            "delta_pp": 14.0,
+            "ci95": [
+              6.0,
+              22.0
+            ],
+            "ci90": [
+              7.33,
+              20.67
+            ],
+            "wins_losses": "+30/-9",
+            "p": 0.001065
+          },
+          "vs_fin": {
+            "N": 150,
+            "a_pct": 28.67,
+            "b_pct": 27.33,
+            "delta_pp": 1.33,
+            "ci95": [
+              -4.67,
+              7.33
+            ],
+            "ci90": [
+              -4.0,
+              6.67
+            ],
+            "wins_losses": "+12/-10",
+            "p": 0.831812
+          },
+          "q_fdr": 0.454133
+        },
+        "F": {
+          "N": 150,
+          "unmod": 25.3,
+          "ctx_only": 26.7,
+          "fin_only": 72.0,
+          "full": 81.3,
+          "did_pp": 8.0,
+          "ci95": [
+            -3.33,
+            19.33
+          ],
+          "p": 0.21778,
+          "vs_ctx": {
+            "N": 150,
+            "a_pct": 81.33,
+            "b_pct": 26.67,
+            "delta_pp": 54.67,
+            "ci95": [
+              45.33,
+              63.33
+            ],
+            "ci90": [
+              46.67,
+              62.0
+            ],
+            "wins_losses": "+87/-5",
+            "p": 0.0
+          },
+          "vs_fin": {
+            "N": 150,
+            "a_pct": 81.33,
+            "b_pct": 72.0,
+            "delta_pp": 9.33,
+            "ci95": [
+              2.0,
+              16.67
+            ],
+            "ci90": [
+              3.33,
+              15.33
+            ],
+            "wins_losses": "+23/-9",
+            "p": 0.020062
+          },
+          "q_fdr": 0.281006
+        }
+      }
+    },
+    "dory1": {
+      "contractnli": {
+        "Acc": {
+          "N": 100,
+          "unmod": 6.0,
+          "ctx_only": 26.0,
+          "fin_only": 27.0,
+          "full": 62.0,
+          "did_pp": 15.0,
+          "ci95": [
+            2.0,
+            28.0
+          ],
+          "p": 0.0377,
+          "vs_ctx": {
+            "N": 100,
+            "a_pct": 62.0,
+            "b_pct": 26.0,
+            "delta_pp": 36.0,
+            "ci95": [
+              25.0,
+              47.0
+            ],
+            "ci90": [
+              27.0,
+              45.0
+            ],
+            "wins_losses": "+40/-4",
+            "p": 0.0
+          },
+          "vs_fin": {
+            "N": 100,
+            "a_pct": 62.0,
+            "b_pct": 27.0,
+            "delta_pp": 35.0,
+            "ci95": [
+              24.0,
+              46.0
+            ],
+            "ci90": [
+              26.0,
+              44.0
+            ],
+            "wins_losses": "+39/-4",
+            "p": 0.0
+          },
+          "q_fdr": 0.088706
+        },
+        "F": {
+          "N": 100,
+          "unmod": 8.0,
+          "ctx_only": 31.0,
+          "fin_only": 28.0,
+          "full": 74.0,
+          "did_pp": 23.0,
+          "ci95": [
+            8.0,
+            37.0
+          ],
+          "p": 0.0022,
+          "vs_ctx": {
+            "N": 100,
+            "a_pct": 74.0,
+            "b_pct": 31.0,
+            "delta_pp": 43.0,
+            "ci95": [
+              31.0,
+              55.0
+            ],
+            "ci90": [
+              33.0,
+              53.0
+            ],
+            "wins_losses": "+49/-6",
+            "p": 0.0
+          },
+          "vs_fin": {
+            "N": 100,
+            "a_pct": 74.0,
+            "b_pct": 28.0,
+            "delta_pp": 46.0,
+            "ci95": [
+              35.0,
+              57.0
+            ],
+            "ci90": [
+              37.0,
+              55.0
+            ],
+            "wins_losses": "+49/-3",
+            "p": 0.0
+          },
+          "q_fdr": 0.006769
+        }
+      },
+      "qasper": {
+        "Acc": {
+          "N": 100,
+          "unmod": 14.0,
+          "ctx_only": 28.0,
+          "fin_only": 30.0,
+          "full": 40.0,
+          "did_pp": -4.0,
+          "ci95": [
+            -15.0,
+            6.0
+          ],
+          "p": 0.57904,
+          "vs_ctx": {
+            "N": 100,
+            "a_pct": 40.0,
+            "b_pct": 28.0,
+            "delta_pp": 12.0,
+            "ci95": [
+              2.0,
+              21.0
+            ],
+            "ci90": [
+              4.0,
+              20.0
+            ],
+            "wins_losses": "+19/-7",
+            "p": 0.028959
+          },
+          "vs_fin": {
+            "N": 100,
+            "a_pct": 40.0,
+            "b_pct": 30.0,
+            "delta_pp": 10.0,
+            "ci95": [
+              3.0,
+              18.0
+            ],
+            "ci90": [
+              4.0,
+              16.0
+            ],
+            "wins_losses": "+13/-3",
+            "p": 0.021271
+          },
+          "q_fdr": 0.66176
+        },
+        "F": {
+          "N": 100,
+          "unmod": 19.0,
+          "ctx_only": 42.0,
+          "fin_only": 40.0,
+          "full": 89.0,
+          "did_pp": 26.0,
+          "ci95": [
+            11.0,
+            40.0
+          ],
+          "p": 0.0008,
+          "vs_ctx": {
+            "N": 100,
+            "a_pct": 89.0,
+            "b_pct": 42.0,
+            "delta_pp": 47.0,
+            "ci95": [
+              36.0,
+              58.0
+            ],
+            "ci90": [
+              38.0,
+              56.0
+            ],
+            "wins_losses": "+51/-4",
+            "p": 0.0
+          },
+          "vs_fin": {
+            "N": 100,
+            "a_pct": 89.0,
+            "b_pct": 40.0,
+            "delta_pp": 49.0,
+            "ci95": [
+              39.0,
+              59.0
+            ],
+            "ci90": [
+              41.0,
+              57.0
+            ],
+            "wins_losses": "+49/-0",
+            "p": 0.0
+          },
+          "q_fdr": 0.0032
+        }
+      },
+      "frames": {
+        "Acc": {
+          "N": 100,
+          "unmod": 32.0,
+          "ctx_only": 29.0,
+          "fin_only": 38.0,
+          "full": 51.0,
+          "did_pp": 16.0,
+          "ci95": [
+            1.0,
+            31.0
+          ],
+          "p": 0.0477,
+          "vs_ctx": {
+            "N": 100,
+            "a_pct": 51.0,
+            "b_pct": 29.0,
+            "delta_pp": 22.0,
+            "ci95": [
+              12.0,
+              32.0
+            ],
+            "ci90": [
+              14.0,
+              31.0
+            ],
+            "wins_losses": "+27/-5",
+            "p": 0.000113
+          },
+          "vs_fin": {
+            "N": 100,
+            "a_pct": 51.0,
+            "b_pct": 38.0,
+            "delta_pp": 13.0,
+            "ci95": [
+              3.0,
+              23.0
+            ],
+            "ci90": [
+              5.0,
+              22.0
+            ],
+            "wins_losses": "+21/-8",
+            "p": 0.02412
+          },
+          "q_fdr": 0.100421
+        },
+        "F": {
+          "N": 100,
+          "unmod": 43.0,
+          "ctx_only": 54.0,
+          "fin_only": 47.0,
+          "full": 77.0,
+          "did_pp": 19.0,
+          "ci95": [
+            3.0,
+            35.0
+          ],
+          "p": 0.0316,
+          "vs_ctx": {
+            "N": 100,
+            "a_pct": 77.0,
+            "b_pct": 54.0,
+            "delta_pp": 23.0,
+            "ci95": [
+              11.0,
+              34.0
+            ],
+            "ci90": [
+              13.0,
+              32.0
+            ],
+            "wins_losses": "+31/-8",
+            "p": 0.000294
+          },
+          "vs_fin": {
+            "N": 100,
+            "a_pct": 77.0,
+            "b_pct": 47.0,
+            "delta_pp": 30.0,
+            "ci95": [
+              19.0,
+              41.0
+            ],
+            "ci90": [
+              21.0,
+              39.0
+            ],
+            "wins_losses": "+35/-5",
+            "p": 1e-06
+          },
+          "q_fdr": 0.079
+        }
+      },
+      "financebench": {
+        "Acc": {
+          "N": 150,
+          "unmod": 2.7,
+          "ctx_only": 5.3,
+          "fin_only": 23.3,
+          "full": 46.7,
+          "did_pp": 20.67,
+          "ci95": [
+            12.0,
+            29.33
+          ],
+          "p": 0.0001,
+          "vs_ctx": {
+            "N": 150,
+            "a_pct": 46.67,
+            "b_pct": 5.33,
+            "delta_pp": 41.33,
+            "ci95": [
+              33.33,
+              49.33
+            ],
+            "ci90": [
+              34.67,
+              48.0
+            ],
+            "wins_losses": "+64/-2",
+            "p": 0.0
+          },
+          "vs_fin": {
+            "N": 150,
+            "a_pct": 46.67,
+            "b_pct": 23.33,
+            "delta_pp": 23.33,
+            "ci95": [
+              14.67,
+              32.0
+            ],
+            "ci90": [
+              16.0,
+              30.0
+            ],
+            "wins_losses": "+42/-7",
+            "p": 0.0
+          },
+          "q_fdr": 0.001
+        },
+        "F": {
+          "N": 150,
+          "unmod": 3.3,
+          "ctx_only": 6.0,
+          "fin_only": 30.0,
+          "full": 70.0,
+          "did_pp": 37.33,
+          "ci95": [
+            27.33,
+            46.67
+          ],
+          "p": 0.0001,
+          "vs_ctx": {
+            "N": 150,
+            "a_pct": 70.0,
+            "b_pct": 6.0,
+            "delta_pp": 64.0,
+            "ci95": [
+              56.0,
+              72.0
+            ],
+            "ci90": [
+              57.33,
+              70.67
+            ],
+            "wins_losses": "+97/-1",
+            "p": 0.0
+          },
+          "vs_fin": {
+            "N": 150,
+            "a_pct": 70.0,
+            "b_pct": 30.0,
+            "delta_pp": 40.0,
+            "ci95": [
+              31.33,
+              48.67
+            ],
+            "ci90": [
+              32.67,
+              47.33
+            ],
+            "wins_losses": "+63/-3",
+            "p": 0.0
+          },
+          "q_fdr": 0.001
+        }
+      }
+    },
+    "dory2_k4_3seed_qasper_Acc": {
+      "N_items": 100,
+      "a_mean_sd": [
+        53.0,
+        3.61
+      ],
+      "b_mean_sd": [
+        11.33,
+        0.58
+      ],
+      "delta_pp": 41.67,
+      "se_pp": 3.74,
+      "t": 11.135,
+      "ci95": [
+        34.33,
+        49.0
+      ],
+      "p": 0.0001
+    },
+    "dory2_k4_3seed_qasper_F": {
+      "N_items": 100,
+      "a_mean_sd": [
+        97.33,
+        2.08
+      ],
+      "b_mean_sd": [
+        16.33,
+        1.53
+      ],
+      "delta_pp": 81.0,
+      "se_pp": 2.65,
+      "t": 30.581,
+      "ci95": [
+        75.67,
+        86.0
+      ],
+      "p": 0.0001
+    },
+    "dory2_k4_3seed_frames_Acc": {
+      "N_items": 100,
+      "a_mean_sd": [
+        43.0,
+        2.65
+      ],
+      "b_mean_sd": [
+        9.0,
+        3.0
+      ],
+      "delta_pp": 34.0,
+      "se_pp": 3.82,
+      "t": 8.903,
+      "ci95": [
+        26.67,
+        41.33
+      ],
+      "p": 0.0001
+    },
+    "dory2_k4_3seed_frames_F": {
+      "N_items": 100,
+      "a_mean_sd": [
+        66.67,
+        4.73
+      ],
+      "b_mean_sd": [
+        11.33,
+        3.06
+      ],
+      "delta_pp": 55.33,
+      "se_pp": 3.22,
+      "t": 17.179,
+      "ci95": [
+        49.0,
+        61.67
+      ],
+      "p": 0.0001
+    },
+    "qwen35_qasper_control": {
+      "Acc": {
+        "N": 100,
+        "a_pct": 46.0,
+        "b_pct": 47.0,
+        "delta_pp": -1.0,
+        "ci95": [
+          -7.0,
+          5.0
+        ],
+        "ci90": [
+          -6.0,
+          4.0
+        ],
+        "wins_losses": "+4/-5",
+        "p": 1.0
+      },
+      "F": {
+        "N": 100,
+        "a_pct": 98.0,
+        "b_pct": 86.0,
+        "delta_pp": 12.0,
+        "ci95": [
+          6.0,
+          19.0
+        ],
+        "ci90": [
+          7.0,
+          18.0
+        ],
+        "wins_losses": "+12/-0",
+        "p": 0.000488
+      }
+    }
+  },
+  "diagnosis_configured_harness": {
+    "dory2_k1": {
+      "contractnli": {
+        "generic_react": {
+          "N": 100,
+          "E": 80.0,
+          "F_given_E": 15.0,
+          "A_given_EF": 83.33,
+          "G_given_EFA": 100.0,
+          "Acc": 10.0,
+          "G_acc": 10.0,
+          "F": 12.0
+        },
+        "always_on": {
+          "N": 100,
+          "E": 75.0,
+          "F_given_E": 53.33,
+          "A_given_EF": 85.0,
+          "G_given_EFA": 79.41,
+          "Acc": 42.0,
+          "G_acc": 27.0,
+          "F": 50.0
+        },
+        "diag_configured": {
+          "N": 100,
+          "E": 85.0,
+          "F_given_E": 42.35,
+          "A_given_EF": 86.11,
+          "G_given_EFA": 80.65,
+          "Acc": 36.0,
+          "G_acc": 25.0,
+          "F": 42.0
+        },
+        "diag_vs_react_Acc": {
+          "N": 100,
+          "a_pct": 36.0,
+          "b_pct": 10.0,
+          "delta_pp": 26.0,
+          "ci95": [
+            17.0,
+            35.0
+          ],
+          "ci90": [
+            19.0,
+            34.0
+          ],
+          "wins_losses": "+27/-1",
+          "p": 0.0
+        },
+        "diag_vs_always_Gacc": {
+          "N": 100,
+          "a_pct": 25.0,
+          "b_pct": 27.0,
+          "delta_pp": -2.0,
+          "ci95": [
+            -12.0,
+            8.0
+          ],
+          "ci90": [
+            -10.0,
+            6.0
+          ],
+          "wins_losses": "+12/-14",
+          "p": 0.845019
+        }
+      },
+      "qasper": {
+        "generic_react": {
+          "N": 100,
+          "E": 73.0,
+          "F_given_E": 4.11,
+          "A_given_EF": 33.33,
+          "G_given_EFA": 100.0,
+          "Acc": 1.0,
+          "G_acc": 1.0,
+          "F": 4.0
+        },
+        "always_on": {
+          "N": 100,
+          "E": 67.0,
+          "F_given_E": 86.57,
+          "A_given_EF": 50.0,
+          "G_given_EFA": 65.52,
+          "Acc": 34.0,
+          "G_acc": 19.0,
+          "F": 88.0
+        },
+        "diag_configured": {
+          "N": 100,
+          "E": 76.0,
+          "F_given_E": 89.47,
+          "A_given_EF": 55.88,
+          "G_given_EFA": 89.47,
+          "Acc": 44.0,
+          "G_acc": 34.0,
+          "F": 90.0
+        },
+        "diag_vs_react_Acc": {
+          "N": 100,
+          "a_pct": 44.0,
+          "b_pct": 1.0,
+          "delta_pp": 43.0,
+          "ci95": [
+            33.0,
+            53.0
+          ],
+          "ci90": [
+            35.0,
+            51.0
+          ],
+          "wins_losses": "+43/-0",
+          "p": 0.0
+        },
+        "diag_vs_always_Gacc": {
+          "N": 100,
+          "a_pct": 34.0,
+          "b_pct": 19.0,
+          "delta_pp": 15.0,
+          "ci95": [
+            6.0,
+            24.0
+          ],
+          "ci90": [
+            8.0,
+            22.0
+          ],
+          "wins_losses": "+19/-4",
+          "p": 0.002599
+        }
+      },
+      "frames": {
+        "generic_react": {
+          "N": 100,
+          "E": 55.0,
+          "F_given_E": 20.0,
+          "A_given_EF": 72.73,
+          "G_given_EFA": 87.5,
+          "Acc": 11.0,
+          "G_acc": 7.0,
+          "F": 15.0
+        },
+        "always_on": {
+          "N": 100,
+          "E": 80.0,
+          "F_given_E": 62.5,
+          "A_given_EF": 54.0,
+          "G_given_EFA": 77.78,
+          "Acc": 29.0,
+          "G_acc": 21.0,
+          "F": 62.0
+        },
+        "diag_configured": {
+          "N": 100,
+          "E": 83.0,
+          "F_given_E": 59.04,
+          "A_given_EF": 69.39,
+          "G_given_EFA": 88.24,
+          "Acc": 36.0,
+          "G_acc": 30.0,
+          "F": 55.0
+        },
+        "diag_vs_react_Acc": {
+          "N": 100,
+          "a_pct": 36.0,
+          "b_pct": 11.0,
+          "delta_pp": 25.0,
+          "ci95": [
+            17.0,
+            34.0
+          ],
+          "ci90": [
+            18.0,
+            32.0
+          ],
+          "wins_losses": "+25/-0",
+          "p": 0.0
+        },
+        "diag_vs_always_Gacc": {
+          "N": 100,
+          "a_pct": 30.0,
+          "b_pct": 21.0,
+          "delta_pp": 9.0,
+          "ci95": [
+            1.0,
+            18.0
+          ],
+          "ci90": [
+            2.0,
+            16.0
+          ],
+          "wins_losses": "+14/-5",
+          "p": 0.063568
+        }
+      },
+      "financebench": {
+        "generic_react": {
+          "N": 150,
+          "E": 70.67,
+          "F_given_E": 10.38,
+          "A_given_EF": 63.64,
+          "G_given_EFA": 100.0,
+          "Acc": 6.0,
+          "G_acc": 4.67,
+          "F": 8.67
+        },
+        "always_on": {
+          "N": 150,
+          "E": 68.0,
+          "F_given_E": 50.98,
+          "A_given_EF": 78.85,
+          "G_given_EFA": 87.8,
+          "Acc": 30.67,
+          "G_acc": 24.0,
+          "F": 47.33
+        },
+        "diag_configured": {
+          "N": 150,
+          "E": 68.0,
+          "F_given_E": 50.98,
+          "A_given_EF": 78.85,
+          "G_given_EFA": 87.8,
+          "Acc": 30.67,
+          "G_acc": 24.0,
+          "F": 47.33
+        },
+        "diag_vs_react_Acc": {
+          "N": 150,
+          "a_pct": 30.67,
+          "b_pct": 6.0,
+          "delta_pp": 24.67,
+          "ci95": [
+            16.67,
+            32.67
+          ],
+          "ci90": [
+            18.0,
+            31.33
+          ],
+          "wins_losses": "+42/-5",
+          "p": 0.0
+        },
+        "diag_vs_always_Gacc": {
+          "N": 150,
+          "a_pct": 24.0,
+          "b_pct": 24.0,
+          "delta_pp": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "ci90": [
+            0.0,
+            0.0
+          ],
+          "wins_losses": "+0/-0",
+          "p": 1.0
+        }
+      }
+    },
+    "dory2_k2": {
+      "contractnli": {
+        "generic_react": {
+          "N": 100,
+          "E": 85.0,
+          "F_given_E": 28.24,
+          "A_given_EF": 87.5,
+          "G_given_EFA": 95.24,
+          "Acc": 23.0,
+          "G_acc": 20.0,
+          "F": 26.0
+        },
+        "always_on": {
+          "N": 100,
+          "E": 81.0,
+          "F_given_E": 70.37,
+          "A_given_EF": 84.21,
+          "G_given_EFA": 62.5,
+          "Acc": 56.0,
+          "G_acc": 30.0,
+          "F": 68.0
+        },
+        "diag_configured": {
+          "N": 100,
+          "E": 89.0,
+          "F_given_E": 78.65,
+          "A_given_EF": 80.0,
+          "G_given_EFA": 87.5,
+          "Acc": 61.0,
+          "G_acc": 49.0,
+          "F": 78.0
+        },
+        "diag_vs_react_Acc": {
+          "N": 100,
+          "a_pct": 61.0,
+          "b_pct": 23.0,
+          "delta_pp": 38.0,
+          "ci95": [
+            28.0,
+            48.0
+          ],
+          "ci90": [
+            30.0,
+            46.0
+          ],
+          "wins_losses": "+39/-1",
+          "p": 0.0
+        },
+        "diag_vs_always_Gacc": {
+          "N": 100,
+          "a_pct": 49.0,
+          "b_pct": 30.0,
+          "delta_pp": 19.0,
+          "ci95": [
+            10.0,
+            29.0
+          ],
+          "ci90": [
+            11.0,
+            27.0
+          ],
+          "wins_losses": "+23/-4",
+          "p": 0.000311
+        }
+      },
+      "qasper": {
+        "generic_react": {
+          "N": 100,
+          "E": 85.0,
+          "F_given_E": 7.06,
+          "A_given_EF": 33.33,
+          "G_given_EFA": 100.0,
+          "Acc": 2.0,
+          "G_acc": 2.0,
+          "F": 6.0
+        },
+        "always_on": {
+          "N": 100,
+          "E": 82.0,
+          "F_given_E": 96.34,
+          "A_given_EF": 55.7,
+          "G_given_EFA": 40.91,
+          "Acc": 50.0,
+          "G_acc": 18.0,
+          "F": 95.0
+        },
+        "diag_configured": {
+          "N": 100,
+          "E": 87.0,
+          "F_given_E": 97.7,
+          "A_given_EF": 50.59,
+          "G_given_EFA": 65.12,
+          "Acc": 48.0,
+          "G_acc": 28.0,
+          "F": 98.0
+        },
+        "diag_vs_react_Acc": {
+          "N": 100,
+          "a_pct": 48.0,
+          "b_pct": 2.0,
+          "delta_pp": 46.0,
+          "ci95": [
+            36.0,
+            56.0
+          ],
+          "ci90": [
+            38.0,
+            54.0
+          ],
+          "wins_losses": "+46/-0",
+          "p": 0.0
+        },
+        "diag_vs_always_Gacc": {
+          "N": 100,
+          "a_pct": 28.0,
+          "b_pct": 18.0,
+          "delta_pp": 10.0,
+          "ci95": [
+            0.0,
+            21.0
+          ],
+          "ci90": [
+            1.0,
+            19.0
+          ],
+          "wins_losses": "+20/-10",
+          "p": 0.098737
+        }
+      },
+      "frames": {
+        "generic_react": {
+          "N": 100,
+          "E": 86.0,
+          "F_given_E": 22.09,
+          "A_given_EF": 78.95,
+          "G_given_EFA": 100.0,
+          "Acc": 15.0,
+          "G_acc": 15.0,
+          "F": 19.0
+        },
+        "always_on": {
+          "N": 100,
+          "E": 88.0,
+          "F_given_E": 64.77,
+          "A_given_EF": 61.4,
+          "G_given_EFA": 71.43,
+          "Acc": 35.0,
+          "G_acc": 25.0,
+          "F": 63.0
+        },
+        "diag_configured": {
+          "N": 100,
+          "E": 93.0,
+          "F_given_E": 64.52,
+          "A_given_EF": 68.33,
+          "G_given_EFA": 70.73,
+          "Acc": 41.0,
+          "G_acc": 29.0,
+          "F": 63.0
+        },
+        "diag_vs_react_Acc": {
+          "N": 100,
+          "a_pct": 41.0,
+          "b_pct": 15.0,
+          "delta_pp": 26.0,
+          "ci95": [
+            17.0,
+            36.0
+          ],
+          "ci90": [
+            18.0,
+            34.0
+          ],
+          "wins_losses": "+28/-2",
+          "p": 1e-06
+        },
+        "diag_vs_always_Gacc": {
+          "N": 100,
+          "a_pct": 29.0,
+          "b_pct": 25.0,
+          "delta_pp": 4.0,
+          "ci95": [
+            -6.0,
+            14.0
+          ],
+          "ci90": [
+            -4.0,
+            12.0
+          ],
+          "wins_losses": "+14/-10",
+          "p": 0.541256
+        }
+      },
+      "financebench": {
+        "generic_react": {
+          "N": 150,
+          "E": 78.0,
+          "F_given_E": 14.53,
+          "A_given_EF": 70.59,
+          "G_given_EFA": 91.67,
+          "Acc": 8.67,
+          "G_acc": 7.33,
+          "F": 12.0
+        },
+        "always_on": {
+          "N": 150,
+          "E": 76.67,
+          "F_given_E": 68.7,
+          "A_given_EF": 73.42,
+          "G_given_EFA": 94.83,
+          "Acc": 42.67,
+          "G_acc": 36.67,
+          "F": 67.33
+        },
+        "diag_configured": {
+          "N": 150,
+          "E": 76.67,
+          "F_given_E": 68.7,
+          "A_given_EF": 73.42,
+          "G_given_EFA": 94.83,
+          "Acc": 42.67,
+          "G_acc": 36.67,
+          "F": 67.33
+        },
+        "diag_vs_react_Acc": {
+          "N": 150,
+          "a_pct": 42.67,
+          "b_pct": 8.67,
+          "delta_pp": 34.0,
+          "ci95": [
+            26.0,
+            42.0
+          ],
+          "ci90": [
+            27.33,
+            40.67
+          ],
+          "wins_losses": "+54/-3",
+          "p": 0.0
+        },
+        "diag_vs_always_Gacc": {
+          "N": 150,
+          "a_pct": 36.67,
+          "b_pct": 36.67,
+          "delta_pp": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "ci90": [
+            0.0,
+            0.0
+          ],
+          "wins_losses": "+0/-0",
+          "p": 1.0
+        }
+      }
+    },
+    "dory2_k4": {
+      "contractnli": {
+        "generic_react": {
+          "N": 100,
+          "E": 88.0,
+          "F_given_E": 28.41,
+          "A_given_EF": 84.0,
+          "G_given_EFA": 100.0,
+          "Acc": 22.0,
+          "G_acc": 21.0,
+          "F": 26.0
+        },
+        "always_on": {
+          "N": 100,
+          "E": 83.0,
+          "F_given_E": 74.7,
+          "A_given_EF": 87.1,
+          "G_given_EFA": 68.52,
+          "Acc": 63.0,
+          "G_acc": 37.0,
+          "F": 74.0
+        },
+        "diag_configured": {
+          "N": 100,
+          "E": 89.0,
+          "F_given_E": 79.78,
+          "A_given_EF": 87.32,
+          "G_given_EFA": 90.32,
+          "Acc": 69.0,
+          "G_acc": 56.0,
+          "F": 80.0
+        },
+        "diag_vs_react_Acc": {
+          "N": 100,
+          "a_pct": 69.0,
+          "b_pct": 22.0,
+          "delta_pp": 47.0,
+          "ci95": [
+            37.0,
+            58.0
+          ],
+          "ci90": [
+            38.0,
+            56.0
+          ],
+          "wins_losses": "+49/-2",
+          "p": 0.0
+        },
+        "diag_vs_always_Gacc": {
+          "N": 100,
+          "a_pct": 56.0,
+          "b_pct": 37.0,
+          "delta_pp": 19.0,
+          "ci95": [
+            8.0,
+            30.0
+          ],
+          "ci90": [
+            10.0,
+            28.0
+          ],
+          "wins_losses": "+26/-7",
+          "p": 0.001319
+        }
+      },
+      "qasper": {
+        "generic_react": {
+          "N": 100,
+          "E": 93.0,
+          "F_given_E": 2.15,
+          "A_given_EF": 50.0,
+          "G_given_EFA": 100.0,
+          "Acc": 1.0,
+          "G_acc": 1.0,
+          "F": 2.0
+        },
+        "always_on": {
+          "N": 100,
+          "E": 83.0,
+          "F_given_E": 93.98,
+          "A_given_EF": 58.97,
+          "G_given_EFA": 43.48,
+          "Acc": 50.0,
+          "G_acc": 20.0,
+          "F": 93.0
+        },
+        "diag_configured": {
+          "N": 100,
+          "E": 87.0,
+          "F_given_E": 100.0,
+          "A_given_EF": 58.62,
+          "G_given_EFA": 74.51,
+          "Acc": 57.0,
+          "G_acc": 38.0,
+          "F": 100.0
+        },
+        "diag_vs_react_Acc": {
+          "N": 100,
+          "a_pct": 57.0,
+          "b_pct": 1.0,
+          "delta_pp": 56.0,
+          "ci95": [
+            46.0,
+            66.0
+          ],
+          "ci90": [
+            48.0,
+            64.0
+          ],
+          "wins_losses": "+56/-0",
+          "p": 0.0
+        },
+        "diag_vs_always_Gacc": {
+          "N": 100,
+          "a_pct": 38.0,
+          "b_pct": 20.0,
+          "delta_pp": 18.0,
+          "ci95": [
+            8.0,
+            28.0
+          ],
+          "ci90": [
+            10.0,
+            26.0
+          ],
+          "wins_losses": "+23/-5",
+          "p": 0.000912
+        }
+      },
+      "frames": {
+        "generic_react": {
+          "N": 100,
+          "E": 92.0,
+          "F_given_E": 33.7,
+          "A_given_EF": 87.1,
+          "G_given_EFA": 100.0,
+          "Acc": 28.0,
+          "G_acc": 27.0,
+          "F": 32.0
+        },
+        "always_on": {
+          "N": 100,
+          "E": 93.0,
+          "F_given_E": 72.04,
+          "A_given_EF": 67.16,
+          "G_given_EFA": 68.89,
+          "Acc": 45.0,
+          "G_acc": 31.0,
+          "F": 69.0
+        },
+        "diag_configured": {
+          "N": 100,
+          "E": 97.0,
+          "F_given_E": 63.92,
+          "A_given_EF": 67.74,
+          "G_given_EFA": 88.1,
+          "Acc": 42.0,
+          "G_acc": 37.0,
+          "F": 63.0
+        },
+        "diag_vs_react_Acc": {
+          "N": 100,
+          "a_pct": 42.0,
+          "b_pct": 28.0,
+          "delta_pp": 14.0,
+          "ci95": [
+            5.0,
+            23.0
+          ],
+          "ci90": [
+            7.0,
+            22.0
+          ],
+          "wins_losses": "+18/-4",
+          "p": 0.004344
+        },
+        "diag_vs_always_Gacc": {
+          "N": 100,
+          "a_pct": 37.0,
+          "b_pct": 31.0,
+          "delta_pp": 6.0,
+          "ci95": [
+            -2.0,
+            14.0
+          ],
+          "ci90": [
+            -1.0,
+            13.0
+          ],
+          "wins_losses": "+12/-6",
+          "p": 0.237885
+        }
+      },
+      "financebench": {
+        "generic_react": {
+          "N": 150,
+          "E": 79.33,
+          "F_given_E": 21.85,
+          "A_given_EF": 73.08,
+          "G_given_EFA": 94.74,
+          "Acc": 14.0,
+          "G_acc": 12.0,
+          "F": 21.33
+        },
+        "always_on": {
+          "N": 150,
+          "E": 80.67,
+          "F_given_E": 67.77,
+          "A_given_EF": 80.49,
+          "G_given_EFA": 92.42,
+          "Acc": 48.67,
+          "G_acc": 40.67,
+          "F": 70.0
+        },
+        "diag_configured": {
+          "N": 150,
+          "E": 80.67,
+          "F_given_E": 67.77,
+          "A_given_EF": 80.49,
+          "G_given_EFA": 92.42,
+          "Acc": 48.67,
+          "G_acc": 40.67,
+          "F": 70.0
+        },
+        "diag_vs_react_Acc": {
+          "N": 150,
+          "a_pct": 48.67,
+          "b_pct": 14.0,
+          "delta_pp": 34.67,
+          "ci95": [
+            26.0,
+            43.33
+          ],
+          "ci90": [
+            27.33,
+            42.0
+          ],
+          "wins_losses": "+57/-5",
+          "p": 0.0
+        },
+        "diag_vs_always_Gacc": {
+          "N": 150,
+          "a_pct": 40.67,
+          "b_pct": 40.67,
+          "delta_pp": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "ci90": [
+            0.0,
+            0.0
+          ],
+          "wins_losses": "+0/-0",
+          "p": 1.0
+        }
+      }
+    },
+    "qwen3_4b": {
+      "contractnli": {
+        "generic_react": {
+          "N": 100,
+          "E": 38.0,
+          "F_given_E": 18.42,
+          "A_given_EF": 85.71,
+          "G_given_EFA": 100.0,
+          "Acc": 24.0,
+          "G_acc": 6.0,
+          "F": 32.0
+        },
+        "always_on": {
+          "N": 100,
+          "E": 22.0,
+          "F_given_E": 100.0,
+          "A_given_EF": 90.91,
+          "G_given_EFA": 100.0,
+          "Acc": 74.0,
+          "G_acc": 20.0,
+          "F": 100.0
+        },
+        "diag_configured": {
+          "N": 100,
+          "E": 62.0,
+          "F_given_E": 100.0,
+          "A_given_EF": 85.48,
+          "G_given_EFA": 100.0,
+          "Acc": 75.0,
+          "G_acc": 53.0,
+          "F": 100.0
+        },
+        "diag_vs_react_Acc": {
+          "N": 100,
+          "a_pct": 75.0,
+          "b_pct": 24.0,
+          "delta_pp": 51.0,
+          "ci95": [
+            40.0,
+            62.0
+          ],
+          "ci90": [
+            42.0,
+            60.0
+          ],
+          "wins_losses": "+54/-3",
+          "p": 0.0
+        },
+        "diag_vs_always_Gacc": {
+          "N": 100,
+          "a_pct": 53.0,
+          "b_pct": 20.0,
+          "delta_pp": 33.0,
+          "ci95": [
+            21.0,
+            45.0
+          ],
+          "ci90": [
+            23.0,
+            43.0
+          ],
+          "wins_losses": "+39/-6",
+          "p": 1e-06
+        }
+      },
+      "qasper": {
+        "generic_react": {
+          "N": 100,
+          "E": 16.0,
+          "F_given_E": 12.5,
+          "A_given_EF": 100.0,
+          "G_given_EFA": 100.0,
+          "Acc": 9.0,
+          "G_acc": 2.0,
+          "F": 20.0
+        },
+        "always_on": {
+          "N": 100,
+          "E": 19.0,
+          "F_given_E": 100.0,
+          "A_given_EF": 47.37,
+          "G_given_EFA": 100.0,
+          "Acc": 37.0,
+          "G_acc": 9.0,
+          "F": 100.0
+        },
+        "diag_configured": {
+          "N": 100,
+          "E": 47.0,
+          "F_given_E": 100.0,
+          "A_given_EF": 48.94,
+          "G_given_EFA": 100.0,
+          "Acc": 35.0,
+          "G_acc": 23.0,
+          "F": 99.0
+        },
+        "diag_vs_react_Acc": {
+          "N": 100,
+          "a_pct": 35.0,
+          "b_pct": 9.0,
+          "delta_pp": 26.0,
+          "ci95": [
+            17.0,
+            35.0
+          ],
+          "ci90": [
+            19.0,
+            34.0
+          ],
+          "wins_losses": "+27/-1",
+          "p": 0.0
+        },
+        "diag_vs_always_Gacc": {
+          "N": 100,
+          "a_pct": 23.0,
+          "b_pct": 9.0,
+          "delta_pp": 14.0,
+          "ci95": [
+            6.0,
+            22.0
+          ],
+          "ci90": [
+            8.0,
+            21.0
+          ],
+          "wins_losses": "+16/-2",
+          "p": 0.001312
+        }
+      },
+      "frames": {
+        "generic_react": {
+          "N": 100,
+          "E": 42.0,
+          "F_given_E": 61.9,
+          "A_given_EF": 42.31,
+          "G_given_EFA": 100.0,
+          "Acc": 20.0,
+          "G_acc": 11.0,
+          "F": 62.0
+        },
+        "always_on": {
+          "N": 100,
+          "E": 44.0,
+          "F_given_E": 81.82,
+          "A_given_EF": 41.67,
+          "G_given_EFA": 100.0,
+          "Acc": 30.0,
+          "G_acc": 15.0,
+          "F": 86.0
+        },
+        "diag_configured": {
+          "N": 100,
+          "E": 50.0,
+          "F_given_E": 92.0,
+          "A_given_EF": 39.13,
+          "G_given_EFA": 72.22,
+          "Acc": 28.0,
+          "G_acc": 13.0,
+          "F": 86.0
+        },
+        "diag_vs_react_Acc": {
+          "N": 100,
+          "a_pct": 28.0,
+          "b_pct": 20.0,
+          "delta_pp": 8.0,
+          "ci95": [
+            0.98,
+            16.0
+          ],
+          "ci90": [
+            2.0,
+            15.0
+          ],
+          "wins_losses": "+12/-4",
+          "p": 0.076813
+        },
+        "diag_vs_always_Gacc": {
+          "N": 100,
+          "a_pct": 13.0,
+          "b_pct": 15.0,
+          "delta_pp": -2.0,
+          "ci95": [
+            -11.0,
+            7.0
+          ],
+          "ci90": [
+            -10.0,
+            6.0
+          ],
+          "wins_losses": "+10/-12",
+          "p": 0.831812
+        }
+      },
+      "financebench": {
+        "generic_react": {
+          "N": 150,
+          "E": 32.67,
+          "F_given_E": 46.94,
+          "A_given_EF": 73.91,
+          "G_given_EFA": 100.0,
+          "Acc": 24.67,
+          "G_acc": 11.33,
+          "F": 51.33
+        },
+        "always_on": {
+          "N": 150,
+          "E": 33.33,
+          "F_given_E": 92.0,
+          "A_given_EF": 50.0,
+          "G_given_EFA": 100.0,
+          "Acc": 28.67,
+          "G_acc": 15.33,
+          "F": 81.33
+        },
+        "diag_configured": {
+          "N": 150,
+          "E": 33.33,
+          "F_given_E": 92.0,
+          "A_given_EF": 50.0,
+          "G_given_EFA": 100.0,
+          "Acc": 28.67,
+          "G_acc": 15.33,
+          "F": 81.33
+        },
+        "diag_vs_react_Acc": {
+          "N": 150,
+          "a_pct": 28.67,
+          "b_pct": 24.67,
+          "delta_pp": 4.0,
+          "ci95": [
+            -4.0,
+            12.67
+          ],
+          "ci90": [
+            -2.67,
+            10.67
+          ],
+          "wins_losses": "+23/-17",
+          "p": 0.429591
+        },
+        "diag_vs_always_Gacc": {
+          "N": 150,
+          "a_pct": 15.33,
+          "b_pct": 15.33,
+          "delta_pp": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "ci90": [
+            0.0,
+            0.0
+          ],
+          "wins_losses": "+0/-0",
+          "p": 1.0
+        }
+      }
+    }
+  },
+  "evidence_to_finish": {
+    "financebench_qwen35_active_bm25": {
+      "N": 150,
+      "N_reached_full_gold": 95,
+      "mean_first_hit_turn": 2.86,
+      "mean_full_gold_turn": 3.07,
+      "mean_post_gold_turns": 1.59,
+      "mean_post_gold_dup_searches": 0.13,
+      "mean_post_gold_rereads": 0.12,
+      "post_gold_non_finish_pct": 13.7,
+      "turn3_E_hit_F0": 58.3,
+      "turn3_E_hit_F1": 57.9,
+      "N_F0": 24
+    },
+    "docfinqa_qwen35_active_bm25": {
+      "N": 100,
+      "N_reached_full_gold": 36,
+      "mean_first_hit_turn": 2.73,
+      "mean_full_gold_turn": 3.03,
+      "mean_post_gold_turns": 1.39,
+      "mean_post_gold_dup_searches": 0.19,
+      "mean_post_gold_rereads": 0.08,
+      "post_gold_non_finish_pct": 5.6,
+      "turn3_E_hit_F0": 50.0,
+      "turn3_E_hit_F1": 37.2,
+      "N_F0": 6
+    },
+    "contractnli_qwen35_active_bm25": {
+      "N": 100,
+      "N_reached_full_gold": 43,
+      "mean_first_hit_turn": 2.49,
+      "mean_full_gold_turn": 2.37,
+      "mean_post_gold_turns": 1.02,
+      "mean_post_gold_dup_searches": 0.07,
+      "mean_post_gold_rereads": 0.16,
+      "post_gold_non_finish_pct": 7.0,
+      "turn3_E_hit_F0": 87.5,
+      "turn3_E_hit_F1": 72.8,
+      "N_F0": 8
+    },
+    "qasper_qwen35_active_bm25": {
+      "N": 100,
+      "N_reached_full_gold": 62,
+      "mean_first_hit_turn": 2.26,
+      "mean_full_gold_turn": 2.27,
+      "mean_post_gold_turns": 1.45,
+      "mean_post_gold_dup_searches": 0.31,
+      "mean_post_gold_rereads": 0.26,
+      "post_gold_non_finish_pct": 1.6,
+      "turn3_E_hit_F0": 50.0,
+      "turn3_E_hit_F1": 67.3,
+      "N_F0": 2
+    },
+    "frames_qwen35_active_bm25": {
+      "N": 100,
+      "N_reached_full_gold": 30,
+      "mean_first_hit_turn": 2.29,
+      "mean_full_gold_turn": 4.37,
+      "mean_post_gold_turns": 3.47,
+      "mean_post_gold_dup_searches": 1.2,
+      "mean_post_gold_rereads": 1.17,
+      "post_gold_non_finish_pct": 6.7,
+      "turn3_E_hit_F0": 81.8,
+      "turn3_E_hit_F1": 92.1,
+      "N_F0": 11
+    },
+    "financebench_dory1_ctx3072_nostepa": {
+      "N": 150,
+      "N_reached_full_gold": 100,
+      "mean_first_hit_turn": 2.71,
+      "mean_full_gold_turn": 2.77,
+      "mean_post_gold_turns": 1.45,
+      "mean_post_gold_dup_searches": 0.0,
+      "mean_post_gold_rereads": 0.1,
+      "post_gold_non_finish_pct": 96.0,
+      "turn3_E_hit_F0": 64.1,
+      "turn3_E_hit_F1": 100.0,
+      "N_F0": 145
+    },
+    "financebench_dory1_active_bm25": {
+      "N": 150,
+      "N_reached_full_gold": 105,
+      "mean_first_hit_turn": 2.92,
+      "mean_full_gold_turn": 2.93,
+      "mean_post_gold_turns": 1.09,
+      "mean_post_gold_dup_searches": 0.0,
+      "mean_post_gold_rereads": 0.13,
+      "post_gold_non_finish_pct": 28.6,
+      "turn3_E_hit_F0": 62.2,
+      "turn3_E_hit_F1": 65.7,
+      "N_F0": 45
+    },
+    "frames_dory2_k1_ctx3072_nostepa": {
+      "N": 100,
+      "N_reached_full_gold": 15,
+      "mean_first_hit_turn": 3.43,
+      "mean_full_gold_turn": 4.07,
+      "mean_post_gold_turns": 2.8,
+      "mean_post_gold_dup_searches": 0.73,
+      "mean_post_gold_rereads": 0.73,
+      "post_gold_non_finish_pct": 100.0,
+      "turn3_E_hit_F0": 53.1,
+      "turn3_E_hit_F1": 75.0,
+      "N_F0": 96
+    },
+    "frames_dory2_k2_ctx3072_nostepa": {
+      "N": 100,
+      "N_reached_full_gold": 29,
+      "mean_first_hit_turn": 2.86,
+      "mean_full_gold_turn": 4.14,
+      "mean_post_gold_turns": 3.24,
+      "mean_post_gold_dup_searches": 0.9,
+      "mean_post_gold_rereads": 0.83,
+      "post_gold_non_finish_pct": 93.1,
+      "turn3_E_hit_F0": 68.1,
+      "turn3_E_hit_F1": 83.3,
+      "N_F0": 94
+    },
+    "frames_dory2_k4_ctx3072_nostepa": {
+      "N": 100,
+      "N_reached_full_gold": 38,
+      "mean_first_hit_turn": 3.07,
+      "mean_full_gold_turn": 4.76,
+      "mean_post_gold_turns": 3.42,
+      "mean_post_gold_dup_searches": 0.89,
+      "mean_post_gold_rereads": 1.11,
+      "post_gold_non_finish_pct": 78.9,
+      "turn3_E_hit_F0": 65.9,
+      "turn3_E_hit_F1": 93.3,
+      "N_F0": 85
+    },
+    "financebench_dory2_k1_ctx3072_nostepa": {
+      "N": 150,
+      "N_reached_full_gold": 81,
+      "mean_first_hit_turn": 2.65,
+      "mean_full_gold_turn": 2.69,
+      "mean_post_gold_turns": 1.15,
+      "mean_post_gold_dup_searches": 0.0,
+      "mean_post_gold_rereads": 0.04,
+      "post_gold_non_finish_pct": 91.4,
+      "turn3_E_hit_F0": 55.7,
+      "turn3_E_hit_F1": 70.0,
+      "N_F0": 140
+    },
+    "financebench_dory2_k4_ctx3072_nostepa": {
+      "N": 150,
+      "N_reached_full_gold": 107,
+      "mean_first_hit_turn": 2.98,
+      "mean_full_gold_turn": 3.17,
+      "mean_post_gold_turns": 1.66,
+      "mean_post_gold_dup_searches": 0.05,
+      "mean_post_gold_rereads": 0.15,
+      "post_gold_non_finish_pct": 85.0,
+      "turn3_E_hit_F0": 59.4,
+      "turn3_E_hit_F1": 76.5,
+      "N_F0": 133
+    }
+  }
+}

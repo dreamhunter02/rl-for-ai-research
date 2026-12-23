@@ -1,0 +1,37 @@
+{
+  "docfinqa": {
+    "N": 1723,
+    "J1_Acc": 0.3221,
+    "J2_Acc": 0.3059,
+    "agreement": 0.9489,
+    "kappa": 0.8815
+  },
+  "financebench": {
+    "N": 5038,
+    "J1_Acc": 0.4805,
+    "J2_Acc": 0.4813,
+    "agreement": 0.9103,
+    "kappa": 0.8203
+  },
+  "frames": {
+    "N": 4062,
+    "J1_Acc": 0.5,
+    "J2_Acc": 0.5372,
+    "agreement": 0.9417,
+    "kappa": 0.8833
+  },
+  "qasper": {
+    "N": 3382,
+    "J1_Acc": 0.4811,
+    "J2_Acc": 0.4642,
+    "agreement": 0.8584,
+    "kappa": 0.716
+  },
+  "POOLED_ALL_DOMAINS": {
+    "N": 14205,
+    "J1_Acc": 0.467,
+    "J2_Acc": 0.4719,
+    "agreement": 0.9116,
+    "kappa": 0.8225
+  }
+}

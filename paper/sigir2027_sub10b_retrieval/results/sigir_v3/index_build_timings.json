@@ -1,0 +1,12 @@
+{
+  "contractnli_qwen3_gpu_ms": 40186.2,
+  "contractnli_bgem3_gpu_ms": 16733.9,
+  "qasper_qwen3_gpu_ms": 48691.6,
+  "qasper_bgem3_gpu_ms": 16506.4,
+  "frames_qwen3_gpu_ms": 183206.4,
+  "frames_bgem3_gpu_ms": 42546.3,
+  "financebench_qwen3_gpu_ms": 341589.5,
+  "financebench_bgem3_gpu_ms": 69868.6,
+  "docfinqa_qwen3_gpu_ms": 840405.6,
+  "docfinqa_bgem3_gpu_ms": 181558.7
+}
