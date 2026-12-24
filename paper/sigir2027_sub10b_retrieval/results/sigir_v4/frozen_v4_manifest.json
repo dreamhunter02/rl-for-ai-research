@@ -1,0 +1,149 @@
+{
+  "frozen_utc": "2026-12-23T22:08:29Z",
+  "smoke_verification_passed": {
+    "scifact_smoke_qwen35": {
+      "react_ff_gacc": 0.95,
+      "always_on_gacc": 0.9,
+      "max_step_ptoks": 9546
+    },
+    "fanoutqa_smoke_qwen35_v2": {
+      "react_ff_ovfl": 0.85,
+      "regime_ovfl": 0.85,
+      "react_ff_loose": 0.5131,
+      "regime_loose": 0.48,
+      "max_step_ptoks_react": 20750,
+      "max_step_ptoks_regime": 20241,
+      "api_errors": 0
+    },
+    "drift50_fb_qwen3_4b": {
+      "F_v3": 0.76,
+      "F_v4": 0.8,
+      "E_v3": 0.34,
+      "E_v4": 0.36,
+      "det_num_match": "45/50"
+    }
+  },
+  "frozen_32k_protocol": {
+    "serving_window_tokens": 32768,
+    "prompt_budget_tokens": 23552,
+    "est_chars_per_tok": 2.8,
+    "max_tokens_per_turn": 7680,
+    "forced_finish_reserve_inside_8192": 512,
+    "fifo_policy": "fair_stub_preserving_pageid_and_title",
+    "ledger_compaction_trigger": "window_driven_identical_23552_budget",
+    "fanoutqa_wiki_read_chars": 16000,
+    "fanoutqa_max_calls": 14,
+    "fanoutqa_answer_length_cap_chars": 1200,
+    "scifact_max_calls": 8,
+    "seeds": [
+      101,
+      202,
+      303
+    ],
+    "temperature": 0.6
+  },
+  "primary_preregistered_tests": {
+    "family": "Holm-Bonferroni across 2 confirmatory held-out contrasts (pooled across 3 readers, item-clustered permutation)",
+    "scifact_primary": "Regime (ReAct+FF, Ledger OFF) vs Always-On G-Acc on all N=188 evidence-bearing dev claims (report Acc, G-Acc, macro-F1, majority=66.0%)",
+    "fanoutqa_primary": "Regime (Window-driven Ledger ON, Python OFF) vs fair ReAct+FF (Stub FIFO) loose accuracy (length-capped 1200 chars) & grounded loose accuracy on N=150 clean >=5-article dev queries (cite P/R secondary; compaction_no_ledger on Qwen3.5 isolates ledger vs compaction)"
+  },
+  "gold_free_rule_table": {
+    "contractnli": {
+      "role": "retrospective",
+      "N": 100,
+      "serving_window": 131072,
+      "prompt_budget_tokens": 118000,
+      "max_calls": 8,
+      "read_cap_chars": 3200,
+      "corpus_median_read_chars": 107,
+      "projected_max_prompt_tokens": 1725,
+      "rule_forced_finish": true,
+      "rule_compaction_ledger": false,
+      "rule_run_python": false
+    },
+    "qasper": {
+      "role": "retrospective",
+      "N": 100,
+      "serving_window": 131072,
+      "prompt_budget_tokens": 118000,
+      "max_calls": 8,
+      "read_cap_chars": 3200,
+      "corpus_median_read_chars": 460.0,
+      "projected_max_prompt_tokens": 2468,
+      "rule_forced_finish": true,
+      "rule_compaction_ledger": false,
+      "rule_run_python": false
+    },
+    "financebench": {
+      "role": "retrospective",
+      "N": 150,
+      "serving_window": 131072,
+      "prompt_budget_tokens": 118000,
+      "max_calls": 12,
+      "read_cap_chars": 3200,
+      "corpus_median_read_chars": 3200,
+      "projected_max_prompt_tokens": 11605,
+      "rule_forced_finish": true,
+      "rule_compaction_ledger": false,
+      "rule_run_python": true
+    },
+    "docfinqa": {
+      "role": "retrospective",
+      "N": 100,
+      "serving_window": 131072,
+      "prompt_budget_tokens": 118000,
+      "max_calls": 12,
+      "read_cap_chars": 3200,
+      "corpus_median_read_chars": 2400.0,
+      "projected_max_prompt_tokens": 9079,
+      "rule_forced_finish": true,
+      "rule_compaction_ledger": false,
+      "rule_run_python": true
+    },
+    "frames": {
+      "role": "retrospective",
+      "N": 100,
+      "serving_window": 131072,
+      "prompt_budget_tokens": 118000,
+      "max_calls": 12,
+      "read_cap_chars": 4500,
+      "corpus_median_read_chars": 4500.0,
+      "projected_max_prompt_tokens": 15711,
+      "rule_forced_finish": true,
+      "rule_compaction_ledger": false,
+      "rule_run_python": false
+    },
+    "scifact": {
+      "role": "confirmatory",
+      "N": 188,
+      "serving_window": 32768,
+      "prompt_budget_tokens": 23552,
+      "max_calls": 8,
+      "read_cap_chars": 3200,
+      "corpus_median_read_chars": 1428,
+      "projected_max_prompt_tokens": 4506,
+      "rule_forced_finish": true,
+      "rule_compaction_ledger": false,
+      "rule_run_python": false
+    },
+    "fanoutqa": {
+      "role": "confirmatory",
+      "N": 150,
+      "serving_window": 32768,
+      "prompt_budget_tokens": 23552,
+      "max_calls": 14,
+      "read_cap_chars": 16000,
+      "corpus_median_read_chars": 16000.0,
+      "projected_max_prompt_tokens": 60447,
+      "rule_forced_finish": true,
+      "rule_compaction_ledger": true,
+      "rule_run_python": false
+    }
+  },
+  "code_and_data_sha256": {
+    "eval_v4.py": "00990ac918f51a9ba22fa577dc565d5c0f427421ee01e307be59fa520f96c54c",
+    "ir_common_v4.py": "ea313e78c1e8e81f1d642eceb53f7088555be07ed22aa5b3273c01a2fa6903cf",
+    "scifact_eval188.jsonl": "c75c5336e46423afec28a56f4f8cde391d20bc3e5b437731c1a9a3028bc0c388",
+    "fanoutqa_eval150.jsonl": "4622c0c2723c16b3072079a4e6a6d44b15f38dc4d110cb03b828f6c9437123e1"
+  }
+}

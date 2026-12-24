@@ -1,0 +1,661 @@
+{
+  "table4": {
+    "passive_thinkoff": {
+      "N": 550,
+      "A_qwen": 39.45,
+      "A_mistral": 39.64,
+      "A_both": 36.55,
+      "A_either": 42.55,
+      "det_N": 326,
+      "det_1pct": 38.65,
+      "det_exact": 37.42,
+      "det_5pct": 43.87,
+      "frames_alias": 30.0,
+      "qasper_f1": 34.58,
+      "per_domain": {
+        "financebench": {
+          "N": 150,
+          "A_qwen": 30.67,
+          "A_mistral": 28.0,
+          "A_both": 24.0,
+          "A_either": 34.67,
+          "G_both": 17.33,
+          "G_either": 23.33,
+          "det_N": 126,
+          "det_1pct": 23.81,
+          "det_exact": 21.43,
+          "det_5pct": 26.98,
+          "det1_vs_qwen_agree": 84.13
+        },
+        "docfinqa": {
+          "N": 100,
+          "A_qwen": 22.0,
+          "A_mistral": 23.0,
+          "A_both": 18.0,
+          "A_either": 27.0,
+          "G_both": 15.0,
+          "G_either": 20.0,
+          "det_N": 100,
+          "det_1pct": 16.0,
+          "det_exact": 15.0,
+          "det_5pct": 29.0,
+          "det1_vs_qwen_agree": 90.0
+        },
+        "contractnli": {
+          "N": 100,
+          "A_qwen": 80.0,
+          "A_mistral": 80.0,
+          "A_both": 80.0,
+          "A_either": 80.0,
+          "G_both": 64.0,
+          "G_either": 64.0,
+          "det_N": 100,
+          "det_1pct": 80.0,
+          "det_exact": 80.0,
+          "det_5pct": 80.0
+        },
+        "qasper": {
+          "N": 100,
+          "A_qwen": 36.0,
+          "A_mistral": 39.0,
+          "A_both": 34.0,
+          "A_either": 41.0,
+          "G_both": 29.0,
+          "G_either": 34.0,
+          "answer_f1": 34.58
+        },
+        "frames": {
+          "N": 100,
+          "A_qwen": 33.0,
+          "A_mistral": 34.0,
+          "A_both": 33.0,
+          "A_either": 34.0,
+          "G_both": 33.0,
+          "G_either": 34.0,
+          "alias_match": 30.0,
+          "alias_vs_qwen_agree": 91.0
+        }
+      }
+    },
+    "passive_16k": {
+      "N": 550,
+      "A_qwen": 29.27,
+      "A_mistral": 29.45,
+      "A_both": 27.64,
+      "A_either": 31.09,
+      "det_N": 326,
+      "det_1pct": 33.13,
+      "det_exact": 33.13,
+      "det_5pct": 34.05,
+      "frames_alias": 18.0,
+      "qasper_f1": 21.89,
+      "per_domain": {
+        "financebench": {
+          "N": 150,
+          "A_qwen": 22.0,
+          "A_mistral": 24.0,
+          "A_both": 20.67,
+          "A_either": 25.33,
+          "G_both": 17.33,
+          "G_either": 19.33,
+          "det_N": 126,
+          "det_1pct": 19.84,
+          "det_exact": 19.84,
+          "det_5pct": 20.63,
+          "det1_vs_qwen_agree": 93.65
+        },
+        "docfinqa": {
+          "N": 100,
+          "A_qwen": 34.0,
+          "A_mistral": 32.0,
+          "A_both": 32.0,
+          "A_either": 34.0,
+          "G_both": 24.0,
+          "G_either": 25.0,
+          "det_N": 100,
+          "det_1pct": 33.0,
+          "det_exact": 33.0,
+          "det_5pct": 35.0,
+          "det1_vs_qwen_agree": 97.0
+        },
+        "contractnli": {
+          "N": 100,
+          "A_qwen": 50.0,
+          "A_mistral": 50.0,
+          "A_both": 50.0,
+          "A_either": 50.0,
+          "G_both": 46.0,
+          "G_either": 46.0,
+          "det_N": 100,
+          "det_1pct": 50.0,
+          "det_exact": 50.0,
+          "det_5pct": 50.0
+        },
+        "qasper": {
+          "N": 100,
+          "A_qwen": 27.0,
+          "A_mistral": 26.0,
+          "A_both": 23.0,
+          "A_either": 30.0,
+          "G_both": 22.0,
+          "G_either": 27.0,
+          "answer_f1": 21.89
+        },
+        "frames": {
+          "N": 100,
+          "A_qwen": 17.0,
+          "A_mistral": 18.0,
+          "A_both": 16.0,
+          "A_either": 19.0,
+          "G_both": 16.0,
+          "G_either": 19.0,
+          "alias_match": 18.0,
+          "alias_vs_qwen_agree": 97.0
+        }
+      }
+    },
+    "generic_react": {
+      "N": 550,
+      "A_qwen": 42.36,
+      "A_mistral": 42.36,
+      "A_both": 40.36,
+      "A_either": 44.36,
+      "det_N": 326,
+      "det_1pct": 41.41,
+      "det_exact": 41.41,
+      "det_5pct": 43.25,
+      "frames_alias": 32.0,
+      "qasper_f1": 20.35,
+      "per_domain": {
+        "financebench": {
+          "N": 150,
+          "A_qwen": 44.0,
+          "A_mistral": 44.0,
+          "A_both": 41.33,
+          "A_either": 46.67,
+          "G_both": 34.0,
+          "G_either": 36.0,
+          "det_N": 126,
+          "det_1pct": 43.65,
+          "det_exact": 43.65,
+          "det_5pct": 45.24,
+          "det1_vs_qwen_agree": 87.3
+        },
+        "docfinqa": {
+          "N": 100,
+          "A_qwen": 31.0,
+          "A_mistral": 30.0,
+          "A_both": 30.0,
+          "A_either": 31.0,
+          "G_both": 25.0,
+          "G_either": 25.0,
+          "det_N": 100,
+          "det_1pct": 27.0,
+          "det_exact": 27.0,
+          "det_5pct": 31.0,
+          "det1_vs_qwen_agree": 96.0
+        },
+        "contractnli": {
+          "N": 100,
+          "A_qwen": 53.0,
+          "A_mistral": 53.0,
+          "A_both": 53.0,
+          "A_either": 53.0,
+          "G_both": 51.0,
+          "G_either": 51.0,
+          "det_N": 100,
+          "det_1pct": 53.0,
+          "det_exact": 53.0,
+          "det_5pct": 53.0
+        },
+        "qasper": {
+          "N": 100,
+          "A_qwen": 44.0,
+          "A_mistral": 43.0,
+          "A_both": 38.0,
+          "A_either": 49.0,
+          "G_both": 33.0,
+          "G_either": 44.0,
+          "answer_f1": 20.35
+        },
+        "frames": {
+          "N": 100,
+          "A_qwen": 39.0,
+          "A_mistral": 41.0,
+          "A_both": 39.0,
+          "A_either": 41.0,
+          "G_both": 39.0,
+          "G_either": 41.0,
+          "alias_match": 32.0,
+          "alias_vs_qwen_agree": 91.0
+        }
+      }
+    },
+    "active_bm25": {
+      "N": 550,
+      "A_qwen": 50.0,
+      "A_mistral": 50.18,
+      "A_both": 47.45,
+      "A_either": 52.73,
+      "det_N": 326,
+      "det_1pct": 50.92,
+      "det_exact": 49.08,
+      "det_5pct": 52.15,
+      "frames_alias": 42.0,
+      "qasper_f1": 21.93,
+      "per_domain": {
+        "financebench": {
+          "N": 150,
+          "A_qwen": 48.67,
+          "A_mistral": 48.0,
+          "A_both": 45.33,
+          "A_either": 51.33,
+          "G_both": 32.67,
+          "G_either": 35.33,
+          "det_N": 126,
+          "det_1pct": 44.44,
+          "det_exact": 42.86,
+          "det_5pct": 46.83,
+          "det1_vs_qwen_agree": 84.13
+        },
+        "docfinqa": {
+          "N": 100,
+          "A_qwen": 36.0,
+          "A_mistral": 37.0,
+          "A_both": 33.0,
+          "A_either": 40.0,
+          "G_both": 28.0,
+          "G_either": 30.0,
+          "det_N": 100,
+          "det_1pct": 34.0,
+          "det_exact": 30.0,
+          "det_5pct": 35.0,
+          "det1_vs_qwen_agree": 92.0
+        },
+        "contractnli": {
+          "N": 100,
+          "A_qwen": 76.0,
+          "A_mistral": 76.0,
+          "A_both": 76.0,
+          "A_either": 76.0,
+          "G_both": 65.0,
+          "G_either": 65.0,
+          "det_N": 100,
+          "det_1pct": 76.0,
+          "det_exact": 76.0,
+          "det_5pct": 76.0
+        },
+        "qasper": {
+          "N": 100,
+          "A_qwen": 46.0,
+          "A_mistral": 44.0,
+          "A_both": 40.0,
+          "A_either": 50.0,
+          "G_both": 36.0,
+          "G_either": 45.0,
+          "answer_f1": 21.93
+        },
+        "frames": {
+          "N": 100,
+          "A_qwen": 44.0,
+          "A_mistral": 47.0,
+          "A_both": 44.0,
+          "A_either": 47.0,
+          "G_both": 44.0,
+          "G_either": 47.0,
+          "alias_match": 42.0,
+          "alias_vs_qwen_agree": 80.0
+        }
+      }
+    },
+    "active_bm25_rerank": {
+      "N": 550,
+      "A_qwen": 47.64,
+      "A_mistral": 48.18,
+      "A_both": 45.82,
+      "A_either": 50.0,
+      "det_N": 326,
+      "det_1pct": 47.55,
+      "det_exact": 46.32,
+      "det_5pct": 50.0,
+      "frames_alias": 46.0,
+      "qasper_f1": 26.79,
+      "per_domain": {
+        "financebench": {
+          "N": 150,
+          "A_qwen": 39.33,
+          "A_mistral": 39.33,
+          "A_both": 37.33,
+          "A_either": 41.33,
+          "G_both": 23.33,
+          "G_either": 24.67,
+          "det_N": 126,
+          "det_1pct": 39.68,
+          "det_exact": 39.68,
+          "det_5pct": 44.44,
+          "det1_vs_qwen_agree": 86.51
+        },
+        "docfinqa": {
+          "N": 100,
+          "A_qwen": 36.0,
+          "A_mistral": 35.0,
+          "A_both": 34.0,
+          "A_either": 37.0,
+          "G_both": 29.0,
+          "G_either": 30.0,
+          "det_N": 100,
+          "det_1pct": 33.0,
+          "det_exact": 29.0,
+          "det_5pct": 35.0,
+          "det1_vs_qwen_agree": 93.0
+        },
+        "contractnli": {
+          "N": 100,
+          "A_qwen": 72.0,
+          "A_mistral": 72.0,
+          "A_both": 72.0,
+          "A_either": 72.0,
+          "G_both": 60.0,
+          "G_either": 60.0,
+          "det_N": 100,
+          "det_1pct": 72.0,
+          "det_exact": 72.0,
+          "det_5pct": 72.0
+        },
+        "qasper": {
+          "N": 100,
+          "A_qwen": 43.0,
+          "A_mistral": 46.0,
+          "A_both": 39.0,
+          "A_either": 50.0,
+          "G_both": 33.0,
+          "G_either": 42.0,
+          "answer_f1": 26.79
+        },
+        "frames": {
+          "N": 100,
+          "A_qwen": 52.0,
+          "A_mistral": 53.0,
+          "A_both": 51.0,
+          "A_either": 54.0,
+          "G_both": 48.0,
+          "G_either": 51.0,
+          "alias_match": 46.0,
+          "alias_vs_qwen_agree": 84.0
+        }
+      }
+    },
+    "active_qwen3_rerank": {
+      "N": 550,
+      "A_qwen": 48.73,
+      "A_mistral": 49.09,
+      "A_both": 46.0,
+      "A_either": 51.82,
+      "det_N": 326,
+      "det_1pct": 50.31,
+      "det_exact": 48.47,
+      "det_5pct": 53.07,
+      "frames_alias": 36.0,
+      "qasper_f1": 26.15,
+      "per_domain": {
+        "financebench": {
+          "N": 150,
+          "A_qwen": 48.0,
+          "A_mistral": 49.33,
+          "A_both": 45.33,
+          "A_either": 52.0,
+          "G_both": 29.33,
+          "G_either": 32.0,
+          "det_N": 126,
+          "det_1pct": 45.24,
+          "det_exact": 43.65,
+          "det_5pct": 50.79,
+          "det1_vs_qwen_agree": 86.51
+        },
+        "docfinqa": {
+          "N": 100,
+          "A_qwen": 35.0,
+          "A_mistral": 34.0,
+          "A_both": 32.0,
+          "A_either": 37.0,
+          "G_both": 27.0,
+          "G_either": 30.0,
+          "det_N": 100,
+          "det_1pct": 35.0,
+          "det_exact": 31.0,
+          "det_5pct": 37.0,
+          "det1_vs_qwen_agree": 94.0
+        },
+        "contractnli": {
+          "N": 100,
+          "A_qwen": 72.0,
+          "A_mistral": 72.0,
+          "A_both": 72.0,
+          "A_either": 72.0,
+          "G_both": 64.0,
+          "G_either": 64.0,
+          "det_N": 100,
+          "det_1pct": 72.0,
+          "det_exact": 72.0,
+          "det_5pct": 72.0
+        },
+        "qasper": {
+          "N": 100,
+          "A_qwen": 47.0,
+          "A_mistral": 47.0,
+          "A_both": 40.0,
+          "A_either": 54.0,
+          "G_both": 34.0,
+          "G_either": 45.0,
+          "answer_f1": 26.15
+        },
+        "frames": {
+          "N": 100,
+          "A_qwen": 42.0,
+          "A_mistral": 43.0,
+          "A_both": 41.0,
+          "A_either": 44.0,
+          "G_both": 41.0,
+          "G_either": 43.0,
+          "alias_match": 36.0,
+          "alias_vs_qwen_agree": 82.0
+        }
+      }
+    },
+    "active_bgem3_hybrid_rerank": {
+      "N": 550,
+      "A_qwen": 49.82,
+      "A_mistral": 48.73,
+      "A_both": 46.73,
+      "A_either": 51.82,
+      "det_N": 326,
+      "det_1pct": 51.23,
+      "det_exact": 50.31,
+      "det_5pct": 53.37,
+      "frames_alias": 39.0,
+      "qasper_f1": 25.75,
+      "per_domain": {
+        "financebench": {
+          "N": 150,
+          "A_qwen": 46.0,
+          "A_mistral": 44.0,
+          "A_both": 44.0,
+          "A_either": 46.0,
+          "G_both": 30.0,
+          "G_either": 30.67,
+          "det_N": 126,
+          "det_1pct": 46.03,
+          "det_exact": 45.24,
+          "det_5pct": 49.21,
+          "det1_vs_qwen_agree": 87.3
+        },
+        "docfinqa": {
+          "N": 100,
+          "A_qwen": 38.0,
+          "A_mistral": 35.0,
+          "A_both": 33.0,
+          "A_either": 40.0,
+          "G_both": 27.0,
+          "G_either": 28.0,
+          "det_N": 100,
+          "det_1pct": 34.0,
+          "det_exact": 32.0,
+          "det_5pct": 37.0,
+          "det1_vs_qwen_agree": 92.0
+        },
+        "contractnli": {
+          "N": 100,
+          "A_qwen": 75.0,
+          "A_mistral": 75.0,
+          "A_both": 75.0,
+          "A_either": 75.0,
+          "G_both": 69.0,
+          "G_either": 69.0,
+          "det_N": 100,
+          "det_1pct": 75.0,
+          "det_exact": 75.0,
+          "det_5pct": 75.0
+        },
+        "qasper": {
+          "N": 100,
+          "A_qwen": 46.0,
+          "A_mistral": 44.0,
+          "A_both": 38.0,
+          "A_either": 52.0,
+          "G_both": 32.0,
+          "G_either": 43.0,
+          "answer_f1": 25.75
+        },
+        "frames": {
+          "N": 100,
+          "A_qwen": 46.0,
+          "A_mistral": 48.0,
+          "A_both": 45.0,
+          "A_either": 49.0,
+          "G_both": 42.0,
+          "G_either": 45.0,
+          "alias_match": 39.0,
+          "alias_vs_qwen_agree": 83.0
+        }
+      }
+    }
+  },
+  "table8": {
+    "dory2_k1": {
+      "generic_react": {
+        "N": 450,
+        "A_qwen": 6.89,
+        "A_both": 6.67,
+        "A_either": 7.33,
+        "G_both": 5.56,
+        "G_either": 6.0,
+        "det226_1pct": 8.41
+      },
+      "always_on": {
+        "N": 450,
+        "A_qwen": 33.56,
+        "A_both": 32.0,
+        "A_either": 35.33,
+        "G_both": 22.67,
+        "G_either": 23.56,
+        "det226_1pct": 35.84
+      },
+      "diag_configured": {
+        "N": 450,
+        "A_qwen": 36.0,
+        "A_both": 33.33,
+        "A_either": 39.56,
+        "G_both": 26.22,
+        "G_either": 30.89,
+        "det226_1pct": 33.19
+      }
+    },
+    "dory2_k2": {
+      "generic_react": {
+        "N": 450,
+        "A_qwen": 11.78,
+        "A_both": 11.78,
+        "A_either": 12.89,
+        "G_both": 10.67,
+        "G_either": 11.78,
+        "det226_1pct": 13.72
+      },
+      "always_on": {
+        "N": 450,
+        "A_qwen": 45.56,
+        "A_both": 40.89,
+        "A_either": 48.89,
+        "G_both": 26.89,
+        "G_either": 30.44,
+        "det226_1pct": 48.23
+      },
+      "diag_configured": {
+        "N": 450,
+        "A_qwen": 47.56,
+        "A_both": 43.56,
+        "A_either": 52.0,
+        "G_both": 33.11,
+        "G_either": 38.89,
+        "det226_1pct": 50.44
+      }
+    },
+    "dory2_k4": {
+      "generic_react": {
+        "N": 450,
+        "A_qwen": 16.0,
+        "A_both": 16.0,
+        "A_either": 17.11,
+        "G_both": 14.89,
+        "G_either": 16.0,
+        "det226_1pct": 19.03
+      },
+      "always_on": {
+        "N": 450,
+        "A_qwen": 51.33,
+        "A_both": 48.22,
+        "A_either": 54.89,
+        "G_both": 32.22,
+        "G_either": 34.89,
+        "det226_1pct": 51.77
+      },
+      "diag_configured": {
+        "N": 450,
+        "A_qwen": 53.56,
+        "A_both": 49.78,
+        "A_either": 57.56,
+        "G_both": 39.78,
+        "G_either": 46.0,
+        "det226_1pct": 54.42
+      }
+    },
+    "qwen3_4b": {
+      "generic_react": {
+        "N": 450,
+        "A_qwen": 20.0,
+        "A_both": 17.78,
+        "A_either": 21.33,
+        "G_both": 7.78,
+        "G_either": 8.44,
+        "det226_1pct": 24.34
+      },
+      "always_on": {
+        "N": 450,
+        "A_qwen": 40.89,
+        "A_both": 38.89,
+        "A_either": 43.78,
+        "G_both": 14.67,
+        "G_either": 16.22,
+        "det226_1pct": 48.67
+      },
+      "diag_configured": {
+        "N": 450,
+        "A_qwen": 40.22,
+        "A_both": 38.22,
+        "A_either": 42.67,
+        "G_both": 24.0,
+        "G_either": 26.44,
+        "det226_1pct": 49.12
+      }
+    }
+  }
+}
