@@ -33,7 +33,11 @@
 \email{anonymous@submission.org}
 
 \begin{abstract}
-Local sub-10B language models ($\le 20$~GB bf16 on a single workstation GPU, zero data egress) often read isolated passages accurately, yet collapse inside standard multi-turn search loops---losing $35\text{--}66$ percentage points under Generic ReAct on legal contracts and, for \texttt{Qwen3-4B}, \texttt{Gemma-4}, and \texttt{Dory-2.0}, $11\text{--}53$~pp on scientific papers and multi-hop QA---while thinking-on 128K full-context prompts degrade from $40.0\%$ to $15.3\%$ within the window and overflow on longer SEC filings. We introduce \textbf{\harness{}} (\textbf{Information Retrieval Harness}), a modular, minimal runtime scaffold that sits between a sub-10B model and a verifiable document collection, exposing four independently toggleable primitives derived from an exact four-factor decomposition of grounded accuracy ($E, F\mid E, A\mid E,F, G\mid E,F,A$): (1)~a pluggable retrieval slot defaulting to pure-CPU \texttt{FastBM25}, (2)~Step~A output-budget extension ($8192$ tokens) with deterministic \texttt{Forced Finish}, (3)~an append-only \texttt{ReceiptLedger} preserving verified span IDs across compaction, and (4)~sandboxed \texttt{run\_python}. Across $234$ controlled runs ($26{,}200$ trajectories; $14{,}205$ dual-family judge audits, $\kappa{=}0.823$) spanning six sub-10B checkpoints from four families and five verifiable collections ($N{=}550$ queries, anchored by $250$ financial QA queries over $184$ SEC filings), Always-On \harness{} lifts accuracy over Generic ReAct by $+7.6$~pp on \texttt{Qwen3.5-4B} ($N{=}550$, $q{=}0.0014$; non-significant $+4.55$~pp $\gacc, q{=}0.074$), $+20.9$~pp on \texttt{Qwen3-4B} ($N{=}450$), and $+26.7\text{--}35.3$~pp on elastic recurrent-depth \texttt{Dory-2.0-4B} ($K{\in}\{1,2,4\}$, $N{=}450$), while beating Thinking-Off ($+10.6$~pp) and 16K Token-Matched ($+20.7$~pp) Passive Dense+Rerank on \texttt{Qwen3.5-4B} and matching co-located \texttt{Qwen3-Embedding-4B} and \texttt{BGE-M3} hybrid+reranker stacks within $\pm 5$~pp TOST accuracy equivalence without GPU indexing. Crucially, component ablations reveal why modularity matters: each primitive targets a distinct regime or architecture (\texttt{ReceiptLedger} rescues $+9.7$~pp $\gacc$ strictly under full span eviction; \texttt{run\_python} shows no detectable effect on CoT-trained \texttt{Qwen3.5-4B}; \texttt{Gemma-4-E4B} shows a suggestive $+8.4$~pp reader$\times$retriever gain from neural retrieval; and \texttt{Dory-2.0} exhibits a coupled two-stage Step~A synergy not detected in non-looped \texttt{Qwen3-4B}, post-hoc $p{=}0.0002$). Regime-Configured \harness{} further beats Always-On by $+4.9\text{--}10.0$~pp $\gacc$ across four domains ($+7.3\text{--}15.0$~pp on non-finance collections) with comparable accuracy, retaining a $+20.2$~pp ReAct gain on \texttt{Qwen3-4B} and widening it to $+29.1\text{--}37.6$~pp on \texttt{Dory-2.0}.
+Workstation-local sub-10B language models ($\le 20$~GB bf16, zero data egress) often read isolated spans accurately yet stall inside multi-turn search loops. We present \textbf{\harness{}}, a modular Information Retrieval Harness whose four toggleable primitives map onto an exact four-factor decomposition of grounded accuracy ($E, F{\mid}E, A{\mid}E,F, G{\mid}E,F,A$): pluggable CPU-indexed retrieval, output headroom with \texttt{Forced Finish}, history compaction with optional \texttt{ReceiptLedger} vs.\ fair stub-preserving FIFO, and sandboxed \texttt{run\_python}. Across \textbf{469 evaluations ($56{,}518$ trajectories)}, six sub-10B checkpoints, and \textbf{seven verifiable collections ($N{=}888$)}---validated by deterministic rescoring, $26{,}470$ dual-family audits ($\kappa{=}0.821$), and $2{,}400$ FinanceBench human-label calibrations ($\kappa{=}0.779$)---four findings emerge:
+(1)~\textbf{\texttt{Forced Finish}} is the most consistent rescue, lifting 3-seed \texttt{Qwen3.5-4B} Generic ReAct by \textbf{$+11.3$~pp Acc} ($p{\le}5{\times}10^{-5}$) and transferring to held-out \texttt{SciFact} ($+6.8$~pp $\gacc$) and \texttt{FanOutQA} ($+29.8$~pp Loose).
+(2)~In matched $2{\times}2$ Forced-Finish controls, CPU-indexed BM25 active search beats GPU-indexed Passive Think-Off by \textbf{$+15.0$~pp} and matches GPU-indexed Passive 16K+FF under Think-On ($53.5\%$ vs.\ $50.4\%$, $p{=}0.068$) with $4.0{\times}$ fewer decoded tokens and $2.7{\times}$ lower latency (active wins on \texttt{FRAMES}/\texttt{FinanceBench}, passive wins on \texttt{DocFinQA}).
+(3)~A zero-exception gold-free rule beats Always-On \harness{} by $+9.8$~pp $\gacc$ retrospectively and transfers to hash-frozen \texttt{SciFact} (\textbf{$+15.0$~pp} pooled $\gacc$, Holm $p{=}0.0001$, driven largely by \texttt{Qwen3-4B}).
+(4)~On hash-frozen overflowing \texttt{FanOutQA} ($32\text{K}$ window), the window-driven Regime beats the Always-On bundle on every reader ($+7.0$~pp Loose), \textbf{but the prediction that the ledger-bearing Regime beats fair stub-preserving \texttt{ReAct+FF} is refuted} ($-8.5$~pp pooled, Holm $p{=}0.0001$, driven by \texttt{Dory-2.0 K=4} $-31.0$~pp while \texttt{Qwen3.5-4B} differs by $-1.8$~pp and \texttt{Qwen3-4B} reverses $+7.3$~pp).
 \end{abstract}
 
 \begin{CCSXML}
@@ -67,22 +71,22 @@ Local sub-10B language models ($\le 20$~GB bf16 on a single workstation GPU, zer
 \section{Introduction}
 \label{sec:intro}
 
-Sub-10B parameter language models---defined strictly by the \textbf{workstation-local hardware boundary} ($\le 20$~GB bf16 on a single GPU, zero external data egress~\cite{belcak2025slm})---now score strongly on isolated long-context, math, and single-turn tool-calling benchmarks~\cite{yang2025qwen3,gemma2026gemma4,liquid2025lfm2,fishman2026dory,nvidia2026dory2}. Yet in enterprise and scientific retrieval---auditing SEC filings, verifying legal contract clauses, or synthesizing multi-hop technical answers with verifiable citations---models must operate inside continuous, multi-turn search loops over collections that exceed single-pass reading. Here, generic agent loops break down sharply: handing sub-10B models the gold clause on \texttt{ContractNLI} yields $76\%\text{--}94\%$ exact accuracy, whereas placing those same weights inside a standard Generic ReAct loop~\cite{yao2023react} drops accuracy by \textbf{$-35$ to $-66$ percentage points} (Figure~\ref{fig:looptax}). We term this single-turn-to-loop degradation the \textbf{Loop Tax}.
+Sub-10B parameter language models---defined by the \textbf{workstation-local hardware boundary} ($\le 20$~GB bf16 on a single GPU, zero external data egress~\cite{belcak2025slm})---perform strongly on isolated long-context, math, and single-turn tool-calling benchmarks~\cite{yang2025qwen3,qwen2026qwen35,gemma2026gemma4,liquid2025lfm2,fishman2026dory,nvidia2026dory2}. Yet in verifiable enterprise and scientific retrieval---auditing SEC filings, verifying legal clauses, or synthesizing multi-document answers with traceable citations---models must operate inside multi-turn search loops over collections exceeding single-pass reading. Here, generic loops degrade sharply on short-clause and paper QA: handing the gold clause on \texttt{ContractNLI} to \texttt{Qwen3.5-4B}, \texttt{Qwen3-4B}, \texttt{Gemma-4}, and \texttt{Dory-2.0} yields $76\%\text{--}94\%$ exact accuracy, whereas Generic ReAct~\cite{yao2023react} drops accuracy by \textbf{$35$ to $66$~pp} (\texttt{Dory-1.0} drops $78$~pp; \texttt{LFM2.5} scores $0\%$ single-turn; Figure~\ref{fig:looptax}). We term this single-turn-to-loop degradation the \textbf{Loop Tax}, noting it is absent on \texttt{FinanceBench-150} for \texttt{Qwen3.5-4B} ($44.0\%$ vs.\ $36.0\%$) and \texttt{Gemma-4} ($32.7\%$ vs.\ $31.3\%$).
 
 \paragraph{What Is an Information Retrieval Harness?}
-An \textbf{Information Retrieval Harness} is the deterministic runtime scaffold sitting between a language model and a document collection: it governs (i)~how documents are indexed and exposed through pull-based search and read tools, (ii)~how per-turn generation budgets, turn horizons, and terminal submission interfaces are enforced, (iii)~how conversation history is compacted and how retrieved span citations are preserved across turns, and (iv)~whether auxiliary verification tools (such as sandboxed Python) are exposed. While recent work debates whether agent harnesses are essential scaffolds or restrictive ``cages''~\cite{vats2026scaffold,yang2026betterharnesses,zeng2026freehand,li2026jaz}, sub-10B retrieval agents remain poorly understood: practitioners lack both a principled diagnosis of \emph{where} small models fail inside search loops and a reusable, empirically validated harness specification that improves grounded performance without unnecessary overhead.
+An \textbf{Information Retrieval Harness} is the deterministic runtime scaffold sitting between a language model and a document collection: it governs (i)~how documents are indexed and exposed through pull-based search and read tools, (ii)~how per-turn output budgets, turn horizons, and terminal submission interfaces are enforced, (iii)~how conversation history is evicted or compacted under context overflow, and (iv)~whether auxiliary verification tools (such as sandboxed Python) are exposed. While recent work debates whether agent harnesses are essential scaffolds or restrictive ``cages''~\cite{vats2026scaffold,yang2026betterharnesses,zeng2026freehand,li2026jaz}, sub-10B retrieval agents lack both a causal diagnosis of \emph{where} small models fail and a rigorously controlled, out-of-sample test of which harness primitives help versus hurt.
 
 \paragraph{Our System (\harness{}) and Empirical Scope.}
-We design \textbf{\harness{}}, a minimal, modular Information Retrieval Harness whose four independently toggleable primitives map directly onto an exact four-factor chain-rule decomposition of grounded accuracy (§\ref{sec:diag}--§\ref{sec:harness}): (1)~a pluggable pull-based retriever defaulting to pure-CPU \texttt{FastBM25}, (2)~Step~A per-turn output headroom ($8192$ tokens) paired with deterministic \texttt{Forced Finish}, (3)~an append-only \texttt{ReceiptLedger} preserving verified unit IDs under compaction, and (4)~optional sandboxed \texttt{run\_python}.
+We design \textbf{\harness{}}, a modular Information Retrieval Harness whose four toggleable primitives map onto an exact four-factor decomposition of grounded accuracy (§\ref{sec:diag}--§\ref{sec:harness}): (1)~a pluggable retriever defaulting to CPU-indexed \texttt{FastBM25}, (2)~Step~A output headroom ($8192$ tokens) with \texttt{Forced Finish}, (3)~history compaction with optional \texttt{ReceiptLedger} vs.\ fair stub-preserving FIFO, and (4)~toggleable sandboxed \texttt{run\_python}.
 
-We evaluate \harness{} in \textbf{Verifiable Iterative Evidence-Grounded Retrieval (VIE-IR)} across \textbf{five verifiable collections ($N{=}550$ distinct queries)}---anchored by \textbf{250 financial QA queries over 184 complete SEC filings} (\texttt{FinanceBench-150}~\cite{islam2023financebench}, all $150$ public questions across $84$ filings, primarily 10-Ks plus 10-Q/8-K filings, median $482\text{k}$ chars; and \texttt{DocFinQA-100}~\cite{reddy2024docfinqa}, $100$ full 10-Ks, median $434\text{k}$ chars), alongside Legal NDAs (\texttt{ContractNLI}~\cite{koreeda2021contractnli}, $N{=}100$, deterministic), Scientific Papers (\texttt{QASPER}~\cite{dasigi2021qasper}, $N{=}100$), and Multi-Hop Quantitative Wikipedia QA (\texttt{FRAMES}~\cite{krishna2024frames}, $N{=}100$ over $492$ articles). Across \textbf{six sub-10B checkpoints spanning four model families} (\texttt{Qwen3.5-4B}, \texttt{Qwen3-4B}, \texttt{Gemma-4-E4B-it}, \texttt{LFM2.5-8B-A1B}, \texttt{Dory-1.0-4B}, and elastic recurrent-depth \texttt{Dory-\allowbreak 2.0-4B} swept at fixed-weight loop counts $K{\in}\{1,2,4\}$), we execute \textbf{234 runs ($26{,}200$ trajectories)} with 100\% dual-family judging on all $14{,}205$ finished non-deterministic trajectories (\texttt{Qwen2.5-32B-\allowbreak Instruct} and \texttt{Mistral-Small-\allowbreak 24B-Instruct-2501}, $\kappa{=}0.823$).
+We evaluate \harness{} across \textbf{seven verifiable collections ($N{=}888$ queries)}: five core collections ($N{=}550$) anchored by $250$ financial QA queries over $184$ SEC filings (\texttt{FinanceBench-150}~\cite{islam2023financebench}, \texttt{DocFinQA-100}~\cite{reddy2024docfinqa}), Legal NDAs (\texttt{ContractNLI}~\cite{koreeda2021contractnli}), Scientific Papers (\texttt{QASPER}~\cite{dasigi2021qasper}), and Multi-Hop Wikipedia QA (\texttt{FRAMES}~\cite{krishna2024frames}), plus \textbf{two hash-frozen held-out collections} at an identical $32\text{K}$ window: \texttt{SciFact}~\cite{wadden2020scifact} ($N{=}188$ evidence-bearing claims) and \texttt{FanOutQA}~\cite{zhu2024fanoutqa} ($N{=}150$ multi-article queries over exact Nov-2023 Wikipedia revisions). Across six sub-10B checkpoints from four families (\texttt{Qwen3.5-4B}, \texttt{Qwen3-4B}, \texttt{Gemma-4-E4B-it}, \texttt{LFM2.5-8B-A1B}, \texttt{Dory-1.0-4B}, and elastic recurrent-depth \texttt{Dory-\allowbreak 2.0-4B} at $K{\in}\{1,2,4\}$), we run \textbf{469 evaluations ($56{,}518$ trajectories)}, validated by deterministic rescoring on $59.3\%$ of core queries (\texttt{Det-326}), $26{,}470$ dual-family audits (\texttt{Qwen2.5-32B} + \texttt{Mistral-Small-24B}, $\kappa{=}0.821$), and human-label calibration on all $2{,}400$ published FinanceBench annotations (\texttt{Qwen-32B}: $\kappa{=}0.779$, $95.3\%$ precision, $80.9\%$ recall, $3.6\%$ FPR).
 
 \paragraph{Contributions.}
 \begin{enumerate}
-  \item \textbf{Four-Factor Diagnosis of the Loop Tax (§\ref{sec:diag}):} Using an exact chain-rule decomposition of grounded accuracy (explicitly disclosing ungrounded $E{=}0, A{=}1$ correctness) and native turn logs, we show where sub-10B models fail across collections: Generic ReAct loses $-35$ to $-66$~pp on \texttt{ContractNLI} and $-11$ to $-53$~pp on \texttt{QASPER}/\texttt{FRAMES} for \texttt{Qwen3-4B}, \texttt{Gemma-4-E4B}, and \texttt{Dory-2.0}; unscaffolded looped agents acquire full gold evidence by turn $2.7\text{--}4.8$ yet fail to finish on $79\%\text{--}100\%$ of gold-acquiring episodes; and thinking-on 128K full-context degrades from $40.0\%$ to $15.3\%$ within the window (overflow beyond $380\text{k}$ chars).
-  \item \textbf{\harness{}: Modular Architecture \& Configuration Guide (§\ref{sec:harness}):} We specify \harness{}'s complete multi-turn execution loop, tool interface, compaction manager, and four toggleable primitives, providing a concrete practitioner configuration matrix mapping observed model and collection regimes to active primitives.
-  \item \textbf{Substantial Benchmark Gains \& Fair Modern Neural-IR Matrix (§\ref{sec:overall}--§\ref{sec:retrieval}):} Relative to Generic ReAct, Always-On \harness{} lifts pooled accuracy by $+7.6$~pp on \texttt{Qwen3.5-4B} across all five collections ($N{=}550$), and across four collections ($N{=}450$) by $+20.9$~pp on \texttt{Qwen3-4B} and $+26.7\text{--}35.3$~pp on \texttt{Dory-2.0} ($K{=}1,2,4$). On \texttt{Qwen3.5-4B}, CPU-only active BM25 beats Thinking-Off ($+10.6$~pp) and 16K Token-Matched ($+20.7$~pp) Passive Dense+Rerank ($q{<}10^{-4}$) and meets $\pm 5.0$~pp TOST accuracy equivalence with co-located \texttt{Qwen3-Embedding-4B} and \texttt{BGE-M3} hybrid+reranker stacks while saving $5.5\text{--}24.2$~min H100 offline indexing; a second reader (\texttt{Gemma-4-E4B}, $N{=}250$) surfaces a suggestive $+8.4$~pp reader$\times$retriever interaction ($p{=}0.056$) showing when to plug in neural retrieval.
-  \item \textbf{Component Ablations, Elastic Recurrence \& Regime-Configured Superiority (§\ref{sec:ablations}--§\ref{sec:regime}):} Symmetric 3-seed tests isolate \texttt{ReceiptLedger}'s $+9.7$~pp $\gacc$ gain strictly under full span eviction ($p{=}0.001$); \texttt{run\_python} shows no detectable effect on CoT-trained \texttt{Qwen3.5-4B} ($+0.8$~pp, $N{=}250$); fixed-weight \texttt{Dory-2.0} ($K{\in}\{1,2,4\}$) separates coupled two-stage Step~A synergy from one-stage \texttt{Qwen3-4B} ($+16.7$~pp pooled 3rd-order Acc DiD, post-hoc $p{=}0.0002$) with a post-hoc $K{=}4{-}K{=}1$ lift ($+7.6$~pp, $p{=}0.040$); and Regime-Configured \harness{} beats Always-On by $+4.9\text{--}10.0$~pp $\gacc$ across four domains ($+7.3\text{--}15.0$~pp on non-finance collections, $p{\le}0.010$) with comparable accuracy ($+20.2\text{--}37.6$~pp Acc over ReAct).
+  \item \textbf{Four-Factor Failure Diagnosis (§\ref{sec:diag}):} An exact chain-rule decomposition of grounded accuracy (disclosing ungrounded $E{=}0, A{=}1$ passes) and native turn logs show that unscaffolded looped models acquire full gold evidence by turns $2.7\text{--}4.8$ yet stall in non-termination on $79\%\text{--}100\%$ of gold-acquiring episodes.
+  \item \textbf{Consistent Transfer of \texttt{Forced Finish} \& Matched $2{\times}2$ Controls (§\ref{sec:overall}--§\ref{sec:retrieval}):} On 3-seed \texttt{Qwen3.5-4B} ($N{=}550$), \texttt{Forced Finish} lifts Generic ReAct by $+11.3$~pp Acc ($+10.1$~pp \texttt{Det-326}, $p{\le}5{\times}10^{-5}$), lifts Passive 16K from $29.3\%$ ($T{=}0.0$, single seed, no FF) to $50.4\%$ ($T{=}0.6$, 3 seeds, FF; not temperature-matched), and transfers to held-out \texttt{SciFact} ($+6.8$~pp pooled $\gacc$) and \texttt{FanOutQA} ($+29.8$~pp pooled Loose Acc). Under matched $2{\times}2$ Forced-Finish controls, CPU-indexed BM25 active search beats GPU-indexed Passive Think-Off by $+15.0$~pp, reaches $53.5\%$ (\texttt{ReAct+FF}) vs.\ $50.4\%$ GPU-indexed Passive 16K+FF ($p{=}0.068$) with $4.0{\times}$ fewer decoded tokens and $2.7{\times}$ lower latency (Strict Regime $51.6\%$ and Active Think-Off $52.4\%$ meet $\pm 5$~pp TOST equivalence with Passive 16K+FF; Active wins on \texttt{FRAMES} and \texttt{FinanceBench}, Passive wins on \texttt{DocFinQA}), and meets post-hoc $\pm 5$~pp TOST equivalence with 128K Full-Context+FF in-window ($N{=}285$, $58.8\%$ vs.\ $59.0\%$).
+  \item \textbf{Component Ablations \& Elastic Recurrence (§\ref{sec:ablations}):} 3-seed tests isolate \texttt{ReceiptLedger}'s $+9.7$~pp $\gacc$ gain strictly under 100\% unstubbed eviction ($p{=}0.001$); \texttt{run\_python} shows no detectable effect on CoT-trained \texttt{Qwen3.5-4B}; and \texttt{Dory-2.0} exhibits two-stage Step~A synergy on \texttt{ContractNLI} and \texttt{FinanceBench} at $K{\ge}2$ absent in \texttt{Qwen3-4B} ($+16.7$~pp 3rd-order Acc DiD, post-hoc $p{=}0.0002$), while refuting our preregistered prediction that baseline $E{=}1,F{=}0$ falls with $K$.
+  \item \textbf{Zero-Exception Regime Rule \& Hash-Frozen Held-Out Falsification (§\ref{sec:regime}):} A retrospective gold-free rule with zero exceptions lifts $\gacc$ over Always-On \harness{} by $+9.8$~pp across four reader configurations (two checkpoints, $N{=}450$, excluding \texttt{DocFinQA}, $p{\le}5{\times}10^{-5}$) and transfers to held-out \texttt{SciFact} ($+15.0$~pp pooled $\gacc$, Holm $p{=}0.0001$, led by \texttt{Qwen3-4B} $+39.2$~pp). On overflowing \texttt{FanOutQA}, window-driven Regime beats the Always-On bundle (premature compaction + \texttt{run\_python}) on every reader ($+7.0$~pp Loose, $p{\le}5{\times}10^{-5}$), yet the prediction that ledger-bearing Regime beats fair stub-preserving \texttt{ReAct+FF} is refuted ($-8.5$~pp pooled, Holm $p{=}0.0001$): driven by \texttt{Dory-2.0} \texttt{K=4} ($-31.0$~pp), whereas \texttt{Qwen3.5-4B} differs by only $-1.8$~pp and \texttt{Qwen3-4B} reverses ($+7.3$~pp via explicit \texttt{read\_unit} prompting).
 \end{enumerate}
 
 \section{Diagnosing Sub-10B Retrieval Failures}
@@ -95,7 +99,7 @@ We evaluate \harness{} in \textbf{Verifiable Iterative Evidence-Grounded Retriev
   ybar=1.4pt,
   bar width=4.6pt,
   width=0.98\textwidth,
-  height=4.2cm,
+  height=4.0cm,
   ymin=0, ymax=102,
   ylabel={Exact / Judged Accuracy (\%)},
   ylabel style={font=\sffamily\scriptsize},
@@ -131,7 +135,7 @@ We evaluate \harness{} in \textbf{Verifiable Iterative Evidence-Grounded Retriev
 \end{axis}
 \end{tikzpicture}
 \vspace{-6pt}
-\caption{\textbf{The Loop Tax and \harness{} Recovery Across Collections and Sub-10B Checkpoints (All 12 Groups Shown).} Generic ReAct (red) incurs a $-35$ to $-62$~pp tax on \texttt{ContractNLI} (NDA) and $-30$ to $-49$~pp on \texttt{QASPER} (QASP) for \texttt{Qwen3-4B}, \texttt{Gemma-4}, and \texttt{Dory-2.0 K=4}, while \texttt{Qwen3.5-4B} shows minimal tax on \texttt{QASPER} ($47\to 44\%$). Always-On \harness{} (teal) recovers $+2$ to $+50$~pp over ReAct---and on \texttt{FinanceBench-150} (SEC), beats tool-free single-turn reading for \texttt{Qwen3.5-4B} ($+12.7$~pp), \texttt{Gemma-4} ($+6.0$~pp), and \texttt{Dory-2.0 K=4} ($+11.3$~pp), while \texttt{Qwen3-4B} stays $-13.3$~pp below single-turn.}
+\caption{\textbf{The Loop Tax and \harness{} Recovery Across Collections and Sub-10B Checkpoints.} Generic ReAct (red) incurs a $35$ to $62$~pp tax on \texttt{ContractNLI} (NDA) and $30$ to $49$~pp on \texttt{QASPER} (QASP) for \texttt{Qwen3-4B}, \texttt{Gemma-4}, and \texttt{Dory-2.0 K=4}, while no Loop Tax appears on \texttt{FinanceBench-150} (SEC) for \texttt{Qwen3.5-4B} or \texttt{Gemma-4}. Always-On \harness{} (teal) recovers $+2$ to $+50$~pp over ReAct (3-seed \texttt{ReAct+FF} reaches $84.0\%$ NDA / $51.3\%$ SEC on \texttt{Qwen3.5-4B}, §\ref{sec:overall}).}
 \label{fig:looptax}
 \end{figure*}
 
@@ -141,9 +145,9 @@ To design a harness from evidence rather than guesswork, we decompose verifiable
   P(\gacc) \;=\; \underbrace{P(E)}_{\text{Retrieval}} \cdot \underbrace{P(F\mid E)}_{\text{Term./Budget}} \cdot \underbrace{P(A\mid E,F)}_{\text{Execution}} \cdot \underbrace{P(G\mid E,F,A)}_{\text{Provenance}}.
   \label{eq:decomp}
 \end{equation}
-Eq.~\eqref{eq:decomp} is an exact accounting identity---not an independence claim---partitioning every episode into five mutually exclusive states: \emph{Retrieval Miss} ($E{=}0$), \emph{Retrieved-but-Non-Terminating} ($E{=}1,F{=}0$), \emph{Execution Error} ($E{=}1,F{=}1,A{=}0$), \emph{Provenance Loss} ($E{=}1,F{=}1,A{=}1,G{=}0$), and \emph{Full Grounded Pass} ($\gacc{=}1$).
+Eq.~\eqref{eq:decomp} is an exact accounting identity partitioning every episode into five mutually exclusive states: \emph{Retrieval Miss} ($E{=}0$), \emph{Retrieved-but-Non-Terminating} ($E{=}1,F{=}0$), \emph{Execution Error} ($E{=}1,F{=}1,A{=}0$), \emph{Provenance Loss} ($E{=}1,F{=}1,A{=}1,G{=}0$), and \emph{Full Grounded Pass} ($\gacc{=}1$).
 
-Crucially, raw Accuracy ($A{=}1$) can diverge from $\gacc$ via \textbf{ungrounded correct answers ($E{=}0, A{=}1$)}---cases where a model answers correctly from parametric memory or non-gold pages without retrieving the annotated gold span. On \texttt{FinanceBench-150}, $E{=}0, A{=}1$ accounts for $13.3$~pp ($20/150$) of \texttt{Qwen3.5-4B}'s accuracy under \harness{} vs.\ $8.0$~pp ($12/150$) under Generic ReAct---so \harness{}'s $+4.7$~pp accuracy lift ($48.7\%$ vs.\ $44.0\%$) reflects ungrounded passes while $\gacc$ slightly trails ($34.0\%$ vs.\ $35.3\%$). Similarly, $20/43$ passes for \texttt{Qwen3-4B} occur at $E{=}0$, whereas \texttt{Dory-2.0 K=4} shows only $4.7$~pp ($7/150$) ungrounded passes and achieves the highest truly grounded accuracy ($40.7\%$ $\gacc$). Figure~\ref{fig:fourfactor} maps all six architectures on \texttt{FinanceBench-150}, showing that failure profiles split cleanly by architecture: \texttt{Qwen3-4B} and \texttt{LFM2.5} are retrieval-starved ($59\%\text{--}67\%$ $E{=}0$), whereas unmodified looped models (\texttt{Dory-1.0}, \texttt{Dory-2.0 K=4}) locate gold evidence on $75\%\text{--}79\%$ of filings yet stall in non-termination ($68\%\text{--}72\%$ $E{=}1,F{=}0$).
+Crucially, raw Accuracy ($A{=}1$) diverges from $\gacc$ via \textbf{ungrounded correct answers ($E{=}0, A{=}1$)}---cases where a model answers from parametric memory or non-gold pages without retrieving the gold span. On \texttt{FinanceBench-150}, $E{=}0, A{=}1$ accounts for $13.3$~pp ($20/150$) of \texttt{Qwen3.5-4B}'s Always-On accuracy vs.\ $8.0$~pp ($12/150$) under Generic ReAct---so while Always-On lifts raw Acc ($48.7\%$ vs.\ $44.0\%$, $+4.7$~pp), grounded $\gacc$ edges down ($34.0\%$ vs.\ $35.3\%$)---and $20/43$ passes for \texttt{Qwen3-4B}, whereas \texttt{Dory-2.0 K=4} shows only $4.7$~pp ($7/150$) ungrounded passes and achieves the top grounded accuracy ($40.7\%$ $\gacc$; $41.3\%$ under Strict Regime). Figure~\ref{fig:fourfactor} maps all six architectures on \texttt{FinanceBench-150}: \texttt{Qwen3-4B} and \texttt{LFM2.5} are retrieval-starved ($59\%\text{--}67\%$ $E{=}0$), whereas unmodified looped models (\texttt{Dory-1.0}, \texttt{Dory-2.0 K=4}) locate gold evidence on $75\%\text{--}79\%$ of filings yet stall in non-termination ($68\%\text{--}72\%$ $E{=}1,F{=}0$).
 
 \begin{figure*}[t]
 \centering
@@ -151,8 +155,8 @@ Crucially, raw Accuracy ($A{=}1$) can diverge from $\gacc$ via \textbf{ungrounde
 \begin{axis}[
   xbar stacked,
   width=0.78\textwidth,
-  height=4.8cm,
-  bar width=7.2pt,
+  height=4.4cm,
+  bar width=6.6pt,
   xmin=0, xmax=100,
   xlabel={Percentage of \texttt{FinanceBench-150} Episodes ($N{=}150$, Mutually Exclusive Four-Factor Buckets)},
   xlabel style={font=\sffamily\scriptsize},
@@ -219,16 +223,16 @@ Crucially, raw Accuracy ($A{=}1$) can diverge from $\gacc$ via \textbf{ungrounde
 \end{axis}
 \end{tikzpicture}
 \vspace{-6pt}
-\caption{\textbf{Mutually Exclusive Four-Factor Failure Partition on \texttt{FinanceBench-150} ($N{=}150$).} Distinct checkpoints fail in different buckets: \texttt{Qwen3-4B} and \texttt{LFM2.5} are retrieval-starved ($59\%\text{--}67\%$ $E{=}0$), whereas unmodified looped models (\texttt{Dory-1.0}, \texttt{Dory-2.0 K=4}) retrieve gold evidence on $75\%\text{--}79\%$ of filings yet stall in non-termination ($68\%\text{--}72\%$ $E{=}1,F{=}0$, red), which \harness{} converts into top grounded pass rates ($38.7\%\text{--}40.7\%$ $\gacc$).}
+\caption{\textbf{Mutually Exclusive Four-Factor Failure Partition on \texttt{FinanceBench-150} ($N{=}150$).} \texttt{Qwen3-4B} and \texttt{LFM2.5} are retrieval-starved ($59\%\text{--}67\%$ $E{=}0$), whereas unmodified looped models (\texttt{Dory-1.0}, \texttt{Dory-2.0 K=4}) retrieve gold evidence on $75\%\text{--}79\%$ of filings yet stall in non-termination ($68\%\text{--}72\%$ $E{=}1,F{=}0$, red), which \harness{} converts into top grounded pass rates ($38.7\%\text{--}40.7\%$ $\gacc$).}
 \label{fig:fourfactor}
 \end{figure*}
 
 \paragraph{Evidence-to-Finish Turn Dynamics.}
-Native per-turn logging confirms that non-terminating episodes ($F{=}0$) are not an artifact of extra search turns (Table~\ref{tab:e2f}). On \texttt{FinanceBench-150}, unmodified \texttt{Dory-1.0} acquires \emph{every} gold span ($E_{\text{full}}$) on $100/150$ filings by mean turn $2.77$ ($64.1\%$ of $F{=}0$ episodes hold gold evidence by turn $\le 3$) yet fails to finish on \textbf{96.0\%}; across unscaffolded \texttt{Dory} configurations, agents stall $1.1\text{--}1.7$ turns after gold with near-zero duplicate searches ($0.00\text{--}0.05$) due to per-turn token truncation. On multi-hop \texttt{FRAMES}, genuine post-gold search waste appears across \texttt{Dory-2.0} ($K{\in}\{1,2,4\}$): agents reach $E_{\text{full}}$ on $15\text{--}38/100$ queries by turn $4.07\text{--}4.76$, then spend $2.8\text{--}3.4$ redundant turns on duplicate searches ($0.73\text{--}0.90$) and re-reads ($0.73\text{--}1.11$) before failing to terminate on $78.9\%\text{--}100\%$.
+Native per-turn logs confirm that non-terminating episodes ($F{=}0$) are not caused by endless search loops alone (Table~\ref{tab:e2f}). On \texttt{FinanceBench-150}, unmodified \texttt{Dory-1.0} acquires \emph{every} gold span ($E_{\text{full}}$) on $100/150$ filings by mean turn $2.77$ yet fails to finish on \textbf{96.0\%} ($0.00\text{--}0.05$ duplicate searches, truncating mid-reasoning). On multi-hop \texttt{FRAMES}, post-gold non-termination across \texttt{Dory-2.0} ($K{\in}\{1,2,4\}$: $78.9\%\text{--}100\%$) is accompanied by $2.8\text{--}3.4$ post-gold turns containing duplicate searches ($0.73\text{--}0.90$) and re-reads ($0.73\text{--}1.11$), though redundancy alone does not cause stalling (\texttt{Qwen3.5-4B} exhibits $1.20/1.17$ dups/re-reads with only $6.7\%$ post-gold $F{=}0$).
 
 \begin{table}[t]
 \centering
-\caption{Native Evidence-to-Finish turn logs ($E_{\text{full}}$: episodes acquiring \emph{all} gold spans). Unscaffolded looped models find gold early yet stall via token truncation on \texttt{FinanceBench} ($0.00\text{--}0.05$ dup searches) and post-gold re-searching on \texttt{FRAMES} ($0.73\text{--}1.11$ dups/re-reads).}
+\caption{Native Evidence-to-Finish turn logs ($E_{\text{full}}$: episodes acquiring \emph{all} gold spans). Unscaffolded looped models find gold early yet stall via token truncation on \texttt{FinanceBench} ($0.00\text{--}0.05$ dup searches), and stall on \texttt{FRAMES} accompanied by post-gold re-searching ($0.73\text{--}1.11$ dups/re-reads).}
 \label{tab:e2f}
 \scriptsize
 \setlength{\tabcolsep}{2.0pt}
@@ -253,99 +257,77 @@ FRAMES & Dory-2.0 K=4 (NoForce) & 38/100 & 4.76 & 3.42 & 0.89 / 1.11 & 78.9\% \\
 \end{tabular}}
 \end{table}
 
-\section{\harness{}: Architecture \& Modular Primitives}
+\section{\harness{}: Architecture \& Pre-Run Rule}
 \label{sec:harness}
 
-Rather than wrapping a small model in a monolithic, one-size-fits-all prompt, \textbf{\harness{}} is an explicit multi-turn execution runtime designed around four independently toggleable primitives—each mapped to one factor of Eq.~\eqref{eq:decomp} (Figure~\ref{fig:arch}).
+\textbf{\harness{}} is an explicit multi-turn runtime built around four toggleable primitives mapped to Eq.~\eqref{eq:decomp} (Figure~\ref{fig:arch}), plus the system prompt framing (which emerges as a fifth reader-dependent factor in §\ref{sec:regime}).
 
 \begin{figure*}[t]
 \centering
-\resizebox{0.97\textwidth}{!}{%
+\resizebox{0.96\textwidth}{!}{%
 \begin{tikzpicture}[
-  box/.style={rectangle,rounded corners=3pt,draw=black!75,thick,align=center,font=\sffamily\scriptsize,minimum height=1.02cm,inner sep=5pt},
-  prim/.style={rectangle,rounded corners=3pt,draw=teal!75!black,thick,fill=teal!8,align=center,font=\sffamily\scriptsize,minimum height=1.08cm,inner sep=5pt},
+  box/.style={rectangle,rounded corners=3pt,draw=black!75,thick,align=center,font=\sffamily\scriptsize,minimum height=0.98cm,inner sep=4.5pt},
+  prim/.style={rectangle,rounded corners=3pt,draw=teal!75!black,thick,fill=teal!8,align=center,font=\sffamily\scriptsize,minimum height=1.02cm,inner sep=4.5pt},
   arr/.style={-{Stealth[length=2.2mm]},thick,draw=black!78},
   lbl/.style={font=\sffamily\tiny,text=black!85}
 ]
-% Row 1: Main forward / termination path
 \node[box,fill=gray!12] (query) at (0.0,0) {\textbf{Query + Corpus}\\($N$ indexed units)};
 \node[box,fill=blue!8] (llm) at (3.8,0) {\textbf{Sub-10B Model}\\(per-turn max\_tok $M$)};
 \node[prim] (stepa) at (9.5,0) {\textbf{2. Step~A Controller}\\($P(F{\mid}E)$: $M{=}8192$ +\\terminal \texttt{Forced Finish})};
 \node[box,fill=teal!20,draw=teal!80!black] (out) at (14.4,0) {\textbf{Grounded Output}\\\texttt{finish(answer,}\\\texttt{cited\_ids)}};
-
-% Row 2: Modular tool & memory feedback loop
-\node[prim] (led) at (3.8,-2.25) {\textbf{3. Compaction + \texttt{ReceiptLedger}}\\($P(G{\mid}E,F,A)$: evict old turns\\if $>$budget; pin verified unit IDs)};
-\node[prim] (ret) at (9.5,-2.25) {\textbf{1. Pluggable Retriever}\\($P(E)$: CPU \texttt{FastBM25} or\\Dense/Hybrid+Rerank; \texttt{search}/\texttt{read})};
-\node[prim] (py) at (14.4,-2.25) {\textbf{4. Optional Calculator}\\($P(A{\mid}E,F)$: toggleable\\\texttt{run\_python}, 5\,s sandbox)};
-
-% Main Row 1 arrows
+\node[prim] (led) at (3.8,-2.15) {\textbf{3. History Eviction / Ledger}\\($P(G{\mid}E,F,A)$: Fair Stub FIFO\\or Window-Driven \texttt{ReceiptLedger})};
+\node[prim] (ret) at (9.5,-2.15) {\textbf{1. Pluggable Retriever}\\($P(E)$: CPU-indexed \texttt{FastBM25} or\\Dense/Hybrid+Rerank; \texttt{search}/\texttt{read})};
+\node[prim] (py) at (14.4,-2.15) {\textbf{4. Optional Calculator}\\($P(A{\mid}E,F)$: toggleable\\\texttt{run\_python}, 5\,s sandbox)};
 \draw[arr] (query.east) -- (llm.west);
 \draw[arr] (llm.east) -- node[above,lbl]{prose / turn $= T_{\max}$} (stepa.west);
 \draw[arr] (stepa.east) -- (out.west);
-
-% Tool-call dispatch bus (horizontal corridor y = -1.08, strictly between rows)
-\draw[arr] ($(llm.south)+(0.65,0)$) |- (9.5,-1.08) node[pos=0.72,above,lbl]{tool call: \texttt{search\_units} / \texttt{read\_unit}} -- (ret.north);
-\draw[arr] (9.5,-1.08) -- node[above,lbl]{optional: \texttt{run\_python}} (14.4,-1.08) -- (py.north);
-
-% Observation return bus (horizontal corridor y = -3.32, strictly below Row 2)
-\draw[arr] (py.south) -- (14.4,-3.32) -- (3.8,-3.32) node[pos=0.48,below,lbl]{tool observations \& verified \texttt{unit\_id} receipts} -- (led.south);
-\draw[thick,draw=black!78] (ret.south) -- (9.5,-3.32);
-
-% Compacted context feedback (strictly left of tool dispatch)
-\draw[arr] ($(led.north)+(-0.45,0)$) -- node[left,align=right,lbl]{compacted ctx\\+ ledger} ($(llm.south)+(-0.45,0)$);
+\draw[arr] ($(llm.south)+(0.65,0)$) |- (9.5,-1.04) node[pos=0.72,above,lbl]{tool call: \texttt{search\_units} / \texttt{read\_unit}} -- (ret.north);
+\draw[arr] (9.5,-1.04) -- node[above,lbl]{optional: \texttt{run\_python}} (14.4,-1.04) -- (py.north);
+\draw[arr] (py.south) -- (14.4,-3.18) -- (3.8,-3.18) node[pos=0.48,below,lbl]{tool observations \& verified \texttt{unit\_id} metadata} -- (led.south);
+\draw[thick,draw=black!78] (ret.south) -- (9.5,-3.18);
+\draw[arr] ($(led.north)+(-0.45,0)$) -- node[left,align=right,lbl]{packed ctx\\(stubs / ledger)} ($(llm.south)+(-0.45,0)$);
 \end{tikzpicture}}
-\vspace{-4pt}
-\caption{\textbf{\harness{} Runtime Architecture.} Four modular, independently toggleable primitives (teal) mediate every turn between a sub-10B model and a document collection. Enabling all four gives \textbf{Always-On \harness{}}; toggling primitives by task and reader regime (Table~\ref{tab:harness_compare}) yields \textbf{Regime-Configured \harness{}}.}
+\vspace{-5pt}
+\caption{\textbf{\harness{} Runtime Architecture.} Four toggleable primitives (teal) mediate every turn between a sub-10B model and a document collection. Enabling all four gives \textbf{Always-On \harness{}}; applying the gold-free pre-run rule (Table~\ref{tab:harness_compare}) yields \textbf{Strict-Regime \harness{}}; stripping down to BM25 + \texttt{Forced Finish} + Fair Stub-Preserving FIFO yields \textbf{\texttt{ReAct+FF}}.}
 \label{fig:arch}
 \end{figure*}
 
-\paragraph{Execution Loop \& Tool Interface.}
-Every document or corpus is segmented into addressable units $u_1,\dots,u_m$ (SEC filing pages/sections, NDA clauses, paper paragraphs, or Wikipedia articles) with stable string identifiers. At each turn $t \le T_{\max}$ ($T_{\max}{=}8$ on single-doc collections; $12$ on multi-hop \texttt{FRAMES}), the model receives the system instructions, query, active turn history (plus optional \texttt{ReceiptLedger}), and calls one or more JSON tools:
-\begin{itemize}
-  \item \texttt{search\_units(query, top\_k=5)}: queries the pluggable retrieval backend and returns top-$5$ unit IDs with constant-length snippets ($\le 320$ chars/unit across every lexical and neural arm).
-  \item \texttt{read\_unit(unit\_id)}: returns the verbatim text of unit \texttt{unit\_id} and automatically records \texttt{unit\_id} as verified retrieved evidence.
-  \item \texttt{run\_python(code)} \emph{(toggleable)}: executes sandboxed arithmetic with a $5$~s timeout and returns \texttt{stdout}.
-  \item \texttt{finish(answer, cited\_ids)}: terminates the episode with the final answer and explicit unit IDs checked against retrieved units.
-\end{itemize}
-
-\paragraph{The Four Modular Primitives.}
-(1)~\textbf{Pluggable Pull-Based Retriever ($P(E)$):} Defaults to an in-memory, pure-CPU \texttt{FastBM25} index~\cite{robertson2009bm25} ($k_1{=}1.5, b{=}0.75$, built in $<1$~s, $0$~GPU memory), while allowing drop-in replacement by neural dense, hybrid, or reranked backends with identical snippet budgets when reader-dependent evaluation shows gains from neural retrieval (§\ref{sec:retrieval}).
-(2)~\textbf{Step~A Controller ($P(F\mid E)$):} Combines two separately ablatable controls—\emph{Output-Budget Extension} ($M: 3072\to 8192$ max completion tokens/turn so long reasoning chains do not truncate mid-tool-call) and \emph{Forced Finish} (if the model emits prose without calling \texttt{finish} or reaches $t{=}T_{\max}$, \harness{} appends a deterministic submission nudge forcing a structured \texttt{finish} call).
-(3)~\textbf{Compaction Manager + \texttt{ReceiptLedger} ($P(G\mid E,F,A)$):} When cumulative tool outputs exceed the history budget (default: keep recent $k{=}3$ turns and compact older observations above $26\text{k}$ chars), \texttt{ReceiptLedger} pins a compact append-only table of previously read \texttt{unit\_id}s and extracted key lines in context so citations survive span eviction.
-(4)~\textbf{Sandboxed \texttt{run\_python} ($P(A\mid E,F)$):} Exposes deterministic calculation for multi-step financial ratios.
+\paragraph{Execution Loop \& The Four Modular Primitives.}
+Each collection is segmented into addressable units $u_1,\dots,u_m$ (SEC filing pages, NDA clauses, paper paragraphs, abstracts, or Wikipedia articles) with stable IDs. At each turn $t \le T_{\max}$ ($T_{\max}{=}8$ on \texttt{ContractNLI}, \texttt{QASPER}, and \texttt{SciFact}; $12$ on \texttt{FinanceBench}, \texttt{DocFinQA}, and \texttt{FRAMES}; $14$ on \texttt{FanOutQA}), the model invokes four JSON tools: \texttt{search\_units} (top-$5$ IDs with $\le 320$-char snippets), \texttt{read\_unit} (verbatim text up to a per-read char cap; logs verified provenance), an optional $5$~s \texttt{run\_python} sandbox, and \texttt{finish(answer, cited\_ids)}.
+(1)~\textbf{Pluggable Retriever ($P(E)$):} Defaults to CPU-indexed \texttt{FastBM25}~\cite{robertson2009bm25} ($k_1{=}1.5, b{=}0.75$, $<1$~s build, $0$~GPU index memory), swappable to dense/hybrid+rerank backends.
+(2)~\textbf{Step~A Controller ($P(F{\mid}E)$):} Combines output headroom ($M{=}8192$ tokens at $128\text{K}$; $M{=}7680$ plus a $512$-token forced-finish reserve inside $8192$ at $32\text{K}$) with \texttt{Forced Finish}: if the model exits in prose or hits $t{=}T_{\max}$, \harness{} appends a submission nudge forcing a structured \texttt{finish} call (also applicable to single-turn passive/full-context baselines). Note that \texttt{Forced Finish} is deterministic in \emph{triggering}, not infallible in \emph{outcome}: $F$ still falls below $100\%$ when the forced turn itself exhausts its token cap in unclosed \texttt{<think>} reasoning or emits malformed tool arguments (e.g., $F{=}64.0\%$ on \texttt{Dory K=1}, Table~\ref{tab:diag_cfg}, and $33.6\%$ on \texttt{Dory K=4} \texttt{FanOutQA}, Table~\ref{tab:heldout}).
+(3)~\textbf{History Eviction / \texttt{ReceiptLedger} ($P(G{\mid}E,F,A)$):} Always-On \harness{} compacts aggressively above $26\text{k}$ chars (keeping $k{=}2\text{--}3$ recent turns) while pinning an append-only \texttt{ReceiptLedger}. Under strict window-driven eviction (§\ref{sec:regime}), we test both \texttt{ReceiptLedger} and \textbf{Fair Stub-Preserving FIFO}, which drops evicted observation bodies only when prompt tokens hit the serving ceiling while retaining tool calls and lightweight \texttt{\{id, title\}} stubs.
+(4)~\textbf{Sandboxed \texttt{run\_python} ($P(A{\mid}E,F)$):} Deterministic arithmetic tool.
 
 \begin{table}[t]
 \centering
-\caption{\textbf{Operational Specification \& Practitioner Configuration Guide.} Contrasts Generic ReAct against Always-On and Regime-Configured \harness{}, summarizing when each toggleable primitive should be enabled.}
+\caption{\textbf{Gold-Free Pre-Run Configuration Rule (Hash-Frozen Before Held-Out Evaluation).} Every toggle is determined strictly from pre-run corpus statistics, task spec, and serving window $W$---never gold labels or post-hoc validation.}
 \label{tab:harness_compare}
 \scriptsize
-\setlength{\tabcolsep}{2.4pt}
-\begin{tabular}{@{} >{\raggedright\arraybackslash}p{1.65cm} >{\raggedright\arraybackslash}p{1.30cm} >{\raggedright\arraybackslash}p{1.45cm} >{\raggedright\arraybackslash}p{3.45cm} @{}}
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{1.55cm} >{\raggedright\arraybackslash}p{2.95cm} >{\raggedright\arraybackslash}p{3.55cm} @{}}
 \toprule
-\textbf{Runtime Axis} & \textbf{Generic ReAct} & \textbf{Always-On \harness{}} & \textbf{Regime-Configured Rule} \\
+\textbf{Primitive} & \textbf{Gold-Free Pre-Run Rule} & \textbf{7-Collection Assignment \& Held-Out Verdict (§\ref{sec:regime})} \\
 \midrule
-Retriever ($P(E)$) & CPU BM25 & CPU BM25 & CPU BM25 (reader-dependent swap to Dense+Rerank) \\
-Per-Turn Budget & $8192$ tok & $8192$ tok & $8192$ tok (critical for looped models) \\
-Termination ($P(F{\mid}E)$) & None (prose exit) & \texttt{Forced Finish} & \textbf{Always ON} (main rescue across models) \\
-Compaction + Ledger & None (raw hist.) & Always ON & \textbf{OFF} on short docs; \textbf{ON} only if spans evict \\
-\texttt{run\_python} & OFF & ON & \textbf{OFF} on non-numeric QA \& \texttt{FRAMES}; optional on CoT 4B finance \\
+Retriever & Default CPU-indexed \texttt{FastBM25} & All 7 collections (domain/reader swap optional) \\
+Step~A ($F{\mid}E$) & \textbf{Always ON} ($M{=}8192$ at 128K; $7680{+}512$ FF reserve at 32K) & All 7 collections; \textbf{most consistent winner} ($+6.8$~pp \texttt{SciFact} $\gacc$, $+29.8$~pp \texttt{FanOutQA} Loose) \\
+Compaction + Ledger & \textbf{ON} iff $T_{\max}\!\cdot\!\text{med\_read\_tok}+1500 > B_{\text{prompt}}$ & \textbf{OFF}: 5 core ($128\text{K}$) \& \texttt{SciFact} ($32\text{K}$, confirmed $+15.0$~pp); \textbf{ON}: \texttt{FanOutQA} ($32\text{K}$, \emph{prediction refuted vs.\ Fair Stub FIFO}) \\
+\texttt{run\_python} & \textbf{ON} iff task spec requires computed numeric answers & \textbf{ON}: \texttt{FinanceBench}, \texttt{DocFinQA}; \textbf{OFF}: \texttt{ContractNLI}, \texttt{QASPER}, \texttt{FRAMES}, \texttt{SciFact}, \texttt{FanOutQA} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:harness_compare} summarizes the exact contrast between \textbf{Generic ReAct}, \textbf{Always-On \harness{}}, and \textbf{Regime-Configured \harness{}}. A central finding of this paper is that \emph{harness primitives are not free}: unnecessary compaction or ledger schemas consume attention and prompt tokens on short documents, whereas stripping back to Generic ReAct causes catastrophic termination collapse.
+Table~\ref{tab:harness_compare} formalizes our \textbf{gold-free pre-run rule}, hash-frozen (SHA-256 \texttt{86de9469...}, full hash in supplement) after an off-eval smoke test prior to touching held-out eval splits (§\ref{sec:regime}).
 
-\section{Experimental Setup \& Overall Gains}
+\section{Experimental Setup, Overall Gains \& Matched $2{\times}2$ Controls}
 \label{sec:overall}
 
-\paragraph{Collections ($N{=}550$), Models, Baselines \& Statistical Protocol.}
-We evaluate five verifiable collections under a unified runner: \textbf{FinanceBench-150}~\cite{islam2023financebench} ($150$ public queries over $84$ SEC filings; $51/150$ fit $\le 380\text{k}$ chars; $126$ numeric), \textbf{DocFinQA-100}~\cite{reddy2024docfinqa} ($100$ full 10-Ks; $34/100$ fit $\le 380\text{k}$ chars), \textbf{ContractNLI}~\cite{koreeda2021contractnli} ($N{=}100$, deterministic 3-way NLI), \textbf{QASPER}~\cite{dasigi2021qasper} ($N{=}100$ NLP papers), and \textbf{FRAMES}~\cite{krishna2024frames} ($N{=}100$, $492$ Wikipedia articles). We test six sub-10B checkpoints spanning four model families on H100 GPUs via vLLM: hybrid \texttt{Qwen3.5-4B} and thinking \texttt{Qwen3-4B}~\cite{yang2025qwen3}, multimodal dense \texttt{Gemma-4-E4B-it}~\cite{gemma2026gemma4}, sparse 1B-active MoE \texttt{LFM2.5-8B-A1B}~\cite{liquid2025lfm2}, looped \texttt{Dory-1.0-4B}~\cite{fishman2026dory}, and elastic recurrent-depth \texttt{Dory-2.0-4B-BF16}~\cite{nvidia2026dory2} swept at identical weights $K{\in}\{1,2,4\}$ (\texttt{per\_loop} KV cache).
-
-For modern neural-IR comparisons, we co-locate \texttt{Qwen3-\allowbreak Embedding-4B}~\cite{zhang2025qwen3emb}, \texttt{BGE-M3}~\cite{chen2024bgem3} (dense + learned sparse), and cross-encoder \texttt{bge-\allowbreak reranker-\allowbreak v2-m3} on the same H100 node with identical top-$5$ snippet budgets, alongside five baselines: \textbf{Closed-Book}, \textbf{128K Full-Context} (thinking-on, no forced finish), \textbf{Thinking-Off Passive Dense+Rerank}, \textbf{Token-Matched 16K Passive Dense+Rerank} (thinking-on, $16\text{k}$ max tokens, no forced finish), and \textbf{Generic ReAct}. All paired binary tests use exact McNemar $p$-values and $10{,}000$-draw bootstrap CIs; multi-comparison families apply Benjamini--Hochberg FDR ($q$; Family~F1: pooled retrieval, Family~F2: Step~A DiDs via $10{,}000$-draw sign-flip permutation); equivalence requires strict $\pm 5.0$~pp TOST ($90\%$ CI $\subset[-5,+5]$~pp); 3-seed runs ($T{=}0.6$) use item-clustered permutation tests. All $14{,}205$ finished non-deterministic trajectories are graded independently by \texttt{Qwen2.5-32B-Instruct} (primary) and \texttt{Mistral-Small-24B-Instruct-2501}~\cite{mistral2025small24b} (audit).
+\paragraph{Collections ($N{=}888$), Models, Controls \& Statistical Protocol.}
+We evaluate five core collections ($N{=}550$): \textbf{FinanceBench-150}~\cite{islam2023financebench} ($150$ public queries over $84$ SEC filings; $51/150 \le 380\text{k}$ chars; $126$ numeric), \textbf{DocFinQA-100}~\cite{reddy2024docfinqa} ($100$ full 10-Ks; $34/100 \le 380\text{k}$ chars), \textbf{ContractNLI}~\cite{koreeda2021contractnli} ($N{=}100$, deterministic 3-way NLI), \textbf{QASPER}~\cite{dasigi2021qasper} ($N{=}100$ NLP papers), and \textbf{FRAMES}~\cite{krishna2024frames} ($N{=}100$, $492$ Wikipedia articles)---plus two hash-frozen held-out collections at a fixed $32\text{K}$ window: \textbf{SciFact}~\cite{wadden2020scifact} (all $N{=}188$ evidence-bearing dev claims: $124$ \texttt{SUPPORT}, $64$ \texttt{CONTRADICT}, majority $66.0\%$, explicitly excluding \texttt{NOT\_ENOUGH\_INFO}) and \textbf{FanOutQA}~\cite{zhu2024fanoutqa} ($N{=}150$ clean $\ge 5$-article dev queries over $986$ exact Nov-2023 Wikipedia revisions, median $30.8\text{k}$ chars/article, per-read cap $16\text{k}$ chars, scored with official length-capped $1{,}200$-char loose programmatic accuracy). We serve six sub-10B checkpoints via vLLM on H100/GH200 GPUs (dynamic batching, client concurrency $16\text{--}24$): \texttt{Qwen3.5-4B}~\cite{qwen2026qwen35}, \texttt{Qwen3-4B}~\cite{yang2025qwen3}, \texttt{Gemma-4-E4B-it}~\cite{gemma2026gemma4}, \texttt{LFM2.5-\allowbreak 8B-A1B}~\cite{liquid2025lfm2}, \texttt{Dory-1.0-4B}~\cite{fishman2026dory}, and elastic recurrent-depth \texttt{Dory-2.0-4B-\allowbreak BF16}~\cite{nvidia2026dory2} ($K{\in}\{1,2,4\}$); an earlier exploratory \texttt{Qwen3.5-9B} finance slice noted in our pre-registration was omitted from the unified 7-collection suite to concentrate compute on the 4B-class tier (plus 1B-active MoE \texttt{LFM2.5}). Neural IR stacks co-locate \texttt{Qwen3-Emb-4B}~\cite{zhang2025qwen3emb}, \texttt{BGE-M3}~\cite{chen2024bgem3}, and \texttt{bge-reranker-v2-m3}. Generic ReAct and \texttt{ReAct+FF} always share identical $M$ ($8192$ at $128\text{K}$; $7680$ at $32\text{K}$) and $T_{\max}$; ``Passive 16K'' denotes a single-turn passive RAG call with \texttt{max\_tokens}$=16{,}384$ (including thinking tokens, reserving $512$ tokens for Forced Finish when enabled). Single-seed paired binary tests use exact McNemar $p$-values; 3-seed runs ($T{=}0.6$, seeds $101,202,303$) use $20{,}000$-draw item-clustered sign-flip permutation tests (floor $p{\le}5{\times}10^{-5}$) and $4{,}000$-draw bootstrap 95\% CIs; multi-comparison families apply BH-FDR ($q$) or Holm--Bonferroni (the two held-out primary tests); equivalence requires strict $\pm 5.0$~pp TOST ($90\%$ CI $\subset[-5,+5]$~pp).
 
 \begin{table*}[t]
 \centering
-\caption{\textbf{Overall Sub-10B Benchmark Performance Across Six Checkpoints (Eight Configurations) and Five Collections.} Every cell reports Gold-Single-Turn $\to$ Generic ReAct $\to$ uniform \textbf{Always-On \harness{}} Accuracy (\%; --- where not run; Regime-Configured gains appear in §\ref{sec:regime}). Bold indicates $p{<}0.05$ McNemar gain of Always-On \harness{} over ReAct (or unmodified loop$^\ddagger$).}
+\caption{\textbf{Overall Sub-10B Performance Across Six Checkpoints (Eight Configurations) and Five Core Collections ($T{=}0.0$).} Cells report Gold-Single-Turn $\to$ Generic ReAct $\to$ uniform \textbf{Always-On \harness{}} Accuracy (\%; --- where not run; matched $T{=}0.6$ 3-seed \texttt{Qwen3.5-4B} controls appear in Table~\ref{tab:matched2x2}, and zero-exception Strict Regime in Table~\ref{tab:diag_cfg}). Bold: $p{<}0.05$ McNemar gain of \harness{} over ReAct (or unmodified loop$^\ddagger$).}
 \label{tab:looptax}
 \scriptsize
 \setlength{\tabcolsep}{2.8pt}
@@ -366,86 +348,83 @@ For modern neural-IR comparisons, we co-locate \texttt{Qwen3-\allowbreak Embeddi
 \bottomrule
 \end{tabular}}
 \vspace{1pt}
-\parbox{\textwidth}{\footnotesize $^\S$\texttt{Qwen3.5-4B} Gold column uses Thinking-Off single-turn (its loop runs thinking-on; Thinking-On single-turn drops to $66\%$ on \texttt{ContractNLI} and $24\%$ on \texttt{FinanceBench-150}, so thinking mode and loop presence co-vary for \texttt{Qwen3.5-4B}). $^\P$\texttt{Qwen3-4B} on \texttt{FinanceBench-150} uses the locked \texttt{ctx8192\_stepa} run ($28.7\%$; an identical duplicate run scored $31.3\%$ under $T{=}0.0$ vLLM nondeterminism). $^\dagger$\texttt{LFM2.5} emitted unclosed \texttt{<think>} monologues on $100/100$ single-turn \texttt{ContractNLI} prompts (§\ref{sec:rigor}). $^\ddagger$Unmodified $3072$-token NoForce loop.}
+\parbox{\textwidth}{\footnotesize $^\S$\texttt{Qwen3.5-4B} Gold column uses Thinking-Off single-turn (matched $T{=}0.6$ 3-seed Thinking-On+FF Gold reaches $56.0\%$, Table~\ref{tab:matched2x2}). $^\P$\texttt{Qwen3-4B} on \texttt{FinanceBench-150} uses the locked default Always-On Step~A run ($28.7\%$; duplicate $T{=}0.0$ run scored $31.3\%$). $^\dagger$\texttt{LFM2.5} emitted unclosed \texttt{<think>} monologues on $100/100$ single-turn \texttt{ContractNLI} prompts. $^\ddagger$Unmodified $3072$-token NoForce loop.}
 \end{table*}
 
-\paragraph{Always-On \harness{} Gains \& Document-Length Full-Context Degradation.}
-Table~\ref{tab:looptax} demonstrates consistent, large gains from \harness{} across architectures: relative to Generic ReAct, Always-On \harness{} lifts pooled accuracy by $+7.6$~pp on \texttt{Qwen3.5-4B} ($N{=}550$), $+20.9$~pp on \texttt{Qwen3-4B} ($N{=}450$), and $+26.7\text{--}35.3$~pp on \texttt{Dory-2.0} ($K{=}1,2,4$), while lifting \texttt{Gemma-4-E4B} by $+21$~pp on \texttt{ContractNLI} ($p{<}0.05$) and $+10$~pp on \texttt{QASPER} (non-significant). Furthermore, stuffing entire documents into a 128K prompt (thinking-on, no forced finish) fails at every length bin on \texttt{Qwen3.5-4B} ($N{=}450$, Figure~\ref{fig:crossover}): Full-Context drops from $40.0\%$ ($<20\text{k}$ chars, $N{=}125$) to $28.7\%$ ($20\text{--}50\text{k}$, $N{=}87$), $14.3\%$ ($50\text{--}180\text{k}$, small bin $N{=}14$), and $15.3\%$ ($180\text{--}380\text{k}$, $N{=}59$), before overflowing at $>380\text{k}$ ($N{=}165$, $0.0\%$ by construction), trailing \harness{} by $+21.6$ to $+42.4$~pp everywhere. Because length co-varies with collection and Full-Context ran thinking-on ($F{=}27.6\%$), a Thinking-Off Full-Context control remains an explicit next test (§\ref{sec:rigor}).
+\paragraph{Overall Loop-Tax Recovery \& Matched $2{\times}2$ Passive/Full-Context Controls.}
+Table~\ref{tab:looptax} confirms broad loop-tax recovery across all five architectures tested with ReAct (\texttt{LFM2.5} had no ReAct arm): $+7.6$~pp on \texttt{Qwen3.5-4B}, $+20.9$~pp on \texttt{Qwen3-4B}, and $+26.7\text{--}35.3$~pp on \texttt{Dory-2.0}. However, our initial unforced baselines left a control confound: without Forced Finish, thinking-on 128K Full-Context degraded from $40.0\%$ ($<20\text{k}$ chars) to $15.3\%$ ($180\text{--}380\text{k}$, pooled $F{=}27.6\%$) and thinking-on Passive 16K ($T{=}0.0$, single seed) scored $29.3\%$ ($F{=}43.8\%$).
 
-\begin{figure}[t]
+To close both thinking-mode and forced-finish confounds, Table~\ref{tab:matched2x2} evaluates a matched $2{\times}2$ matrix on \texttt{Qwen3.5-4B} at $T{=}0.6$ (3 seeds) where \emph{every} passive, full-context, gold-single-turn, and active arm receives Forced Finish:
+(1)~\textbf{Passive 16K with Forced Finish:} GPU-indexed Passive 16K improves from $29.3\%$ ($T{=}0.0$, single seed, no FF) to $50.4\%$ ($T{=}0.6$, 3 seeds, FF; this contrast is not temperature-matched), indicating the prior Passive 16K collapse was primarily a termination failure rather than a retrieval failure.
+(2)~\textbf{Active CPU-Indexed BM25 vs.\ GPU-Indexed Passive (\texttt{Qwen3-Emb-4B + bge-reranker}):} Under Think-Off, CPU-indexed \texttt{Active Regime} beats GPU-indexed \texttt{Passive Think-Off+FF} by \textbf{$+14.97$~pp Acc} ($52.4\%$ vs.\ $37.4\%$, $p{\le}5{\times}10^{-5}$) and \textbf{$+13.03$~pp $\gacc$} ($43.6\%$ vs.\ $30.6\%$). Under Think-On, pooled accuracy narrows: \texttt{ReAct+FF} reaches $53.5\%$ vs.\ $50.4\%$ GPU-indexed \texttt{Passive 16K+FF} ($+3.15$~pp, suggestive $p{=}0.068$) using \textbf{$4.0{\times}$ fewer decoded tokens} ($1.7\text{k}$ vs.\ $6.9\text{k}$) and \textbf{$2.7{\times}$ lower wall time} ($16.2$~s vs.\ $43.2$~s); \texttt{Strict Regime Think-On} ($51.6\%$, $90\%$ CI $[-1.64, +4.06]$~pp, $3.3{\times}$ fewer tokens, $2.3{\times}$ faster) and \texttt{Active Think-Off} ($52.4\%$, $90\%$ CI $[-0.91, +4.91]$~pp, \textbf{$6.1{\times}$ fewer tokens}, \textbf{$3.3{\times}$ faster}) both meet strict $\pm 5.0$~pp TOST equivalence with Passive 16K+FF while avoiding $1{,}454$~s of GPU indexing. Pooled parity hides a sharp \textbf{domain split} (uncorrected per-domain permutation tests): Active CPU-indexed BM25 outperforms GPU-indexed Passive 16K+FF on multi-hop \texttt{FRAMES} ($+9.0$ Think-Off, $+9.3$ Strict Think-On $p{=}0.023$, $+11.0$~pp \texttt{ReAct+FF} $p{=}0.014$) and long 10-K \texttt{FinanceBench} ($+10.0$, $+9.1$ $p{=}0.014$, $+9.3$~pp $p{=}0.006$, also exceeding $T{=}0.6$ Gold-Single-Turn $43.8\%$ by $+7.3\text{--}8.2$~pp), whereas GPU-indexed Passive 16K+FF wins on single-doc tabular \texttt{DocFinQA} ($+12.3\text{--}14.0$~pp, $p{\le}0.009$). Notably, \texttt{Active Think-Off} ($52.4\%$) and \texttt{Strict Think-On} ($51.6\%$) meet $\pm 5.0$~pp TOST equivalence ($90\%$ CI $[-2.79, +1.21]$~pp).
+(3)~\textbf{Full-Context Controls ($N{=}285$ in-window):} Adding Forced Finish lifts 128K Full-Context Think-On to $59.0\%$ ($F{=}91.9\%$) and Think-Off to $56.1\%$ on in-window queries. On the exact same $N{=}285$ queries, \texttt{Strict Regime} ($58.8\%$, $90\%$ CI $[-3.98, +3.86]$~pp) meets \textbf{post-hoc} $\pm 5.0$~pp TOST equivalence with Full-Context Think-On+FF (our pre-registration restricted TOST to pooled $N{\ge}550$) and \texttt{ReAct+FF} ($61.1\%$, $[-1.29, +5.61]$~pp) is not significantly different from it, while active search also handles the remaining $265$ queries ($165$ over-length filings plus $100$ multi-article \texttt{FRAMES} queries with no full-context arm).
+
+\begin{table*}[t]
 \centering
-\begin{tikzpicture}
-\begin{axis}[
-  width=\columnwidth,
-  height=3.6cm,
-  ymin=0, ymax=72,
-  ylabel={Accuracy (\%)},
-  ylabel style={font=\sffamily\scriptsize},
-  xlabel={Document Length Bin ($N{=}125, 87, 14, 59, 165$; Total $N{=}450$)},
-  xlabel style={font=\sffamily\scriptsize},
-  tick label style={font=\sffamily\scriptsize},
-  symbolic x coords={{$<$20k},{20--50k},{50--180k},{180--380k},{$>$380k}},
-  xtick=data,
-  legend style={at={(0.5,1.03)},anchor=south,legend columns=2,font=\sffamily\scriptsize,draw=none,fill=none},
-  ymajorgrids=true,
-  grid style={dashed,gray!30},
-  mark size=2pt,
-]
-\addplot[color=teal!80!black,thick,mark=*] coordinates {
-  ({$<$20k},61.6) ({20--50k},58.6) ({50--180k},50.0) ({180--380k},44.1) ({$>$380k},42.4)
-};
-\addplot[color=red!70!black,thick,dashed,mark=square*] coordinates {
-  ({$<$20k},40.0) ({20--50k},28.7) ({50--180k},14.3) ({180--380k},15.3) ({$>$380k},0.0)
-};
-\legend{\harness{} (Active BM25),128K Full-Context (Think-On)}
-\end{axis}
-\end{tikzpicture}
-\vspace{-6pt}
-\caption{\textbf{Document-Length Full-Context Degradation (\texttt{Qwen3.5-4B}, $N{=}450$).} Thinking-on Full-Context ($F{=}27.6\%$) degrades sharply from $40.0\%$ to $15.3\%$ inside the 128K window (overflow beyond $380\text{k}$), trailing \harness{} in every bin ($+21.6$ to $+42.4$~pp; length co-varies with collection).}
-\label{fig:crossover}
-\end{figure}
+\caption{\textbf{Matched $2{\times}2$ Passive-vs-Active, Full-Context \& Gold Controls (\texttt{Qwen3.5-4B}, 3 Seeds $T{=}0.6$, ALL with Forced Finish; client concurrency $16\text{--}24$).} CPU-indexed BM25 Active beats GPU-indexed Passive Think-Off ($+15.0$~pp), meets $\pm 5$~pp TOST equivalence with (or edges) GPU-indexed Passive 16K+FF at $3.3\text{--}6.1{\times}$ fewer decoded tokens and $2.3\text{--}3.3{\times}$ lower wall time, leads on \texttt{FRAMES}/\texttt{FinanceBench}, and meets post-hoc $\pm 5$~pp TOST equivalence with Full-Context+FF in-window ($N{=}285$).}
+\label{tab:matched2x2}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccccccccc@{}}
+\toprule
+\textbf{System / Control Arm (3 Seeds, $T{=}0.6$)} & \textbf{FB-150} & \textbf{DF-100} & \textbf{CNLI} & \textbf{QASP} & \textbf{FRAM} & \textbf{Pool Acc} & \textbf{Pool $\gacc$} & \textbf{Det-326} & \textbf{Both/Eith} & \textbf{$F$ / $E$} & \textbf{Comp Tok} & \textbf{Wall (s)} \\
+\midrule
+Passive \texttt{Qwen3}+RR Think-Off + FF & 29.6 & 21.3 & 77.3 & 36.0 & 26.7 & 37.4$\pm$0.2 & 30.6$\pm$0.3 & 38.2 & 34.7 / 41.0 & 100 / 78.0 & 47 & 2.8 \\
+Passive \texttt{Qwen3}+RR 16K Think-On + FF & 42.0 & \textbf{48.0} & 82.0 & 44.3 & 39.7 & 50.4$\pm$0.8 & 41.8$\pm$1.0 & 52.7 & 47.3 / 54.0 & 100 / 78.0 & 6{,}867 & 43.2 \\
+\textbf{Active BM25 Regime Think-Off} & \textbf{52.0} & 35.7 & 79.0 & 46.7 & 48.7 & 52.4$\pm$0.2 & 43.6$\pm$0.8 & \textbf{54.0} & 49.0 / 55.6 & 96.5 / \textbf{78.1} & \textbf{1{,}124} & \textbf{13.0} \\
+Active BM25 Strict Regime Think-On & 51.1 & 34.0 & 78.7 & 45.3 & 49.0 & 51.6$\pm$0.8 & 42.7$\pm$1.6 & 52.6 & 48.1 / 55.3 & 95.6 / 74.6 & 2{,}074 & 18.4 \\
+\textbf{Active BM25 \texttt{ReAct + Forced Finish}} & 51.3 & 35.7 & \textbf{84.0} & \textbf{47.0} & \textbf{50.7} & \textbf{53.5$\pm$1.0} & \textbf{44.8$\pm$1.0} & 53.8 & \textbf{50.4 / 57.5} & 97.9 / 75.3 & 1{,}724 & 16.2 \\
+\midrule
+Gold-Single-Turn Think-On + FF ($N{=}550$) & 43.8 & 43.7 & 88.7 & 53.0 & 57.0 & 56.0$\pm$0.8 & 55.7 & 52.0 & 53.8 / 61.9 & 100 / 100 & --- & --- \\
+In-Window ($N{=}285$): Full-Ctx Off / On + FF & 49.7 / 62.1 & 21.6 / 18.6 & 82.7 / 81.7 & 44.7 / 48.3 & --- & 56.1 / 59.0 & 49.4 / 52.9 & --- & --- & 92.3 / 91.9 & --- & --- \\
+In-Window ($N{=}285$): Active Regime / ReAct+FF & \multicolumn{5}{c}{\emph{Exact matched 285 IDs (vs.\ Full-Ctx On+FF: post-hoc TOST $[-3.98, +3.86]$; $+2.11$ n.s.)}} & 58.8 / \textbf{61.1} & 49.1 / 50.6 & --- & --- & --- & --- & --- \\
+\bottomrule
+\end{tabular}}
+\end{table*}
 
 \section{Pluggable Retriever Matrix \& Second Reader}
 \label{sec:retrieval}
 
 \begin{table*}[t]
 \centering
-\caption{\textbf{Fair Modern Neural-IR Retrieval \& Control Matrix (\texttt{Qwen3.5-4B}, $N{=}550$ across 5 collections).} All active arms run inside identical \harness{} loops with constant top-5 snippet budgets; neural stacks run co-located on H100. Pooled $\Delta\text{Acc}$ (BM25$-$Arm) reports 90\% bootstrap CIs (bold TOST if $\subset[-5,+5]$~pp), BH-FDR $q$, and \texttt{Mistral-Small-24B} audit deltas ($\Delta_{\text{Mis}}$).}
+\caption{\textbf{Retrieval Matrix, Deterministic Rescoring (\texttt{Det-326}) \& 3-Seed Loop Controls (\texttt{Qwen3.5-4B}, $N{=}550$).} Top: single-seed neural-IR matrix ($T{=}0.0$) with zero-LLM-judge \texttt{Det-326} ($1\%$ rel.\ tol.\ across \texttt{ContractNLI} 100 + numeric \texttt{FinanceBench} 126 + \texttt{DocFinQA} 100; $59.3\%$ of core queries) and 90\% TOST CIs (bold if $\subset[-5,+5]$~pp). Bottom: 3-seed ($T{=}0.6$) active loop ablations isolating \texttt{Forced Finish} vs.\ \texttt{Always-On} vs.\ \texttt{Strict Regime}.}
 \label{tab:retrieval}
 \scriptsize
-\setlength{\tabcolsep}{2.2pt}
+\setlength{\tabcolsep}{2.1pt}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{@{}lcccccccccccc@{}}
+\begin{tabular}{@{}lccccccccccccc@{}}
 \toprule
-\textbf{System / Retrieval Arm} & \textbf{FB-150} & \textbf{DF-100} & \textbf{CNLI} & \textbf{QASP} & \textbf{FRAM} & \textbf{Pool Acc} & \textbf{Pool $\gacc$} & \textbf{Pool $F$} & \textbf{Pool $E$} & \textbf{Idx (H100)} & \textbf{Wall (s)$^\ddagger$} & \textbf{BM25$-$Arm [90\% CI] ($q$; $\Delta_{\text{Mis}}$)} \\
+\textbf{System / Retrieval Arm} & \textbf{FB-150} & \textbf{DF-100} & \textbf{CNLI} & \textbf{QASP} & \textbf{FRAM} & \textbf{Pool Acc} & \textbf{Pool $\gacc$} & \textbf{Det-326} & \textbf{Pool $F$} & \textbf{Pool $E$} & \textbf{Idx (H100)} & \textbf{Contrast / TOST 90\% CI ($p$ or $q$)} \\
 \midrule
-Closed-Book$^\dagger$ & 12.7 & 2.0 & --- & 7.0 & 9.0 & 8.2 & 0.0 & 99.3 & 0.0 & 0 s & 0.8 & --- \\
-128K Full-Context$^\dagger$ & 8.7 & 2.0 & 41.0 & 30.0 & --- & 19.1 & 18.0 & 27.6 & 62.7 & 0 s & 29.6 & --- \\
-Passive \texttt{Qwen3}+Rerank (Think-Off) & 30.7 & 22.0 & \textbf{80.0} & 36.0 & 33.0 & 39.5 & 31.8 & \textbf{100.0} & \textbf{78.0} & 1{,}454 s & 10.3 & $+10.6$ [+6.4, +14.6] ($9.4{\times}10^{-5}$; $+10.6$) \\
-Passive \texttt{Qwen3}+Rerank (16K TokMatch) & 22.0 & 34.0 & 50.0 & 27.0 & 17.0 & 29.3 & 25.5 & 43.8 & \textbf{78.0} & 1{,}454 s & 90.1 & $+20.7$ [+16.7, +24.7] ($<10^{-6}$; $+20.7$) \\
-Generic ReAct (Active BM25) & 44.0 & 31.0 & 53.0 & 44.0 & 39.0 & 42.4 & 37.6 & 67.8 & 72.4 & $<$1 s & 21.7 & $+7.6$ [+4.2, +11.1] ($0.0014$; $+7.8$) \\
+Closed-Book / 128K Full-Ctx (NoForce)$^\dagger$ & 12.7 / 8.7 & 2.0 / 2.0 & --- / 41.0 & 7.0 / 30.0 & 9.0 / --- & 8.2 / 19.1 & 0.0 / 18.0 & --- & 99.3 / 27.6 & 0.0 / 62.7 & 0 s & --- \\
+Passive \texttt{Qwen3}+RR (Think-Off, $T{=}0$) & 30.7 & 22.0 & 80.0 & 36.0 & 33.0 & 39.5 & 31.8 & 38.7 & 100.0 & 78.0 & 1{,}454 s & BM25$-$Arm: $+10.6$ [+6.4, +14.6] ($q{=}9.4{\times}10^{-5}$) \\
+Passive \texttt{Qwen3}+RR (16K NoForce, $T{=}0$) & 22.0 & 34.0 & 50.0 & 27.0 & 17.0 & 29.3 & 25.5 & 33.1 & 43.8 & 78.0 & 1{,}454 s & BM25$-$Arm: $+20.7$ [+16.7, +24.7] ($q{<}10^{-6}$) \\
+Generic ReAct (Active BM25, $T{=}0$) & 44.0 & 31.0 & 53.0 & 44.0 & 39.0 & 42.4 & 37.6 & 41.4 & 67.8 & 72.4 & $<$1 s & BM25$-$Arm: $+7.6$ [+4.2, +11.1] ($q{=}0.0014$) \\
+\textbf{Always-On \harness{} (BM25, CPU, $T{=}0$)} & 48.7 & 36.0 & 76.0 & 46.0 & 44.0 & \textbf{50.0} & \textbf{42.2} & 50.9 & 90.7 & 74.0 & \textbf{$<$1 s} & \emph{Neural-IR TOST Reference (0 GPU idx)} \\
+Active BM25 + \texttt{bge-reranker-v2-m3} & 39.3 & 36.0 & 72.0 & 43.0 & \textbf{52.0} & 47.6 & 38.2 & 47.6 & 90.5 & 73.5 & $<$1 s & BM25$-$Arm: $+2.4$ [-0.4, +5.1] ($q{=}0.337$) \\
+Active \texttt{Qwen3-Emb-4B} + Rerank & 48.0 & 35.0 & 72.0 & \textbf{47.0} & 42.0 & 48.7 & 40.0 & 50.3 & 90.4 & 74.2 & 1{,}454 s & BM25$-$Arm: $+1.3$ \textbf{[-1.6, +4.2]} ($q{=}0.681$) \\
+Active \texttt{BGE-M3} Hybrid + Rerank & 46.0 & \textbf{38.0} & 75.0 & 46.0 & 46.0 & 49.8 & 40.5 & \textbf{51.2} & 90.7 & 74.7 & 327 s & BM25$-$Arm: $+0.2$ \textbf{[-2.7, +3.1]} ($q{=}1.000$) \\
 \midrule
-\textbf{\harness{} (Active BM25, CPU)} & \textbf{48.7} & 36.0 & 76.0 & 46.0 & 44.0 & \textbf{50.0} & \textbf{42.2} & \textbf{90.7} & 74.0 & \textbf{$<$1 s} & 25.7 & \emph{Reference (0 GPU index / query)} \\
-Active BM25 + \texttt{bge-reranker-v2-m3} & 39.3 & 36.0 & 72.0 & 43.0 & \textbf{52.0} & 47.6 & 38.2 & 90.5 & 73.5 & $<$1 s & 26.1 & $+2.4$ [-0.4, +5.1] ($0.337$; $+2.0$) \\
-Active \texttt{Qwen3-Emb-4B} + Rerank & 48.0 & 35.0 & 72.0 & \textbf{47.0} & 42.0 & 48.7 & 40.0 & 90.4 & 74.2 & 1{,}454 s & 71.0 & $+1.3$ \textbf{[-1.6, +4.2]} ($0.681$; $+1.1$) \\
-Active \texttt{BGE-M3} Hybrid + Rerank & 46.0 & \textbf{38.0} & 75.0 & 46.0 & 46.0 & 49.8 & 40.5 & \textbf{90.7} & 74.7 & 327 s & 61.8 & $+0.2$ \textbf{[-2.7, +3.1]} ($1.000$; $+1.5$) \\
+3-Seed ($T{=}0.6$): Generic ReAct (BM25) & 45.3 & 31.0 & 58.0 & 35.3 & 39.7 & 42.2$\pm$1.1 & 36.4$\pm$1.7 & 43.7 & 69.0 & 73.6 & $<$1 s & \emph{3-Seed Baseline (0\% comp.)} \\
+3-Seed ($T{=}0.6$): Always-On \harness{} & 47.1 & 29.7 & 78.7 & \textbf{49.0} & 46.0 & 49.8$\pm$1.2 & 40.6$\pm$1.3 & 50.4 & 94.6 & 74.5 & $<$1 s & vs.\ ReAct: $+7.6$ Acc ($48.5\%$ comp.) \\
+3-Seed ($T{=}0.6$): Strict-Regime \harness{} & 51.1 & 34.0 & 78.7 & 45.3 & 49.0 & 51.6$\pm$0.8 & 42.7$\pm$1.6 & 52.6 & 95.6 & 74.6 & $<$1 s & vs.\ Alw: $+1.8$ Acc ($p{=}.153$) / $+2.1$ $\gacc$ ($p{=}.081$) \\
+\textbf{3-Seed ($T{=}0.6$): \texttt{ReAct + Forced Finish}} & \textbf{51.3} & \textbf{35.7} & \textbf{84.0} & 47.0 & \textbf{50.7} & \textbf{53.5$\pm$1.0} & \textbf{44.8$\pm$1.0} & \textbf{53.8} & \textbf{97.9} & \textbf{75.3} & \textbf{$<$1 s} & \textbf{vs.\ ReAct: $+11.3$ ($p{\le}5{\times}10^{-5}$); vs.\ Alw: $+3.7$ ($p{=}.005$)} \\
 \bottomrule
 \end{tabular}}
 \vspace{1pt}
-\parbox{\textwidth}{\footnotesize $^\dagger$Closed-Book excludes \texttt{ContractNLI} ($N{=}450$); Full-Context excludes multi-article \texttt{FRAMES} ($N{=}450$). $^\ddagger$End-to-end wall time per query under concurrency $16\text{--}24$; neural stacks include single-server HTTP queuing latency, so offline H100 indexing ($1{,}454$~s \texttt{Qwen3-Emb-4B}, $327$~s \texttt{BGE-M3}) provides the cleanest hardware cost metric. Mean prompt/completion tokens: Passive Think-Off $3.1\text{k}/46$, Passive 16K $3.1\text{k}/10.8\text{k}$, ReAct $32.9\text{k}/1.7\text{k}$, \harness{} BM25 $23.0\text{k}/2.3\text{k}$.}
+\parbox{\textwidth}{\footnotesize $^\dagger$Closed-Book excludes \texttt{ContractNLI} ($N{=}450$); Full-Context excludes \texttt{FRAMES} ($N{=}450$). \texttt{Det-326} sensitivity ($T{=}0.0$ Exact / $5\%$): Always-On BM25 $49.1\% / 52.2\%$, ReAct $41.4\% / 43.3\%$, \texttt{BGE-M3} $50.3\% / 53.4\%$; 3-seed \texttt{ReAct+FF} $52.6\% / 56.4\%$. \texttt{FRAMES} alias match: BM25 $42.0\%$ vs.\ ReAct $32.0\%$, Passive Off $30.0\%$.}
 \end{table*}
 
-\paragraph{Active \harness{} vs.\ Fair Passive RAG, Generic ReAct \& Modern Neural Stacks.}
-Table~\ref{tab:retrieval} benchmarks all nine retrieval and control arms on \texttt{Qwen3.5-4B} ($N{=}550$). Disabling thinking tokens in Passive Dense+Rerank (\texttt{Passive Think-Off}) removes truncation ($F{=}100\%, 10.3$~s/query) and edges \harness{} on short binary \texttt{ContractNLI} ($80.0\%$ vs.\ $76.0\%$). Across the four long-document and multi-hop collections, however, \harness{} leads by $+10$ to $+18$~pp (\texttt{FinanceBench-150}: $48.7\%$ vs.\ $30.7\%$; \texttt{DocFinQA-100}: $36.0\%$ vs.\ $22.0\%$; \texttt{QASPER}: $46.0\%$ vs.\ $36.0\%$; \texttt{FRAMES}: $44.0\%$ vs.\ $33.0\%$), giving $+10.55$~pp pooled Acc and $+10.36$~pp $\gacc$ ($q{=}9.4{\times}10^{-5}$). Because Passive RAG already achieves higher pooled $E$ ($78.0\%$ vs.\ $74.0\%$) and \texttt{Passive Think-Off} already reaches $F{=}100\%$, \harness{}'s gain over \texttt{Passive Think-Off} reflects iterative multi-span synthesis combined with thinking-on reasoning (noting thinking mode differs between those arms), whereas termination drives the gain over \texttt{Passive 16K} ($+20.7$~pp, which lacks forced finish though nearly tying on \texttt{DocFinQA}: $34\%$ vs.\ $36\%$) and \texttt{Generic ReAct} ($+7.64$~pp Acc, $q{=}0.0014$; non-significant $+4.55$~pp $\gacc, q{=}0.074$, cutting prompt tokens $32.9\text{k}\to 23.0\text{k}$). \texttt{Mistral-Small-24B} preserves every pooled contrast within $1.3$~pp.
+\paragraph{Deterministic Verification, Neural-IR Equivalence \& \texttt{ReAct+FF} Lead.}
+Table~\ref{tab:retrieval} establishes three results on \texttt{Qwen3.5-4B} ($N{=}550$). First, \textbf{zero-LLM-judge deterministic rescoring (\texttt{Det-326})} reproduces all large contrasts ($\ge 7$~pp): Always-On BM25 ($50.9\%$, Exact $49.1\%$, $5\%$ $52.2\%$) beats Generic ReAct ($41.4\%$, $+9.5$~pp) and Passive Think-Off ($38.7\%$, $+12.3$~pp), while small gaps ($\lesssim 3$~pp) are unstable under deterministic rescoring (BM25 vs.\ BM25+rerank grows $+2.4\to +3.3$~pp and Strict vs.\ Always-On grows $+1.8\to +2.2$~pp, whereas BM25 vs.\ \texttt{BGE-M3} reverses $50.0\%/49.8\%$ to $50.9\%/51.2\%$, \texttt{ReAct+FF} vs.\ Passive 16K+FF narrows $+3.15\to +1.1$~pp, and \texttt{Active Think-Off} edges \texttt{ReAct+FF} $54.0\%$ vs.\ $53.8\%$). Inside identical loops, CPU-indexed \texttt{FastBM25} meets strict $\pm 5.0$~pp TOST equivalence with \texttt{Qwen3-Emb+Rerank} ($90\%$ CI $[-1.6, +4.2]$~pp) and \texttt{BGE-M3} Hybrid+Rerank ($[-2.7,\allowbreak +3.1]$~pp), saving $5.5\text{--}24.2$~min of H100 indexing. Second, 3-seed active ablations (bottom block) isolate the driver of loop recovery on \texttt{Qwen3.5-4B}: adding \textbf{\texttt{Forced Finish} alone to Generic ReAct} achieves the highest overall score across active arms---\textbf{$53.5\%$ Acc / $44.8\%$ $\gacc$ / $53.8\%$ \texttt{Det-326}}---beating Generic ReAct ($+11.33$~pp Acc, $+8.36$~pp $\gacc$, $p{\le}5{\times}10^{-5}$) and Always-On \harness{} ($+3.70$~pp Acc $p{=}0.0053$, $+4.18$~pp $\gacc$ $p{=}0.0012$, where unnecessary compaction fired on $48.5\%$ of episodes), and sitting within $-2.48$~pp ($p{=}0.20$) of the $T{=}0.6$ Gold-Single-Turn reference ($56.0\%$).
 
-Inside identical \harness{} loops on \texttt{Qwen3.5-4B}, pure-CPU \texttt{FastBM25} ($50.0\%$ Acc, $42.2\%$ $\gacc$) meets strict $\pm 5.0$~pp TOST accuracy equivalence ($\alpha{=}0.05$) with both \textbf{Active \texttt{Qwen3-\allowbreak Embedding-\allowbreak 4B} + Rerank} ($48.7\%$; $90\%$ CI $[-1.6, +4.2]$~pp, $q{=}0.68$) and \textbf{Active \texttt{BGE-M3} Hybrid + Rerank} ($49.8\%$; $[-2.7, +3.1]$~pp, $q{=}1.00$), avoiding $5.5\text{--}24.2$~min of H100 offline indexing. On $\gacc$, BM25 meets strict TOST with \texttt{BGE-M3} Hybrid ($[-1.3, +4.6]$~pp) and sits just outside $+5.0$ vs.\ \texttt{Qwen3-Emb-4B} ($[-0.7, +5.1]$~pp) and \texttt{BM25+Rerank} ($+2.4$~pp Acc, $[-0.4, +5.1]$~pp). Per domain, \texttt{bge-reranker-v2-m3} lifts Wikipedia \texttt{FRAMES} ($+8.0$~pp) yet hurts tabular SEC filings (\texttt{FinanceBench-150}: $-9.4$~pp).
-
-\paragraph{Second Reader (\texttt{Gemma-4-E4B}): When to Plug In Neural Retrieval.}
-Because \harness{}'s retrieval slot is pluggable, Table~\ref{tab:reader2} tests a second reader (\texttt{Gemma-4-E4B-it}) across \texttt{FinanceBench-150} and \texttt{FRAMES-100} ($N{=}250$). Unlike \texttt{Qwen3.5-4B}, \texttt{Gemma-4} gains $+7.2$~pp pooled Acc ($40.0\%$ vs.\ $32.8\%$; uncorrected McNemar $p{=}0.036$, Bonferroni $p{\approx}0.11$) when swapping BM25 for \texttt{Qwen3-Emb-4B + Rerank}. A formal paired reader$\times$retriever interaction test on the shared $N{=}250$ queries (\texttt{Gemma-4} $+7.2$~pp minus \texttt{Qwen3.5} $-1.2$~pp) yields \textbf{$+8.40$~pp} ($95\%$ bootstrap CI $[+0.40, +16.40]$, sign-flip permutation $p{=}0.056$; the CI and $p$-value differ slightly because they come from bootstrap vs.\ permutation procedures). Notably, neither raw $E$ ($+2.0$~pp FB; $-6.0$~pp FRAMES) nor BM25 reranking alone ($+1.6$~pp, $p{=}0.68$) explains the lift, indicating \texttt{Gemma-4} benefits specifically when dense candidate generation is paired with reranking.
+\paragraph{Second Reader (\texttt{Gemma-4-E4B}): Plug-In Neural Retrieval.}
+Swapping \harness{}'s BM25 slot to \texttt{Qwen3-Emb-4B + Rerank} on \texttt{Gemma-4-E4B-it} across \texttt{FinanceBench-150} and \texttt{FRAMES-100} ($N{=}250$, Table~\ref{tab:reader2}) lifts pooled Acc by $+7.2$~pp ($40.0\%$ vs.\ $32.8\%$; uncorrected McNemar $p{=}0.036$, Bonferroni $p{\approx}0.11$). A paired reader$\times$retriever interaction test against \texttt{Qwen3.5-4B} on the shared $N{=}250$ queries yields $+8.40$~pp ($95\%$ bootstrap CI $[+0.40,\allowbreak +16.40]$, sign-flip permutation $p{=}0.056$; CI and $p$-value differ slightly due to bootstrap vs.\ permutation procedures). We treat this interaction as \textbf{directionally consistent but not statistically significant} after multiple-testing adjustment.
 
 \begin{table}[t]
 \centering
-\caption{\textbf{Pluggable Retriever Validation on a 2nd Reader (\texttt{Gemma-4-E4B-it}, $N{=}250$).} Swapping \harness{}'s BM25 slot to \texttt{Qwen3-Emb-4B + Rerank} lifts \texttt{Gemma-4} by $+7.2$~pp Acc (uncorrected $p{=}0.036$; formal reader$\times$retriever interaction vs.\ \texttt{Qwen3.5}: $+8.4$~pp, $p{=}0.056$).}
+\caption{\textbf{Pluggable Retriever Check on \texttt{Gemma-4-E4B-it} ($N{=}250$).} Swapping BM25 to \texttt{Qwen3-Emb+Rerank} yields a directionally consistent $+7.2$~pp lift (uncorrected $p{=}0.036$, Bonferroni $p{\approx}0.11$; interaction vs.\ \texttt{Qwen3.5}: $+8.4$~pp, $p{=}0.056$, not significant).}
 \label{tab:reader2}
 \scriptsize
 \setlength{\tabcolsep}{2.2pt}
@@ -458,7 +437,7 @@ Because \harness{}'s retrieval slot is pluggable, Table~\ref{tab:reader2} tests 
 Generic ReAct & 32.7/20.0 & 55.3 & 25.0/21.0 & 64.0 & 29.6 & 20.4 & $-3.2$ (.37) \\
 \harness{} (CPU BM25) & 37.3/24.7 & 56.7 & 26.0/26.0 & 100.0 & 32.8 & 25.2 & --- \\
 \harness{} (BM25 + Rerank) & 35.3/21.3 & 53.3 & \textbf{33.0}/30.0 & 95.0 & 34.4 & 24.8 & $+1.6$ (.68) \\
-\textbf{\harness{} (Qwen3 + Rerank)} & \textbf{44.7}/\textbf{27.3} & \textbf{58.7} & \textbf{33.0}/\textbf{31.0} & 94.0 & \textbf{40.0} & \textbf{28.8} & \textbf{$+7.2$ (.036)} \\
+\harness{} (Qwen3 + Rerank) & \textbf{44.7}/\textbf{27.3} & \textbf{58.7} & \textbf{33.0}/\textbf{31.0} & 94.0 & \textbf{40.0} & \textbf{28.8} & $+7.2$ (.036) \\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -468,7 +447,7 @@ Generic ReAct & 32.7/20.0 & 55.3 & 25.0/21.0 & 64.0 & 29.6 & 20.4 & $-3.2$ (.37)
 
 \begin{table*}[t]
 \centering
-\caption{\textbf{Primitive Ablations \& Four-Factor Spillover Matrix.} Top: symmetric 3-seed item-clustered permutation tests ($T{=}0.6$) isolate \texttt{ReceiptLedger}'s gain under full span eviction ($p{=}0.001$), while \texttt{run\_python} shows no detectable gain on \texttt{Qwen3.5-4B} ($N{=}250$). Bottom: spillover deltas across Eq.~\eqref{eq:decomp}'s conditional factors.}
+\caption{\textbf{Primitive Ablations \& Four-Factor Spillover Matrix (\texttt{Qwen3.5-4B}).} Top: symmetric 3-seed item-clustered tests ($T{=}0.6$) isolate \texttt{ReceiptLedger}'s $+9.67$~pp $\gacc$ gain strictly under 100\% unstubbed eviction ($p{=}0.001$), while \texttt{run\_python} shows no detectable gain on CoT-trained \texttt{Qwen3.5-4B} ($N{=}250$). Bottom: spillover deltas across Eq.~\eqref{eq:decomp}'s conditional factors.}
 \label{tab:primitives}
 \scriptsize
 \setlength{\tabcolsep}{2.5pt}
@@ -477,10 +456,10 @@ Generic ReAct & 32.7/20.0 & 55.3 & 25.0/21.0 & 64.0 & 29.6 & 20.4 & $-3.2$ (.37)
 \toprule
 \textbf{Primitive / Contrast} & \textbf{Regime ($N$, Seeds)} & \textbf{On (\%)} & \textbf{Off (\%)} & \textbf{$\Delta$ (pp)} & \textbf{95\% CI} & \textbf{Test ($p$)} & \textbf{Design Implication} \\
 \midrule
-\texttt{ReceiptLedger} ($\gacc$) & \texttt{FinanceBench-150} ($N{=}150, k{=}3$) & $33.1{\pm}2.8$ & $33.6{\pm}3.9$ & $-0.44$ & $[-5.1, +4.2]$ & $p{=}0.932$ & Neutral (non-evicting, $49\%$ comp.) \\
+\texttt{ReceiptLedger} ($\gacc$) & \texttt{FinanceBench-150} ($N{=}150, k{=}3$) & $33.1{\pm}2.8$ & $33.6{\pm}3.9$ & $-0.44$ & $[-5.1, +4.2]$ & $p{=}0.932$ & Neutral (retains gold spans; $49\%$ comp.) \\
 \texttt{ReceiptLedger} ($\gacc$) & \texttt{FRAMES} 0\% Comp. ($N{=}100, k{=}3$) & $47.3{\pm}3.1$ & $46.0{\pm}4.4$ & $+1.33$ & $[-3.7, +6.7]$ & $p{=}0.719$ & Neutral (no compaction) \\
-\texttt{ReceiptLedger} ($\gacc$) & \texttt{FRAMES} 70\% Comp. ($N{=}100, k{=}3$) & $45.7{\pm}3.2$ & $44.0{\pm}2.0$ & $+1.67$ & $[-3.3, +6.3]$ & $p{=}0.599$ & Neutral (recent turns retain spans) \\
-\textbf{\texttt{ReceiptLedger} ($\gacc$)} & \textbf{\texttt{FRAMES} 100\% Evict ($N{=}100, k{=}3$)} & \textbf{35.7$\pm$1.5} & \textbf{26.0$\pm$4.4} & \textbf{$+9.67$} & \textbf{$[+4.3, +15.3]$} & \textbf{$p{=}0.0010$} & \textbf{Enable when compaction evicts spans} \\
+\texttt{ReceiptLedger} ($\gacc$) & \texttt{FRAMES} 70\% Comp. ($N{=}100, k{=}3$) & $45.7{\pm}3.2$ & $44.0{\pm}2.0$ & $+1.67$ & $[-3.3, +6.3]$ & $p{=}0.599$ & Neutral (recent turns retain gold spans) \\
+\textbf{\texttt{ReceiptLedger} ($\gacc$)} & \textbf{\texttt{FRAMES} 100\% Evict ($N{=}100, k{=}3$)} & \textbf{35.7$\pm$1.5} & \textbf{26.0$\pm$4.4} & \textbf{$+9.67$} & \textbf{$[+4.3, +15.3]$} & \textbf{$p{=}0.0010$} & \textbf{Rescues unstubbed eviction (vs.\ Stub FIFO, §\ref{sec:regime})} \\
 \midrule
 \texttt{run\_python} (Acc) & \texttt{FinanceBench-150} ($N{=}150$) & 48.7 & 46.0 & $+2.67$ & $[-4.7, +10.0]$ & $p{=}0.608$ & Numeric $N{=}126$: $44.4\%$ vs.\ $44.4\%$ \\
 \texttt{run\_python} (Acc) & \texttt{DocFinQA-100} ($N{=}100$) & 36.0 & 38.0 & $-2.00$ & $[-10.0, +6.0]$ & $p{=}0.804$ & No detectable effect \\
@@ -495,15 +474,15 @@ Step~A (\texttt{Qwen3-4B})$^\dagger$ & \texttt{FRAMES} ($8192$+Force vs.\ $3072$
 \bottomrule
 \end{tabular}}
 \vspace{1pt}
-\parbox{\textwidth}{\footnotesize $^\dagger$Exact ratios for \texttt{Qwen3-4B} \texttt{FRAMES}: $A{\mid}EF = 15/36$ vs.\ $5/12$ (both $41.67\%$) and $G{\mid}EFA = 15/15$ vs.\ $5/5$ ($100\%$), yielding exact $0.0$~pp deltas.}
+\parbox{\textwidth}{\footnotesize $^\dagger$Exact ratios for \texttt{Qwen3-4B} \texttt{FRAMES}: $A{\mid}EF = 15/36$ vs.\ $5/12$ ($41.67\%$) and $G{\mid}EFA = 15/15$ vs.\ $5/5$ ($100\%$).}
 \end{table*}
 
 \paragraph{\texttt{ReceiptLedger} \& \texttt{run\_python} Ablations.}
-Table~\ref{tab:primitives} isolates when \harness{}'s provenance and execution primitives matter. \texttt{ReceiptLedger} is flat across all three non-evicting regimes (\texttt{FinanceBench-150}: $-0.44$~pp, $p{=}0.93$; \texttt{FRAMES} 0\% compaction: $+1.33$~pp, $p{=}0.72$; \texttt{FRAMES} 70\% 4-turn compaction: $+1.67$~pp, $p{=}0.60$). Under aggressive 100\% span-evicting compaction on \texttt{FRAMES} (where full eviction without a ledger drops $\gacc$ from $46.0\%\to 26.0\%$), \texttt{ReceiptLedger} recovers roughly half the loss, lifting $\gacc$ by \textbf{$+9.67$~pp} ($35.7{\pm}1.5\%$ vs.\ $26.0{\pm}4.4\%$, item-clustered $t{=}3.43, p{=}0.0010$) via gains in both $P(A\mid E,F)$ ($+10.5$~pp) and $P(G\mid E,F,A)$ ($+9.3$~pp), both on seed \texttt{s101} only. For \texttt{run\_python} on thinking-enabled \texttt{Qwen3.5-4B} ($N{=}250$ finance queries), we find no detectable accuracy gain ($+0.80$~pp pooled, $p{=}0.89$; numeric $N{=}226$: $-0.88$~pp; 95\% CI $[-4.8, +6.4]$~pp cannot rule out a modest effect and non-thinking models remain untested), while tool invocations slightly reduce retrieval hit rate $E$ ($-1.0$ to $-1.3$~pp).
+Table~\ref{tab:primitives} isolates \harness{}'s provenance and execution primitives on \texttt{Qwen3.5-4B}. \texttt{ReceiptLedger} is flat across all three regimes that retain gold spans ($-0.44$ to $+1.67$~pp, $p{\ge}0.60$). Under aggressive 100\% unstubbed span eviction on \texttt{FRAMES} (dropping $\gacc$ from $46.0\%\to 26.0\%$), \texttt{ReceiptLedger} recovers $+9.67$~pp ($35.7{\pm}1.5\%$ vs.\ $26.0{\pm}4.4\%$, $p{=}0.0010$)---motivating our fair stub-preserving FIFO comparison on held-out \texttt{FanOutQA} (§\ref{sec:regime}), where preserving lightweight \texttt{\{id, title\}} stubs avoids citation loss without ledger overhead. For \texttt{run\_python} on CoT-trained \texttt{Qwen3.5-4B} ($N{=}250$), we observe no detectable gain ($+0.80$~pp pooled, $p{=}0.89$; numeric $N{=}226$: $-0.88$~pp), while extra calls slightly trim $E$ ($-1.0\text{--}1.3$~pp).
 
 \begin{table*}[t]
 \centering
-\caption{\textbf{4-Domain $2{\times}2$ Step~A Disentanglement: Fixed-Weight Elastic Recurrence (\texttt{Dory-2.0} $K{\in}\{1,2,4\}$) \& \texttt{Dory-1.0} vs.\ Non-Looped \texttt{Qwen3-4B}.} Cells separate Step~A's two controls---$8192$ Context ($C$) and Forced Finish ($F$)---showing Accuracy ($U$: $3072$/NoForce, $C$: $8192$/NoForce, $F$: $3072$/Force, $B$: full Step~A = $8192$+Force), paired Acc DiD ($B{-}C{-}F{+}U$), and Termination $F$ DiD with BH-FDR Family~F2 $q$.}
+\caption{\textbf{4-Domain $2{\times}2$ Step~A Disentanglement: Fixed-Weight \texttt{Dory-2.0} ($K{\in}\{1,2,4\}$) \& \texttt{Dory-1.0} vs.\ Non-Looped \texttt{Qwen3-4B}.} Cells separate $8192$ Context ($C$) and Forced Finish ($F$) inside the Always-On \harness{} prompt---Accuracy ($U$: $3072$/NoForce, $C$: $8192$/NoForce, $F$: $3072$/Force, $B$: $8192$+Force), paired Acc DiD ($B{-}C{-}F{+}U$), and Termination $F$ DiD (BH-FDR Family~F2 $q$).}
 \label{tab:stepa_did}
 \scriptsize
 \setlength{\tabcolsep}{2.2pt}
@@ -530,7 +509,7 @@ Table~\ref{tab:primitives} isolates when \harness{}'s provenance and execution p
  & FRAMES (100) & 12.0 & 20.0 & 26.0 & \textbf{45.0} & $+11.0$ $[-1.0, +23.0]$ & .117 (.203) & $15\to 69$ & \textbf{$+27.0$ (.0027)} \\
  & FinanceBench (150) & 9.3 & 13.3 & 26.0 & \textbf{48.7} & \textbf{$+18.7$ $[+9.3, +28.7]$} & \textbf{.0005 (.0025)} & $11\to 70$ & \textbf{$+26.0$ (.0010)} \\
 \midrule
-\multirow{4}{*}{\shortstack[l]{\texttt{Dory-1.0-4B} ($K{=}2$)\\(Prior looped checkpoint)}}
+\multirow{4}{*}{\shortstack[l]{\texttt{Dory-1.0-4B} ($K{=}2$)\\(Prior looped ckpt)}}
  & ContractNLI (100) & 6.0 & 26.0 & 27.0 & \textbf{62.0} & $+15.0$ $[+2.0, +28.0]$ & .038 (.089) & $8\to 74$ & \textbf{$+23.0$ (.0068)} \\
  & QASPER (100) & 14.0 & 28.0 & 30.0 & \textbf{40.0} & $-4.0$ $[-15.0, +6.0]$ & .579 (.662) & $19\to 89$ & \textbf{$+26.0$ (.0032)} \\
  & FRAMES (100) & 32.0 & 29.0 & 38.0 & \textbf{51.0} & $+16.0$ $[+1.0, +31.0]$ & .048 (.100) & $43\to 77$ & $+19.0$ (.079) \\
@@ -544,124 +523,111 @@ Table~\ref{tab:primitives} isolates when \harness{}'s provenance and execution p
 \bottomrule
 \end{tabular}}
 \vspace{1pt}
-\parbox{\textwidth}{\footnotesize \textbf{Post-Hoc Higher-Order Contrasts ($N{=}450$ pooled, uncorrected $10{,}000$-draw permutation):} Pooled \texttt{Dory-2.0} Acc DiD across $K{=}1,2,4$ is $7.3, 7.8, 14.9$~pp ($F$ DiD: $14.4, 18.4, 24.0$~pp); endpoint contrast $K{=}4{-}K{=}1$: Acc $+7.56$~pp $[+0.66, +14.44]$ ($p{=}0.0404$), $F$ $+9.56$~pp $[+1.56, +17.56]$ ($p{=}0.0252$); on \texttt{FinanceBench-150}: Acc $+12.0$~pp ($p{=}0.075$), $F$ $+16.0$~pp ($p{=}0.0447$). 3rd-order \texttt{Dory-2.0 K=4} vs.\ \texttt{Qwen3-4B} DiD difference: Acc $+16.67$~pp $[+8.89, +24.67]$ ($p{=}0.0002$), $F$ $+22.89$~pp $[+14.00, +31.78]$ ($p{=}0.0001$; \texttt{Dory-2.0 K=1} already exceeds \texttt{Qwen3-4B} by $+9.1$~pp Acc DiD). \textbf{Controls \& 3-Seed Main-Effect Check:} Matched \texttt{Qwen3.5-4B} on \texttt{QASPER} shows no Acc lift ($47.0\%\to 46.0\%, p{=}1.0$; $F$: $86\%\to 98\%$). 3-seed ($T{=}0.6$) Step~A main-effect ($B{-}U$) confirmation on \texttt{Dory-2.0 K=4}: \texttt{QASPER} Acc $+41.7$~pp ($53.0{\pm}3.6\%$ vs.\ $11.3{\pm}0.6\%, p{=}0.0001$), $F$ $+81.0$~pp; \texttt{FRAMES} Acc $+34.0$~pp ($43.0{\pm}2.7\%$ vs.\ $9.0{\pm}3.0\%, p{=}0.0001$), $F$ $+55.3$~pp.}
+\parbox{\textwidth}{\footnotesize \textbf{Post-Hoc Higher-Order Contrasts ($N{=}450$ pooled, uncorrected $10{,}000$-draw permutation):} 3rd-order \texttt{Dory-2.0 K=4} vs.\ \texttt{Qwen3-4B} DiD difference: Acc $+16.67$~pp $[+8.89, +24.67]$ ($p{=}0.0002$; \texttt{K=1} already accounts for $+9.1$~pp Acc via its loop-trained checkpoint before raising $K$) and $F$ $+22.89$~pp ($p{=}0.0001$; \texttt{K=1} accounts for $+13.3$~pp $F$). \emph{Exploratory} single-seed $K{=}4{-}K{=}1$ endpoint contrast: Acc $+7.56$~pp ($p{=}0.0404$), $F$ $+9.56$~pp ($p{=}0.0252$). 3-seed ($T{=}0.6$) Step~A main-effect ($B{-}U$) confirmation on \texttt{Dory-2.0 K=4}: \texttt{QASPER} $+41.7$~pp ($p{=}0.0001$), \texttt{FRAMES} $+34.0$~pp ($p{=}0.0001$). Note: \texttt{Qwen3-4B} \texttt{ContractNLI} $U$ ($31.0\%$, Always-On prompt, $M{=}3072$) differs from Generic ReAct ($24.0\%$, ReAct prompt, $M{=}8192$).}
 \end{table*}
 
-\paragraph{Architectural Sensitivity of Step~A: Fixed-Weight Elastic Recurrence vs.\ Non-Looped Thinking.}
-Table~\ref{tab:stepa_did} disentangles Step~A's two controls ($8192$ Context vs.\ Forced Finish) across fixed-weight \texttt{Dory-2.0-4B} ($K{\in}\{1,2,4\}$), prior \texttt{Dory-1.0-4B}, and non-looped \texttt{Qwen3-4B}.
-(1)~Sweeping $K:1{\to}2{\to}4$ lifts retrieval hit rate $E$ (\texttt{ContractNLI}: $75\%\to 80\%\to 85\%$; \texttt{FRAMES}: $76\%\to 86\%\to 94\%$; \texttt{FinanceBench}: $65\%\to 74\%\to 79\%$) and raises single-turn ceilings from $K{=}1{\to}2$ (dipping slightly at $K{=}4$ on \texttt{QASPER}/\texttt{FRAMES}), yet baseline termination is already collapsed at $K{=}1$ and remains low through $K{=}4$ ($F{=}6.7\%\to 8.0\%\to 11.3\%$ on \texttt{FinanceBench-150}).
-(2)~Pooled \texttt{Dory-2.0} Acc DiD across $K{=}1,2,4$ is $7.3, 7.8, 14.9$~pp ($F$ DiD: $14.4, 18.4, 24.0$~pp); an uncorrected post-hoc $K{=}4{-}K{=}1$ endpoint contrast gives $+7.56$~pp Acc ($p{=}0.0404$) and $+9.56$~pp $F$ ($p{=}0.0252$), rising monotonically on \texttt{FinanceBench-150} ($+6.7\to +10.7\to +18.7$~pp, $q{=}0.0025$), stepping up at $K{\ge}2$ on \texttt{ContractNLI} ($+12\to +22\to +22$~pp, $q{=}0.0033$), and varying non-monotonically on \texttt{QASPER}/\texttt{FRAMES}. \texttt{Dory-1.0} replicates this on \texttt{FinanceBench-150} ($+20.7$~pp Acc DiD, $q{=}0.001$) while separating termination synergy ($+26.0$~pp $F$ DiD, $q{=}0.0032$) from additive accuracy ($-4.0$~pp) on \texttt{QASPER}.
-(3)~Non-looped \texttt{Qwen3-4B} shows primarily one-stage failure: all four Acc and $F$ DiDs are non-significant ($p{\ge}0.145$), with Forced Finish alone capturing most gains on \texttt{ContractNLI} ($31\%\to 80\%$), \texttt{QASPER} ($2\%\to 34\%$), and \texttt{FinanceBench} ($8.7\%\to 27.3\%$), and $7$ of $16$~pp on \texttt{FRAMES}. The pooled 3rd-order interaction (\texttt{Dory-2.0 K=4} DiD minus \texttt{Qwen3-4B} DiD, $N{=}450$) is \textbf{$+16.67$~pp Acc ($p{=}0.0002$)} and \textbf{$+22.89$~pp $F$ ($p{=}0.0001$)}, with \texttt{Dory-2.0 K=1} already accounting for $+9.1$~pp ($41/450$) via its loop-trained weights before increasing $K$ to $4$.
+\paragraph{Architectural Sensitivity of Step~A: Looped vs.\ Non-Looped Checkpoints.}
+Table~\ref{tab:stepa_did} separates Step~A's two controls ($8192$ Context vs.\ Forced Finish). Non-looped \texttt{Qwen3-4B} exhibits primarily one-stage failure: all four Acc and $F$ DiDs are non-significant ($p{\ge}0.145$), with Forced Finish alone capturing most gains on \texttt{ContractNLI}, \texttt{QASPER}, and \texttt{FinanceBench}, and $7$ of $16$~pp on \texttt{FRAMES}. Conversely, looped \texttt{Dory-2.0} achieves FDR-significant Acc and $F$ DiDs on both \texttt{ContractNLI} and \texttt{FinanceBench} at $K{\ge}2$, while \texttt{Dory-1.0} achieves FDR-significant Acc DiD on \texttt{FinanceBench} ($q{=}0.001$) and $F$ DiD on \texttt{ContractNLI} ($q{=}0.0068$; Acc $q{=}0.089$, n.s.; $5$ of $16$ looped Acc DiDs survive FDR, none at $K{=}1$ or on \texttt{QASPER}/\texttt{FRAMES}). The pooled 3rd-order \texttt{Dory-2.0 K=4} vs.\ \texttt{Qwen3-4B} DiD difference is \textbf{$+16.67$~pp Acc ($p{=}0.0002$)} and \textbf{$+22.89$~pp $F$ ($p{=}0.0001$)}, with \texttt{K=1} already accounting for over half ($+9.1$~pp Acc, $+13.3$~pp $F$) via its loop-trained checkpoint rather than recurrence depth alone. Crucially, our preregistered hypothesis predicted baseline $E{=}1,F{=}0$ truncation would \emph{fall} from $K{=}1$ to $K{=}4$; instead, pooled unmodified $E{=}1,F{=}0$ \emph{rises} from $64.7\%$ ($K{=}1$) to $71.8\%$ ($K{=}2$) and $72.4\%$ ($K{=}4$; \texttt{FinanceBench} $60.7\%{\to}68.0\%$) because raising $K$ lifts retrieval $E$ ($70.4\%{\to}84.9\%$; \texttt{FinanceBench} $65\%{\to}74\%{\to}79\%$ in $U$, $68\%{\to}77\%{\to}81\%$ Always-On) faster than unmodified termination. Meanwhile, the single-seed $K{=}4{-}K{=}1$ DiD slope ($+7.56$~pp Acc, $p{=}0.040$) is strictly \textbf{exploratory} near the $T{=}0.0$ vLLM drift floor (§\ref{sec:rigor}).
 
-\section{Regime-Configured \harness{} \& Case Studies}
+\section{Zero-Exception Regime Rule \& Held-Out Confirmatory Test}
 \label{sec:regime}
 
-Applying the practitioner rules from Table~\ref{tab:harness_compare} across four configurations from two base-weight sets (\texttt{Dory-2.0} $K{=}1,2,4$ and \texttt{Qwen3-4B})---with two implementation exceptions noted explicitly: keeping Step~A ON while disabling compaction and \texttt{ReceiptLedger} on short Legal/Science documents (\texttt{ContractNLI} with \texttt{run\_python} OFF; \texttt{QASPER} with \texttt{run\_python} exposed but unused, $0.0$ calls), disabling compaction and \texttt{run\_python} on \texttt{FRAMES} while retaining \texttt{ReceiptLedger}, and keeping Always-On \harness{} (including \texttt{run\_python}) on \texttt{FinanceBench-150}---tests whether modular configuration beats both extremes (Table~\ref{tab:diag_cfg}).
+\paragraph{Zero-Exception Strict Regime on Core Collections ($N{=}450$, Table~\ref{tab:diag_cfg}).}
+Applying Table~\ref{tab:harness_compare}'s single gold-free rule retrospectively with \textbf{zero implementation exceptions} across the four core collections evaluated on all four reader configurations (\texttt{ContractNLI}, \texttt{QASPER}, \texttt{FRAMES}: Step~A ON, Compaction/\allowbreak\texttt{ReceiptLedger} OFF, \texttt{run\_python} OFF; \texttt{FinanceBench}: Step~A ON, Compaction/\allowbreak\texttt{ReceiptLedger} OFF, \texttt{run\_python} ON; \texttt{DocFinQA} is excluded because \texttt{Dory-2.0} was not run on \texttt{DocFinQA} under our compute budget, Table~\ref{tab:looptax}) improves over Always-On \harness{} across all four configurations (two checkpoints: \texttt{Dory-2.0} $K{=}1,2,4$ and \texttt{Qwen3-4B}). Pooled across the four configurations ($N{=}450$, $T{=}0.0$, 0\% compaction), Strict-Regime \harness{} lifts \textbf{Accuracy by $+3.11$~pp} ($95\%$ CI $[+0.89, +5.33]$, $p{=}0.0068$) and \textbf{$\gacc$ by $+9.78$~pp} ($[+7.28, +12.28]$, $p{\le}5{\times}10^{-5}$), ranging from $+4.0$~pp (\texttt{Dory-2.0 K=1}) to $+10.9$~pp (\texttt{Dory-2.0 K=4}, $p{=}1.4{\times}10^{-5}$) and \textbf{$+16.4$~pp} (\texttt{Qwen3-4B}, $p{<}10^{-10}$), with every gain preserved under both \texttt{Both-Pass} and \texttt{Either-Pass} dual-judge bounds. On 3-seed \texttt{Qwen3.5-4B} ($N{=}550$, Table~\ref{tab:retrieval}), Strict Regime trends above Always-On ($+1.8$~pp Acc $p{=}0.153$; $+2.1$~pp $\gacc$ n.s., $p{=}0.081$), whereas \texttt{ReAct+FF} significantly beats Always-On ($+3.7$~pp Acc, $p{=}0.005$; $+4.2$~pp $\gacc$, $p{=}0.001$).
 
 \begin{table*}[t]
 \centering
-\caption{\textbf{Regime-Configured vs.\ Always-On \harness{} and Generic ReAct ($N{=}450$ 4-Domain / $N{=}300$ Non-Finance).} Regime configuration lifts $\gacc$ by $+4.9\text{--}10.0$~pp across four domains ($+7.3\text{--}15.0$~pp across the 3 non-finance collections where configs differ) with comparable Acc, while beating ReAct by $+20.2\text{--}37.6$~pp Acc.}
+\caption{\textbf{Zero-Exception Strict-Regime vs.\ Always-On \harness{} and Generic ReAct ($N{=}450$, 4 Core Collections excluding \texttt{DocFinQA}, $T{=}0.0$).} Every cell obeys Table~\ref{tab:harness_compare}'s gold-free rule with zero exceptions ($0\%$ compaction). Pooled across all four reader configurations (two checkpoints), Strict Regime lifts Acc by $+3.11$~pp ($p{=}0.0068$) and $\gacc$ by $+9.78$~pp ($p{\le}5{\times}10^{-5}$), preserved under Dual-Judge Both/Either bounds.}
 \label{tab:diag_cfg}
 \scriptsize
-\setlength{\tabcolsep}{4.5pt}
+\setlength{\tabcolsep}{3.4pt}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lccccccc@{}}
 \toprule
-\textbf{Model Config.} & \textbf{Slice ($N$)} & \textbf{ReAct (Acc/$\gacc$)} & \textbf{Always-On (Acc/$\gacc$)} & \textbf{Regime-Cfg (Acc/$\gacc$)} & \textbf{$\Delta$Acc vs.\ ReAct} & \textbf{$\Delta\gacc$ vs.\ Always-On} & \textbf{McNemar ($p_{\text{Alw}}$)} \\
+\textbf{Reader Config.\ ($N{=}450$)} & \textbf{ReAct (Acc/$\gacc$)} & \textbf{Always-On (Acc/$\gacc$)} & \textbf{Strict Regime (Acc/$\gacc$)} & \textbf{Both / Either Acc} & \textbf{$\Delta$Acc vs.\ Alw ($p$)} & \textbf{$\Delta\gacc$ vs.\ Alw ($p$)} & \textbf{$F$ / $E$ (Strict)} \\
 \midrule
-\multirow{2}{*}{\texttt{Dory-2.0 K=1}} & \textbf{4-Dom (450)} & 6.9 / 5.6 & 33.6 / 22.9 & \textbf{36.0 / 27.8} & $+29.1$ & \textbf{$+4.9$} & .0103 \\
- & 3-Dom (300) & 7.3 / 6.0 & 35.0 / 22.3 & \textbf{38.7 / 29.7} & $+31.3$ & \textbf{$+7.3$} & .0103 \\
+\texttt{Dory-2.0 K=1} & 6.9 / 5.6 & 33.6 / 22.9 & \textbf{38.4 / 26.9} & 36.4 / 40.0 & \textbf{$+4.9$ (.041)} & $+4.0$ (.114) & 64.0 / 78.2 \\
+\texttt{Dory-2.0 K=2} & 11.8 / 10.7 & 45.6 / 28.4 & \textbf{49.8 / 36.2} & 46.7 / 53.1 & $+4.2$ (.059) & \textbf{$+7.8$ (.0012)} & 79.1 / 85.3 \\
+\texttt{Dory-2.0 K=4} & 16.0 / 14.9 & 51.3 / 33.1 & \textbf{54.0 / 44.0} & 51.3 / 58.4 & $+2.7$ (.256) & \textbf{$+10.9$ ($1.4{\times}10^{-5}$)} & 85.1 / 87.3 \\
+\texttt{Qwen3-4B} & 20.0 / 8.0 & 40.9 / 14.9 & \textbf{41.6 / 31.3} & 40.0 / 44.4 & $+0.7$ (.834) & \textbf{$+16.4$ ($<10^{-10}$)} & 92.7 / 57.1 \\
 \midrule
-\multirow{2}{*}{\texttt{Dory-2.0 K=2}} & \textbf{4-Dom (450)} & 11.8 / 10.7 & 45.6 / 28.4 & \textbf{47.6 / 35.8} & $+35.8$ & \textbf{$+7.3$} & .0003 \\
- & 3-Dom (300) & 13.3 / 12.3 & 47.0 / 24.3 & \textbf{50.0 / 35.3} & $+36.7$ & \textbf{$+11.0$} & .0003 \\
-\midrule
-\multirow{2}{*}{\texttt{Dory-2.0 K=4}} & \textbf{4-Dom (450)} & 16.0 / 14.9 & 51.3 / 33.1 & \textbf{53.6 / 42.7} & $+37.6$ & \textbf{$+9.6$} & $1.3{\times}10^{-6}$ \\
- & 3-Dom (300) & 17.0 / 16.3 & 52.7 / 29.3 & \textbf{56.0 / 43.7} & $+39.0$ & \textbf{$+14.3$} & $1.3{\times}10^{-6}$ \\
-\midrule
-\multirow{2}{*}{\texttt{Qwen3-4B}} & \textbf{4-Dom (450)} & 20.0 / 8.0 & 40.9 / 14.9 & 40.2 / \textbf{24.9} & $+20.2$ & \textbf{$+10.0$} & $1.0{\times}10^{-6}$ \\
- & 3-Dom (300) & 17.7 / 6.3 & 47.0 / 14.7 & 46.0 / \textbf{29.7} & $+28.3$ & \textbf{$+15.0$} & $1.0{\times}10^{-6}$ \\
+\textbf{Pooled 4-Config.\ ($N{=}450$)} & 13.7 / 9.8 & 42.8 / 24.8 & \textbf{45.9 / 34.6} & \textbf{43.6 / 49.0} & \textbf{$+3.11$ ($p{=}0.0068$)} & \textbf{$+9.78$ ($p{\le}5{\times}10^{-5}$)} & 80.2 / 77.0 \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \vspace{1pt}
-\parbox{\textwidth}{\footnotesize All $\Delta$Acc vs.\ ReAct have $p{\le}3.3{\times}10^{-15}$. Both configs coincide on \texttt{FinanceBench-150}, so all $\Delta\gacc$ vs.\ Always-On arises from the 3 non-finance collections. Highlights on \texttt{Dory-2.0 K=4}: \texttt{ContractNLI} $22\%\to 63\%\to \mathbf{69\%}$ Acc ($56\%$ $\gacc$, $+19$~pp vs.\ Always-On); \texttt{QASPER} $1\%\to 50\%\to \mathbf{57\%}$ Acc ($38\%$ $\gacc$, $+18$~pp).}
+\parbox{\textwidth}{\footnotesize All $\Delta$Acc vs.\ ReAct have $p{\le}10^{-15}$. \emph{Transparency disclosure:} An earlier partial sweep leaving \texttt{run\_python} on for \texttt{ContractNLI}/\texttt{QASPER}, ledger on for \texttt{FRAMES}, and Always-On for \texttt{FinanceBench} scored $36.0/27.8$ (\texttt{K=1}), $47.6/35.8$ (\texttt{K=2}), $53.6/42.7$ (\texttt{K=4}), and $40.2/24.9$ (\texttt{Qwen3-4B}); enforcing zero exceptions improved pooled Strict Regime by $+1.6$~pp Acc and $+1.8$~pp $\gacc$. Per-domain breakdowns and paired qualitative traces appear in the supplement.}
 \end{table*}
 
-Across all four configurations, \textbf{Regime-Configured \harness{} lifts $\gacc$ over Always-On by $+4.9$ to $+10.0$~pp across four domains ($p{\le}0.010$)} with comparable accuracy ($+2.0$ to $+2.4$~pp on \texttt{Dory-2.0}; $-0.7$~pp on \texttt{Qwen3-4B}, $40.2\%$ vs.\ $40.9\%$), while beating Generic ReAct by $+20.2$ to $+37.6$~pp Acc ($p{\le}3.3{\times}10^{-15}$). Because both configurations coincide on \texttt{FinanceBench-150}, the entire $\gacc$ gain comes from the three non-finance collections ($+7.3$ to $+15.0$~pp). Trace inspection explains why: Always-On compaction fired needlessly on $50\%\text{--}64\%$ of short Legal/Science episodes for \texttt{Dory-2.0 K=4}, while on \texttt{Qwen3-4B} compaction never fired ($0\%$) yet the extra \texttt{ReceiptLedger} schema caused premature submission after $1.3\text{--}1.5$ tool calls, suppressing recall $E$ to $19\%\text{--}22\%$ vs.\ $47\%\text{--}62\%$ when omitted (illustrated concretely in Table~\ref{tab:cases}, \texttt{cnli\_1\_nda-5}).
+\paragraph{Hash-Frozen Held-Out Opposite-Regime Validation ($32\text{K}$ Fixed Window, Table~\ref{tab:heldout}).}
+Because core-collection rules were retrospective, we hash-frozen (SHA-256 \texttt{86de9469...}, after a 20-item off-eval smoke test) a confirmatory opposite-regime test on \textbf{two unseen benchmarks at an identical $32\text{K}$ serving window} ($23{,}552$-token prompt budget + $8{,}192$ completion cap including $512$-token Forced Finish reserve $=31{,}744$, leaving a $1{,}024$-token safety margin within $32{,}768$) across three readers (\texttt{Qwen3.5-4B}, \texttt{Qwen3-4B}, \texttt{Dory-2.0 K=4}) $\times$ 3 fresh seeds ($12{,}618$ trajectories). At fixed $32\text{K}$, the \emph{corpus alone} flips the frozen compaction/ledger rule:
+\textbf{OFF} on short-abstract \texttt{SciFact} (projected $4.5\text{k} < 23.5\text{k}$), \textbf{ON} (window-driven) on multi-article \texttt{FanOutQA} (per-read cap $16\text{k}$ chars $\Rightarrow$ projected $14{\times}16\text{k}/3.8 + 1.5\text{k} = 60.4\text{k} > 23.5\text{k}$; actual $78\%\text{--}82\%$ overflow on \texttt{Qwen3.5-4B} and \texttt{Dory-2.0 K=4}, vs.\ $5\%\text{--}17\%$ on \texttt{Qwen3-4B} outside Always-On). To remove tautological citation wins under overflow, \texttt{ReAct+FF} uses \textbf{Fair Stub-Preserving FIFO} (retaining tool calls and \texttt{\{pageid, title\}} stubs when dropping old article bodies), and on \texttt{Qwen3.5-4B} we add \texttt{Compaction-Without-Ledger} to unbundle compaction from \texttt{ReceiptLedger}. Because \texttt{run\_python} is OFF on both held-out sets, this test evaluates the Step~A and Compaction/Ledger axes (not \texttt{run\_python=ON}).
 
 \begin{table*}[t]
 \centering
-\caption{\textbf{Real Paired Qualitative Trajectories Across Three Collections.} Verbatim traces show (1) 128K Full-Context token-limit collapse vs.\ \harness{} and Step~A rescue on a $47.1\text{k}$-char SEC 10-Q; (2) Always-On ledger distraction vs.\ Regime-Configured grounding on \texttt{ContractNLI}; and (3) Passive 16K truncation vs.\ fast BM25 and \texttt{Gemma-4} neural plug-in rescue on multi-hop \texttt{FRAMES}.}
-\label{tab:cases}
+\caption{\textbf{Hash-Frozen Held-Out Opposite-Regime Evaluation at Fixed 32K Window (\texttt{SciFact-188} \& \texttt{FanOutQA-150}, 3 Readers $\times$ 3 Seeds $T{=}0.6$).} \textbf{Leg~1 (\texttt{SciFact}, majority $66.0\%$):} Strict Regime beats Always-On ($+14.95$~pp pooled $\gacc$, Holm $p{=}0.0001$, driven largely by \texttt{Qwen3-4B} $+39.2$~pp). \textbf{Leg~2 (\texttt{FanOutQA}, $1{,}200$-char cap):} Forced Finish lifts Loose Acc by $+29.77$~pp and window-driven Regime beats the Always-On bundle (premature compaction + \texttt{run\_python}) on every reader ($+7.02$~pp Loose / $+10.65$~pp G-Loose, $p{\le}5{\times}10^{-5}$), \textbf{yet the prediction that ledger-bearing Regime beats fair stub-preserving \texttt{ReAct+FF} is refuted} ($-8.51$~pp Loose, Holm $p{=}0.0001$).}
+\label{tab:heldout}
 \scriptsize
-\setlength{\tabcolsep}{2.8pt}
+\setlength{\tabcolsep}{2.2pt}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{@{}lllcccccc@{}}
+\begin{tabular}{@{}llcccccccccccc@{}}
 \toprule
-\textbf{Query (Gold Answer)} & \textbf{System / Regime} & \textbf{Termination Reason} & \textbf{E} & \textbf{F} & \textbf{A} & \textbf{$\gacc$} & \textbf{Calls} & \textbf{Wall (s)} \\
+ & & \multicolumn{5}{c}{\textbf{Held-Out \texttt{SciFact} ($N{=}188$, Short Abstracts @ 32K)}} & \multicolumn{6}{c}{\textbf{Held-Out \texttt{FanOutQA} ($N{=}150$, Overflowing Wiki @ 32K)}} \\
+\cmidrule(lr){3-7}\cmidrule(lr){8-13}
+\textbf{Reader} & \textbf{Arm (3 Seeds, $T{=}0.6$)} & \textbf{Acc} & \textbf{$\gacc$} & \textbf{mF1} & \textbf{$F$ / $E$} & \textbf{Comp} & \textbf{Loose} & \textbf{G-Loose} & \textbf{Strict} & \textbf{$F$ / $E$} & \textbf{Cite F1} & \textbf{Ovfl} \\
 \midrule
-\multirow{4}{*}{\shortstack[l]{\texttt{fb\_id\_01487} ($47.1\text{k}$ ch., 10-Q):\\JnJ Q2 FY23 net earnings\\\% of sales vs.\ Q2 FY22?\\(\emph{Yes, increased})}}
- & \texttt{Qwen3.5} 128K Full-Context & \texttt{generation\_token\_limit} & 1 & 0 & 0 & 0 & 0 & 117.5 \\
- & \texttt{Qwen3.5} \harness{} (BM25) & \texttt{finish} & 1 & 1 & \textbf{1} & \textbf{1} & 3 & \textbf{15.0} \\
- & \texttt{Dory-2.0 K=4} (3072, NoForce) & \texttt{generation\_token\_limit} & 1 & 0 & 0 & 0 & 2 & 57.1 \\
- & \texttt{Dory-2.0 K=4} (8192 + Force) & \texttt{finish\_step\_a\_prose} & 1 & 1 & \textbf{1} & \textbf{1} & 3 & 112.3 \\
+\multirow{5}{*}{\texttt{Qwen3.5-4B}}
+ & Generic ReAct (Stub FIFO) & 82.1$\pm$0.6 & 77.7$\pm$1.4 & 85.9 & 89.7 / 91.5 & 0.0 & 26.4$\pm$1.4 & 24.8$\pm$1.7 & 9.3 & 37.3 / 98.2 & 18.4 & 78.0 \\
+ & \texttt{ReAct + Forced Finish} (Stub FIFO) & \textbf{88.7$\pm$1.1} & \textbf{80.3$\pm$0.5} & \textbf{88.5} & 98.8 / 91.1 & 0.0 & 58.8$\pm$0.5 & \textbf{57.1$\pm$1.0} & 14.0 & 92.9 / 98.7 & \textbf{50.2} & 77.8 \\
+ & Always-On \harness{} (26k comp) & 87.4$\pm$1.2 & 80.0$\pm$0.8 & 88.0 & 96.8 / 92.4 & 13.3 & 52.5$\pm$1.9 & 50.0$\pm$1.8 & 9.6 & 88.4 / 98.4 & 49.3 & 93.6 \\
+ & Strict Regime (Frozen Rule) & 88.1$\pm$0.8 & 80.1$\pm$0.8 & 88.4 & 97.9 / 91.5 & 0.0 & 57.0$\pm$0.3 & 55.7$\pm$0.7 & \textbf{14.7} & 89.3 / 98.0 & 49.5 & 77.6 \\
+ & \emph{Isolation: Compaction-No-Ledger} & --- & --- & --- & --- & --- & \textbf{59.4$\pm$1.3} & \textbf{57.1$\pm$1.4} & 12.2 & \textbf{94.9} / \textbf{98.9} & 49.9 & 81.8 \\
 \midrule
-\multirow{3}{*}{\shortstack[l]{\texttt{cnli\_1\_nda-5}:\\Receiving Party may share\\with employees? (\emph{Entail.})}}
- & \texttt{Qwen3-4B} Generic ReAct & \texttt{assistant\_without\_finish} & 1 & 0 & 0 & 0 & 2 & 7.1 \\
- & \texttt{Qwen3-4B} Always-On \harness{} & \texttt{finish} (premature) & 0 & 1 & 1 & 0 & 1 & 6.7 \\
- & \texttt{Qwen3-4B} Regime-Configured & \texttt{finish\_step\_a\_prose} & 1 & 1 & \textbf{1} & \textbf{1} & 2 & 12.0 \\
+\multirow{4}{*}{\texttt{Qwen3-4B}}
+ & Generic ReAct (Stub FIFO) & 57.8$\pm$2.7 & 3.2$\pm$1.1 & 65.2 & 75.9 / 3.7 & 0.0 & 32.7$\pm$2.1 & 10.3$\pm$1.6 & 2.9 & 79.3 / 36.7 & 5.9 & 5.1 \\
+ & \texttt{ReAct + Forced Finish} (Stub FIFO) & 69.2$\pm$0.5 & 3.7$\pm$1.6 & 68.8 & 100 / 3.9 & 0.0 & 39.4$\pm$2.2 & 18.6$\pm$1.5 & 3.1 & 98.7 / 39.8 & 13.2 & 7.8 \\
+ & Always-On \harness{} (26k comp) & 73.9$\pm$0.9 & 31.0$\pm$1.3 & 73.5 & 100 / 32.8 & 0.0 & 38.2$\pm$0.1 & 23.9$\pm$1.0 & 3.6 & 95.8 / 59.3 & 18.0 & 52.4 \\
+ & \textbf{Strict Regime (Frozen Rule)} & \textbf{84.8$\pm$1.9} & \textbf{70.2$\pm$1.4} & \textbf{84.0} & 100 / \textbf{74.1} & 0.0 & \textbf{46.7$\pm$0.9} & \textbf{41.1$\pm$2.6} & \textbf{5.6} & 95.8 / \textbf{89.3} & \textbf{30.9} & 17.1 \\
 \midrule
-\multirow{4}{*}{\shortstack[l]{\texttt{frames\_421}:\\Birthplace of director of\\2016 Stone/Gosling film?\\(\emph{Providence, RI})}}
- & \texttt{Qwen3.5} Passive 16K TokMatch & \texttt{generation\_token\_limit} & 1 & 0 & 0 & 0 & 0 & 147.3 \\
- & \texttt{Qwen3.5} \harness{} (BM25) & \texttt{finish} & 1 & 1 & \textbf{1} & \textbf{1} & 2 & \textbf{5.9} \\
- & \texttt{Gemma-4-E4B} Generic ReAct & \texttt{assistant\_without\_finish} & 1 & 0 & 0 & 0 & 6 & 4.8 \\
- & \texttt{Gemma-4-E4B} \harness{} (Qwen3+RR) & \texttt{finish} & 1 & 1 & \textbf{1} & \textbf{1} & 4 & 13.2 \\
+\multirow{4}{*}{\texttt{Dory-2.0 K=4}}
+ & Generic ReAct (Stub FIFO) & 66.5$\pm$2.8 & 65.3$\pm$2.5 & 77.4 & 69.2 / 91.8 & 0.0 & 4.3$\pm$1.2 & 4.1$\pm$1.2 & 1.8 & 5.3 / 97.6 & 2.3 & 78.9 \\
+ & \textbf{\texttt{ReAct + Forced Finish} (Stub FIFO)} & \textbf{90.1$\pm$0.8} & \textbf{82.5$\pm$0.9} & \textbf{90.6} & 97.5 / 92.0 & 0.0 & \textbf{54.4$\pm$0.2} & \textbf{52.7$\pm$1.1} & \textbf{14.2} & \textbf{82.4} / 96.4 & \textbf{46.2} & 81.8 \\
+ & Always-On \harness{} (26k comp) & 81.9$\pm$1.1 & 74.8$\pm$0.3 & 86.5 & 87.9 / 89.2 & 24.1 & 15.4$\pm$0.7 & 12.6$\pm$1.0 & 4.2 & 24.9 / 85.1 & 9.6 & 94.2 \\
+ & Strict Regime (Frozen Rule) & 87.8$\pm$1.1 & 80.3$\pm$1.6 & 88.2 & 97.3 / 91.8 & 0.0 & 23.4$\pm$2.5 & 21.7$\pm$2.3 & 10.4 & 33.6 / 97.6 & 16.9 & 79.3 \\
+\midrule
+\multicolumn{2}{@{}l}{\textbf{Hash-Frozen Primary Tests (Item-Clustered Perm.)}} & \multicolumn{5}{l}{\textbf{Primary \#1 (Strict$-$Always-On $\gacc$): $+14.95$~pp $[+12.9, +17.0]$, Holm $p{=}0.0001$}} & \multicolumn{6}{l}{\textbf{Primary \#2 (Regime$-$ReAct+FF Loose): $-8.51$~pp (Holm $p{=}0.0001$); sec.\ G-Loose $-3.29$~pp ($p{=}0.0077$)}} \\
+\multicolumn{2}{@{}l}{\textbf{Forced-Finish \& Always-On Bundle Contrasts}} & \multicolumn{5}{l}{\texttt{ReAct+FF}$-$ReAct $\gacc$: \textbf{$+6.80$~pp} ($p{\le}5{\times}10^{-5}$)} & \multicolumn{6}{l}{\texttt{ReAct+FF}$-$ReAct: \textbf{$+29.77$~pp}; Regime$-$Alw: \textbf{$+7.02$ / $+10.65$~pp} ($p{\le}5{\times}10^{-5}$)} \\
 \bottomrule
 \end{tabular}}
 \end{table*}
 
-\paragraph{Compatibility with Post-Training (Exploratory Note).}
-To test whether RL post-training removes the need for runtime scaffolding~\cite{jin2025searchr1,choi2026had}, a prior single-seed 4-round GRPO run on \texttt{Dory-1.0-4B} over multi-tool financial QA ($96$ rollouts/round, strictly exploratory) compressed reasoning length by $-27.9\%$, yet disabling Step~A post-RL still reduced accuracy by $-6.9$~pp ($q{=}0.025$). Multi-seed interaction between post-training and \harness{} remains open future work.
+Table~\ref{tab:heldout} yields three clear out-of-sample conclusions:
+(1)~\textbf{Consistent \texttt{Forced Finish} Transfer:} \texttt{ReAct+FF} beats Generic ReAct across both held-out benchmarks: $+6.80$~pp pooled $\gacc$ on \texttt{SciFact} (per-reader $+2.6$, $+0.5$, $+17.2$~pp) and \textbf{$+29.77$~pp} pooled Loose Acc on \texttt{FanOutQA} ($+32.4$~pp \texttt{Qwen3.5-4B}, $+6.7$~pp \texttt{Qwen3-4B}, $+50.1$~pp \texttt{Dory-2.0 K=4}).
+(2)~\textbf{Leg~1 (\texttt{SciFact}, Short-Doc Minimalism) Confirmed---With Reader Concentration:} Disabling compaction, ledger, and Python (sharing the structured-read \harness{} prompt with Always-On) lifts pooled $\gacc$ by \textbf{$+14.95$~pp} (Holm $p{=}0.0001$), though \texttt{Qwen3-4B} contributes $87\%$ of the pooled gain ($+39.2$~pp, $p{\le}5{\times}10^{-5}$) while \texttt{Dory-2.0 K=4} adds $+5.5$~pp ($p{=}0.003$) and \texttt{Qwen3.5-4B} is flat ($+0.2$~pp). Because Always-On compaction fired on $0.0\%$ of \texttt{Qwen3-4B}'s \texttt{SciFact} runs, its $+39.2$~pp penalty comes from \texttt{ReceiptLedger} and/or \texttt{run\_python} exposure (not separated in this arm). Simultaneously, the system prompt acts as a fifth factor on \texttt{Qwen3-4B}: under the minimal ReAct prompt, \texttt{Qwen3-4B} stops after a single search snippet ($E{=}3.9\%$, $\gacc{=}3.7\%$), whereas the explicit \texttt{read\_unit} instruction in Strict Regime lifts $E$ to $74.1\%$ ($\gacc{=}70.2\%$).
+(3)~\textbf{Leg~2 (\texttt{FanOutQA}, Overflowing 32K) Rejects the Always-On Bundle and Refutes the Ledger-Bearing Prediction:} Window-driven \texttt{Regime} beats Always-On on \emph{every} reader ($+7.02$~pp pooled Loose / $+10.65$~pp G-Loose, $p{\le}5{\times}10^{-5}$); because Always-On also exposes \texttt{run\_python} while Regime turns it off on \texttt{FanOutQA}, this gain reflects the Always-On bundle (premature compaction + \texttt{run\_python}) rather than compaction timing alone. Critically, the hash-frozen prediction that ledger-bearing \texttt{Regime} would beat fair stub-preserving \texttt{ReAct+FF} is \textbf{refuted} ($-8.51$~pp pooled Loose, Holm $p{=}0.0001$; secondary G-Loose $-3.29$~pp, $p{=}0.0077$): driven by \texttt{Dory-2.0 K=4} ($-31.0$~pp, where $F$ drops from $82.4\%\to 33.6\%$), whereas \texttt{Qwen3.5-4B} differs by only $-1.8$~pp ($p{=}0.193$, n.s.) and \texttt{Qwen3-4B} reverses ($+7.3$~pp Loose / $+22.5$~pp G-Loose via explicit read prompting, $E: 39.8\%\to 89.3\%$). Because \texttt{Regime} vs.\ \texttt{ReAct+FF} varies prompt, compaction, and ledger together, the only clean direct ledger isolation on held-out data (complementing Table~\ref{tab:primitives} on \texttt{FRAMES}) is \texttt{Compaction-Without-Ledger} on \texttt{Qwen3.5-4B}, which is directional only ($59.4\%$ vs.\ $57.0\%$, $-2.4$~pp, $p{=}0.13$) and was not run on \texttt{Dory-2.0}. Post hoc, these results favor \textbf{\texttt{Forced Finish} + Fair Stub-Preserving FIFO} on \texttt{Dory-2.0 K=4} and \texttt{Qwen3.5-4B} even under $\sim 80\%$ overflow, paired with an explicit \texttt{read\_unit} prompt instruction on readers like \texttt{Qwen3-4B} that otherwise skip full-unit reads.
 
 \section{Evaluation Rigor, Boundaries \& Related Work}
 \label{sec:rigor}
 
-\paragraph{100\% Dual-Family Judge Audit ($N{=}14{,}205$) \& Human Audit Kit.}
-Every finished non-deterministic trajectory across all $234$ runs ($N{=}14{,}205$) was audited by both \texttt{Qwen2.5-32B-Instruct} and non-Qwen \texttt{Mistral-Small-24B-Instruct-2501} (Table~\ref{tab:judge}), achieving \textbf{91.16\% pooled agreement ($\kappa{=}0.8225$)} with $<0.5$~pp overall mean drift ($46.7\%$ vs.\ $47.2\%$) and invariance across pooled retrieval contrasts. Domain-level inspection shows $+3.7$~pp upward drift on \texttt{FRAMES} ($50.0\%$ vs.\ $53.7\%$) and moderate agreement on free-form \texttt{QASPER} ($\kappa{=}0.716$). Because LLM-LLM agreement does not establish human ground-truth validity, we release a stratified blind 2-annotator HTML/CSV human audit kit ($N{=}120$, $60$ shared overlap items, oversampling judge disagreements with an inverse-probability-weighted $\kappa$ scorer), without reporting uncollected human scores.
-
-\begin{table}[t]
-\centering
-\caption{\textbf{100\% Dual-Family Independent Judge Audit ($N{=}14{,}205$ finished trajectories across $234$ runs; \texttt{ContractNLI} is deterministic).}}
-\label{tab:judge}
-\scriptsize
-\setlength{\tabcolsep}{3.0pt}
-\begin{tabular}{@{}lccccc@{}}
-\toprule
-\textbf{Collection} & \textbf{$N$ Audited} & \textbf{Qwen-32B} & \textbf{Mistral-24B} & \textbf{Agreement} & \textbf{Cohen's $\kappa$} \\
-\midrule
-DocFinQA-100 & 1{,}723 & 32.2\% & 30.6\% & 94.9\% & 0.8815 \\
-FinanceBench-150 & 5{,}038 & 48.1\% & 48.1\% & 91.0\% & 0.8203 \\
-FRAMES-100 & 4{,}062 & 50.0\% & 53.7\% & 94.2\% & 0.8833 \\
-QASPER-100 & 3{,}382 & 48.1\% & 46.4\% & 85.8\% & 0.7160 \\
-\midrule
-\textbf{Pooled All Domains} & \textbf{14{,}205} & \textbf{46.7\%} & \textbf{47.2\%} & \textbf{91.2\%} & \textbf{0.8225} \\
-\bottomrule
-\end{tabular}
-\end{table}
+\paragraph{Human Calibration, Dual-Family Audits \& Deterministic Checks.}
+To reduce reliance on uncalibrated LLM judging, we validate our exact judge prompt across three independent checks (full tables in supplement):
+(1)~\textbf{Public FinanceBench Human-Label Calibration ($N{=}2{,}400$):} Grading all $2{,}400$ published human-annotated FinanceBench answers ($1{,}135$ Correct, $737$ Refusal, $528$ Incorrect across $16$ models~\cite{islam2023financebench}), \texttt{Qwen2.5-32B-Instruct} achieves \textbf{89.1\% agreement ($\kappa{=}0.779$), 95.3\% precision, 80.9\% recall, and 3.6\% FPR} with conservative $-7.2$~pp bias ($40.1\%$ judge vs.\ $47.3\%$ human positive rate; non-refusal $N{=}1{,}663$: $85.7\%$, $\kappa{=}0.700$, \textbf{97.8\% precision}, $80.9\%$ recall, $4.0\%$ FPR). Independent \texttt{Mistral-Small-24B} achieves $85.3\%$ agreement ($\kappa{=}0.702$, $94.4\%$ precision, \textbf{73.2\% recall}, $3.9\%$ FPR, $-10.6$~pp conservative bias; inter-judge $92.6\%$, $\kappa{=}0.844$). \texttt{Both-Pass} tightens FPR to \textbf{2.69\%} ($95.9\%$ precision), while \texttt{Either-Pass} reaches $89.8\%$ agreement ($\kappa{=}0.794$). This calibration covers \texttt{FinanceBench} only; \texttt{QASPER}, \texttt{FRAMES}, and \texttt{DocFinQA} rely on dual-family auditing plus deterministic checks.
+(2)~\textbf{100\% Dual-Family Cross-Audit ($N{=}26{,}470$):} Every finished non-deterministic trajectory across all $469$ runs ($14{,}205$ core + $12{,}265$ held-out/control) is graded by both \texttt{Qwen2.5-32B} and \texttt{Mistral-Small-24B}, yielding \textbf{91.1\% pooled agreement ($\kappa{=}0.821$)} (\texttt{FRAMES} $\kappa{=}0.887$, \texttt{DocFinQA} $0.877$, \texttt{FinanceBench} $0.817$, \texttt{QASPER} $0.721$). Every Table~\ref{tab:matched2x2}, Table~\ref{tab:retrieval}, and Table~\ref{tab:diag_cfg} contrast is invariant under both \texttt{Both-Pass} and \texttt{Either-Pass} consensus.
+(3)~\textbf{Zero-LLM-Judge Deterministic Coverage:} \texttt{ContractNLI}, \texttt{SciFact}, and \texttt{FanOutQA} are 100\% deterministic/programmatic, and \texttt{Det-326} ($59.3\%$ of core queries, checked at Exact, $1\%$, and $5\%$ tolerance plus \texttt{FRAMES} alias match) confirms all large ($\ge 7$~pp) contrasts without an LLM judge, while small ($\lesssim 3$~pp) gaps are unstable (§\ref{sec:retrieval}).
 
 \paragraph{Limitations \& Scope Boundaries.}
-Six boundaries qualify our findings:
-(1)~\emph{Short Binary Docs:} On \texttt{ContractNLI}, Thinking-Off Passive \texttt{Qwen3-Emb+Rerank} ($80.0\%, 10.3$~s) outperforms \harness{} ($76.0\%, 25.7$~s); multi-turn active search pays off primarily on long filings, papers, and multi-hop QA.
-(2)~\emph{Control Asymmetries:} Our 128K Full-Context and Passive 16K baselines ran thinking-on without forced finish; adding Thinking-Off Full-Context is a natural next control for $<50\text{k}$-char documents.
-(3)~\emph{Reader-Dependent Retrieval Slot:} CPU BM25 matches neural stacks on \texttt{Qwen3.5-4B}, whereas \texttt{Gemma-4-E4B} gains $+7.2$~pp from neural dense+reranker retrieval (interaction $+8.4$~pp, $p{=}0.056$).
-(4)~\emph{Python Tool Scope:} \texttt{run\_python} showed no detectable gain on CoT-trained \texttt{Qwen3.5-4B} ($+0.8$~pp, 95\% CI $[-4.8, +6.4]$) and was not separately ablated on non-thinking checkpoints.
-(5)~\emph{Unconstrained Thinking Runaway (\texttt{LFM2.5}):} On single-turn \texttt{ContractNLI}, \texttt{LFM2.5-8B-A1B} scored $0\%$ because $100/100$ outputs emitted unclosed \texttt{<think>} monologues until budget exhaustion, whereas tool-structured \harness{} reached $72.0\%$---yet on SEC filings its 1B active capacity stalled at $11\%\text{--}21\%$ Acc despite $91\%\text{--}97\%$ termination.
-(6)~\emph{Run Nondeterminism, Human Calibration \& Task Scope:} Two identical $T{=}0.0$ vLLM runs of \texttt{Qwen3-4B} on \texttt{FinanceBench-150} differed by $2.6$~pp ($28.7\%$ vs.\ $31.3\%$), setting a noise floor on borderline single-seed tests (such as the post-hoc $K{=}4{-}K{=}1$ contrast, $p{=}0.040$); dual-LLM agreement awaits manual completion of our 120-item human audit kit; \texttt{Qwen3.5-4B}'s Always-On ReAct lift concentrates on \texttt{ContractNLI} ($23/42$ net wins) without a separate regime-configured sweep; and regime-configured rules were evaluated on two base-weight sets over the same collections rather than unseen tasks.
+Five boundaries qualify our findings:
+(1)~\emph{Domain-Specific Passive vs.\ Active Trade-Off:} Once Passive 16K receives Forced Finish, it beats CPU-indexed BM25 Active on single-doc tabular \texttt{DocFinQA} ($48.0\%$ vs.\ $34.0\text{--}35.7\%$), whereas Active BM25 leads on multi-hop \texttt{FRAMES} and long 10-K \texttt{FinanceBench}.
+(2)~\emph{\texttt{run\_python} Scope:} Held-out validation tested Step~A and Compaction/Ledger (\texttt{run\_python=OFF} on both \texttt{SciFact} and \texttt{FanOutQA}); \texttt{run\_python} remains untested on non-thinking checkpoints.
+(3)~\emph{Prompt Sensitivity \& Unbundled Ledger on \texttt{Dory-2.0}:} Minimal ReAct prompts cause \texttt{Qwen3-4B} to skip \texttt{read\_unit} on \texttt{SciFact} ($E{=}3.9\%$) and \texttt{FanOutQA} ($39.8\%$), and \texttt{Compaction-Without-Ledger} was run on \texttt{Qwen3.5-4B} only (not \texttt{Dory-2.0}).
+(4)~\emph{Exploratory Architectural Signals:} Both \texttt{Gemma-4}'s neural-retrieval interaction ($+8.4$~pp, $p{=}0.056$) and \texttt{Dory-2.0}'s single-seed $K{=}4{-}K{=}1$ DiD slope ($+7.6$~pp, $p{=}0.040$) sit near the $T{=}0.0$ vLLM drift floor ($\sim 2.6$~pp on duplicate runs) and are explicitly framed as exploratory.
+(5)~\emph{Capacity Floor (\texttt{LFM2.5}):} \harness{} rescues \texttt{LFM2.5-8B-A1B} from $0\%$ Gold-Single-Turn (unclosed \texttt{<think>} runaway) to $72\%$ on \texttt{ContractNLI}, yet its 1B active capacity still stalls at $11\%\text{--}21\%$ on SEC filings.
 
 \paragraph{Related Work.}
-Beyond single-shot dense RAG~\cite{lewis2020rag} and lost-in-the-middle effects~\cite{liu2024lostinthemiddle}, iterative retrieval interleaves search and reasoning~\cite{yao2023react,trivedi2023ircot,jiang2023flare,asai2024selfrag}, while ALCE~\cite{gao2023alce} formalizes citation attribution. Modern neural IR pairs dense/hybrid encoders (\texttt{BGE-M3}~\cite{chen2024bgem3}, \texttt{Qwen3-Embedding}~\cite{zhang2025qwen3emb}) with cross-encoder rerankers. Post-R1 RL search agents---Search-R1~\cite{jin2025searchr1,xu2026searchr1opt}, R1-Searcher~\cite{song2025r1searcher}, ReSearch~\cite{chen2025research}, DeepResearcher~\cite{zheng2025deepresearcher}, Graph-R1~\cite{luo2026graphr1}, EvolveR~\cite{wu2026evolver}, DR~Tulu~\cite{shao2026drtulu}---and tool-integrated reasoning~\cite{gou2024tora,feng2025retool,qian2025toolrl} largely target ungrounded Wikipedia QA. Systems work studies SLM agents~\cite{belcak2025slm}, scaffold variance~\cite{vats2026scaffold}, automated or harness-aware adaptation~\cite{yang2026betterharnesses,mcclendon2026threeroles,choi2026had,ning2026codeharness}, minimalist harnesses~\cite{zeng2026freehand,li2026jaz}, and recurrent-depth looped transformers~\cite{saunshi2025looped,geiping2025huginn,fishman2026dory,nvidia2026dory2}. We unify these threads by introducing \harness{}, grounding its four modular primitives in an exact four-factor failure decomposition across five verifiable collections~\cite{islam2023financebench,reddy2024docfinqa,koreeda2021contractnli,dasigi2021qasper,krishna2024frames}.
+Beyond single-shot dense RAG~\cite{lewis2020rag} and lost-in-the-middle degradation~\cite{liu2024lostinthemiddle}, iterative retrieval interleaves search and reasoning~\cite{yao2023react,trivedi2023ircot,jiang2023flare,asai2024selfrag}, while ALCE~\cite{gao2023alce} formalizes citation attribution and modern neural IR pairs dense/hybrid encoders (\texttt{BGE-M3}~\cite{chen2024bgem3}, \texttt{Qwen3-Embedding}~\cite{zhang2025qwen3emb}) with rerankers. Post-R1 RL search agents~\cite{jin2025searchr1,xu2026searchr1opt,song2025r1searcher,chen2025research,zheng2025deepresearcher,luo2026graphr1,wu2026evolver,shao2026drtulu} and tool-integrated reasoning~\cite{gou2024tora,feng2025retool,qian2025toolrl} largely focus on ungrounded Wikipedia QA. Systems work studies SLM agents~\cite{belcak2025slm}, scaffold variance~\cite{vats2026scaffold}, automated or harness-aware adaptation~\cite{yang2026betterharnesses,mcclendon2026threeroles,choi2026had,ning2026codeharness}, minimalist harnesses~\cite{zeng2026freehand,li2026jaz}, and recurrent-depth looped transformers~\cite{saunshi2025looped,geiping2025huginn,fishman2026dory,nvidia2026dory2}. We unify these threads by introducing \harness{}, grounding its primitives in an exact four-factor decomposition, and validating them across seven verifiable collections~\cite{islam2023financebench,reddy2024docfinqa,koreeda2021contractnli,dasigi2021qasper,krishna2024frames,wadden2020scifact,zhu2024fanoutqa}.
 
 \section{Conclusion}
 \label{sec:conclusion}
-We presented \textbf{\harness{}}, a modular, four-primitive Information Retrieval Harness engineered to recover grounded performance for workstation-local sub-10B language models across verifiable document collections. Across $234$ evaluations ($26{,}200$ trajectories) and $14{,}205$ dual-family audits ($\kappa{=}0.823$), Always-On \harness{} delivers large benchmark gains over Generic ReAct ($+7.6$~pp on \texttt{Qwen3.5-4B} across five collections; $+20.9$~pp on \texttt{Qwen3-4B} and $+26.7\text{--}35.3$~pp on \texttt{Dory-2.0} across four collections), Passive Dense+Rerank ($+10.6\text{--}20.7$~pp), and thinking-on 128K Full-Context ($+21.6\text{--}42.4$~pp). Crucially, our component ablations show that modular configuration outperforms monolithic scaffolding: CPU BM25 matches SOTA neural stacks within $\pm 5$~pp TOST accuracy equivalence on \texttt{Qwen3.5-4B} while \texttt{Gemma-4-E4B} shows a suggestive reader-dependent gain from plugging in neural retrieval ($+8.4$~pp interaction, $p{=}0.056$); \texttt{ReceiptLedger} rescues $+9.7$~pp $\gacc$ strictly under full span eviction; Step~A exposes a coupled two-stage synergy in looped \texttt{Dory-2.0} not detected in non-looped \texttt{Qwen3-4B} (post-hoc $p{=}0.0002$); and Regime-Configured \harness{} beats Always-On by $+4.9\text{--}10.0$~pp $\gacc$ across four domains ($+7.3\text{--}15.0$~pp on non-finance collections) with comparable accuracy ($+20.2\text{--}37.6$~pp Acc over ReAct). Code, manifests, audited trajectories, and our blind human audit kit will be released upon acceptance.
+Across \textbf{469 evaluations ($56{,}518$ trajectories)}, $26{,}470$ dual-family audits ($\kappa{=}0.821$), $2{,}400$ FinanceBench human-label calibrations ($\kappa{=}0.779$, $80.9\%$ recall, $3.6\%$ FPR), and seven verifiable collections, our study of \textbf{\harness{}} establishes an empirically grounded prescription for workstation-local sub-10B agentic retrieval. First, \textbf{\texttt{Forced Finish}} ($P(F{\mid}E)$) is the most consistent transferable primitive---lifting Generic ReAct by $+11.3$~pp on \texttt{Qwen3.5-4B}, lifting Passive 16K from $29.3\%$ ($T{=}0.0$, no FF) to $50.4\%$ ($T{=}0.6$, FF; not temperature-matched), and adding $+6.8$~pp pooled $\gacc$ on unseen \texttt{SciFact} and $+29.8$~pp pooled Loose Acc on unseen \texttt{FanOutQA}. Second, under matched $2{\times}2$ Forced-Finish controls on \texttt{Qwen3.5-4B}, CPU-indexed BM25 active retrieval beats GPU-indexed Passive Think-Off ($+15.0$~pp), meets $\pm 5$~pp TOST equivalence with GPU-indexed Passive 16K+FF under Strict Think-On ($51.6\%$, $3.3{\times}$ fewer tokens) and Active Think-Off ($52.4\%$, $6.1{\times}$ fewer tokens) while \texttt{ReAct+FF} reaches $53.5\%$ ($4.0{\times}$ fewer tokens, $2.7{\times}$ faster; leading on \texttt{FRAMES} and \texttt{FinanceBench}, while passive leads on \texttt{DocFinQA}), and meets post-hoc $\pm 5$~pp TOST equivalence with 128K Full-Context+FF in-window ($N{=}285$). Third, minimalism outperforms heavy stateful scaffolding: enforcing our zero-exception rule beats Always-On \harness{} by $+9.8$~pp $\gacc$ retrospectively on core collections and $+15.0$~pp on held-out \texttt{SciFact} (led by \texttt{Qwen3-4B} $+39.2$~pp), while on held-out \texttt{FanOutQA} window-driven Regime beats the Always-On bundle on every reader ($+7.0$~pp Loose) and fair stub-preserving \texttt{ReAct+FF} outperforms the ledger-bearing Regime overall ($+8.5$~pp, driven by \texttt{Dory-2.0 K=4} while \texttt{Qwen3.5-4B} differs by $1.8$~pp and \texttt{Qwen3-4B} reverses via explicit \texttt{read\_unit} prompting). Code, hash-frozen manifests, and audited trajectories will be released upon acceptance.
 
 \FloatBarrier
 \bibliographystyle{ACM-Reference-Format}
