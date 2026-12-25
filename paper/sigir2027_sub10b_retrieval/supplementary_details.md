@@ -64,3 +64,31 @@ Human label distribution across all 2,400 published `patronus-ai/financebench` a
 | `Dory-2.0 K=2` | 59.0 / 44.0 | 52.0 / 29.0 | 47.0 / 38.0 | 44.0 / 34.7 | **49.78 / 36.22** | 46.67 / 53.11 |
 | `Dory-2.0 K=4` | 68.0 / 55.0 | 50.0 / 38.0 | 52.0 / 43.0 | 48.7 / 41.3 | **54.00 / 44.00** | 51.33 / 58.44 |
 | `Qwen3-4B` | 75.0 / 59.0 | 32.0 / 25.0 | 30.0 / 26.0 | 33.3 / 20.7 | **41.56 / 31.33** | 40.00 / 44.44 |
+
+
+---
+
+## S5. Zero-Leakage VeriHarness v5 Split Manifest & Contamination Audit (`76` Runs, `13,242` Trajectories)
+- **DocFinQA Company-Disjoint Regrouping:** Auditing official `kensho/DocFinQA` revealed that **105 of 107 companies** in official `test.json` also appear in official `train.json`. All 352 unique SEC filings were regrouped by registrant, CIK, and EIN clusters into strictly company-disjoint splits (`train=1,478` across `46` clusters, `val=200` across `23` clusters, `test=149` across `37` clusters) while excluding all `15` FinanceBench-overlapping clusters (`32` companies) and `42` prior development clusters (`0` overlap on cluster, document, or question axes).
+- **ContractNLI Contract-Disjoint + Held-Out Hypotheses:** `train=1,147` (`688` Entailment / `459` Contradiction, `0` held-out hypotheses), `val=200` (`60` unseen hypotheses), `test=150` (`75` Entailment / `75` Contradiction, `68` unseen hypotheses from `{nda-1, nda-17, nda-20}`, `0` overlap with prior `N=100` dev contracts).
+- **MuSiQue 100-Passage Multi-Hop Suite:** `train=1,500` (`600` 2-hop, `550` 3-hop, `350` 4-hop), `val=200`, `test=150`; each question packs 20 official paragraphs plus 80 split-internal non-gold distractors shuffled cleanly, with `3,260` gold Wikipedia titles blocked so `0` train/test gold titles overlap all 824 `FRAMES` or 150 `FanOutQA` queries.
+- **Unseen Untouched Benchmarks:** `QASPER-Untouched` (`150` distinct unseen NLP papers, `0` paper overlap with prior `N=100`) and `FRAMES-Untouched` (`200` unseen queries over `1,247` full Wikipedia articles, `0` ID/question overlap with prior `N=100`).
+- **Frozen Split SHA-256 Hashes (archived in `results/veriharness_v5/frozen_v5_splits.json`):**
+  - `docfinqa_test150.jsonl`: `c9a73ff6e85f12a8cd67dbd54ee28dd879e7c61e2c13dec03cff0d43b17db15b`
+  - `contractnli_test150.jsonl`: `c5a7f2ff36e8aa0b0a492e95540cd542459c9a483a3c2236e39a5a189f57502d`
+  - `musique_test150.jsonl`: `274bc9ffd5c353cac04274f7a034b0813e599e6811690033f712a9b6be1342b6`
+  - `qasper_untouched150.jsonl`: `379616e2ab96763b7abae2220739935a0ffeb9776d7dd347f03e169b68c38437`
+  - `frames_untouched200.jsonl`: `67dcc287e99fe1a82bcf36661389691f81761cf8f6d6d233b8c1aeb63e849e17`
+
+## S6. Zero-Leakage v5 Dual-Family Judge Cross-Audit (`N = 2,595` Audited Trajectories)
+| Collection (`17` Non-Deterministic Runs) | $N$ Audited | Qwen-32B | Mistral-24B | Agreement | Cohen's $\kappa$ |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| `FRAMES-Untouched` (200 queries/run) | 1,197 | 41.77% | 46.28% | 95.32% | 0.9053 |
+| `FinanceBench` (150 queries/run, dev-exposed) | 704 | 42.19% | 43.47% | 90.77% | 0.8115 |
+| `QASPER-Untouched` (150 queries/run) | 694 | 33.86% | 32.71% | 89.91% | 0.7729 |
+| **v5 Pooled Total** | **2,595** | **39.77%** | **41.89%** | **92.64%** | **0.8477** |
+| **Combined v4 + v5 Total (`545` runs)** | **29,065** | — | — | **91.2%** | **0.823** |
+
+## S7. Harness-Native SFT Training & Verified Round-1 Per-Turn Dr.GRPO Infrastructure
+- **Rejection-Sampling SFT (`results/veriharness_v5/sft_metrics.json`):** Harvested `2,304` rollouts from `Base Qwen3.5-4B + VeriHarness` across `288` zero-leakage prompts, filtering strictly for verified grounded passes (highest citation F1, up to 2 trajectories/prompt) to obtain `383` trajectories (`205` unique prompts, `2,208` assistant turns). Two-epoch LoRA (`r=32, alpha=64`, `lr=1.5e-5`, assistant-only masking) achieved mean NLL `0.20621` at `20.06 GB` peak VRAM in `2,043.3 s`.
+- **Verified Round-1 Per-Turn Exact-Prompt Dr.GRPO (`results/veriharness_v5/training_metrics.jsonl`):** `19/24` active non-zero-variance groups, `152` active episodes, `1,474` turns (`372,848` assistant tokens), `1,468/1,474` (`99.6%`) exact per-turn logprob parity matches (`mean_|dlp| = 0.0124`), `mean_kl = 0.001431`, `mean_ratio = 0.99794`, rollout truncation `2.08%`, peak VRAM `20.52 GB`.
