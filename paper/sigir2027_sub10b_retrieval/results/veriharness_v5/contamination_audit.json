@@ -1,0 +1,58 @@
+{
+  "docfinqa": {
+    "n_train": 1478,
+    "n_val": 200,
+    "n_test": 149,
+    "cluster_overlap_tr_va": 0,
+    "cluster_overlap_tr_te": 0,
+    "cluster_overlap_va_te": 0,
+    "doc_overlap_tr_va": 0,
+    "doc_overlap_tr_te": 0,
+    "q_overlap_tr_va": 0,
+    "q_overlap_tr_te": 0,
+    "q_overlap_va_te": 0,
+    "q_overlap_te_old100": 0,
+    "q_overlap_tr_old100": 0,
+    "body_12gram_doc_overlap_tr_va": 4,
+    "body_12gram_doc_overlap_tr_te": 9,
+    "financebench_company_hits_in_train": 0,
+    "fb_hit_samples": []
+  },
+  "contractnli": {
+    "n_train": 1147,
+    "n_val": 200,
+    "n_test": 150,
+    "doc_overlap_tr_va": 0,
+    "doc_overlap_tr_te": 0,
+    "doc_overlap_va_te": 0,
+    "doc_overlap_te_old100": 0,
+    "held_out_hyps_in_train": 0,
+    "unseen_hyps_in_val": 60,
+    "unseen_hyps_in_test": 68
+  },
+  "musique": {
+    "n_train": 1500,
+    "n_val": 200,
+    "n_test": 150,
+    "gold_title_overlap_tr_va": 0,
+    "gold_title_overlap_tr_te": 0,
+    "gold_title_overlap_va_te": 0,
+    "gold_title_overlap_tr_frames824": 0,
+    "gold_title_overlap_tr_fanoutqa150": 0,
+    "gold_title_overlap_te_frames824": 0,
+    "gold_title_overlap_te_fanoutqa150": 0,
+    "q_overlap_tr_va": 0,
+    "q_overlap_tr_te": 0,
+    "q_overlap_va_te": 0
+  },
+  "qasper_untouched150": {
+    "N": 150,
+    "paper_overlap_old100": 0,
+    "q_overlap_old100": 1
+  },
+  "frames_untouched200": {
+    "N": 200,
+    "id_overlap_old100": 0,
+    "q_overlap_old100": 0
+  }
+}

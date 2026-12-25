@@ -1,0 +1,166 @@
+{
+  "seed": 2027,
+  "splits": {
+    "docfinqa": {
+      "n_train": 1478,
+      "n_val": 200,
+      "n_test": 149,
+      "n_unique_docs": 352,
+      "n_train_clusters": 46,
+      "n_val_clusters": 23,
+      "n_test_clusters": 37,
+      "n_fb_excluded_clusters": 15,
+      "n_old100_excluded_clusters": 42
+    },
+    "contractnli": {
+      "held_out_hypotheses": [
+        "nda-1",
+        "nda-17",
+        "nda-20"
+      ],
+      "train": {
+        "N": 1147,
+        "labels": {
+          "Contradiction": 459,
+          "Entailment": 688
+        },
+        "unseen": 0
+      },
+      "val200": {
+        "N": 200,
+        "labels": {
+          "Contradiction": 95,
+          "Entailment": 105
+        },
+        "unseen": 60
+      },
+      "test150": {
+        "N": 150,
+        "labels": {
+          "Entailment": 75,
+          "Contradiction": 75
+        },
+        "unseen": 68
+      }
+    },
+    "musique": {
+      "n_train": 1500,
+      "train_hops": {
+        "4hop": 350,
+        "3hop": 550,
+        "2hop": 600
+      },
+      "n_val": 200,
+      "val_hops": {
+        "3hop": 60,
+        "2hop": 100,
+        "4hop": 40
+      },
+      "n_test": 150,
+      "test_hops": {
+        "4hop": 30,
+        "2hop": 75,
+        "3hop": 45
+      },
+      "n_unique_paragraphs": 21291,
+      "blocked_wiki_titles": 3260
+    },
+    "qasper_untouched150": {
+      "N": 150,
+      "unique_papers": 150,
+      "overlap_old100": 0
+    },
+    "frames_untouched200": {
+      "N": 200,
+      "corpus_articles": 1247,
+      "overlap_old100_ids": 0,
+      "mean_gold_titles": 3.23
+    }
+  },
+  "sha256": {
+    "contractnli_docs.json": {
+      "bytes": 7058753,
+      "sha256": "7b594eed5c3048446126c7b46b6216fc7751ec59017fd5d41a3b67400af9b359"
+    },
+    "contractnli_test150.jsonl": {
+      "bytes": 102464,
+      "sha256": "c5a7f2ff36e8aa0b0a492e95540cd542459c9a483a3c2236e39a5a189f57502d"
+    },
+    "contractnli_train.jsonl": {
+      "bytes": 772310,
+      "sha256": "951439628ed2f9d911ababca271e27037130a9ea75a67fa52beb0eeb354fd557"
+    },
+    "contractnli_val200.jsonl": {
+      "bytes": 135492,
+      "sha256": "13afeba6ceb29a90b5a143f150a7105789045ffd3775638221fe0425bd81cb54"
+    },
+    "dev_exposed/fanoutqa_eval150.jsonl": {
+      "bytes": 103979,
+      "sha256": "4622c0c2723c16b3072079a4e6a6d44b15f38dc4d110cb03b828f6c9437123e1"
+    },
+    "dev_exposed/fanoutqa_wiki_corpus.json": {
+      "bytes": 40731924,
+      "sha256": "b410f8401c14ee50660d4358cbc018bddf292a27b2f7f74ac22ea7cdd3a54141"
+    },
+    "dev_exposed/financebench_150.jsonl": {
+      "bytes": 613630,
+      "sha256": "891eaad2fd697de45a1c8d2c719be3d9a7b31bb04a6801c8fd11549850bf9e36"
+    },
+    "dev_exposed/financebench_docs.json": {
+      "bytes": 41761114,
+      "sha256": "ea463175d62896e1e573aeabf8846a0456260ff71885fea10610d1c67a36df79"
+    },
+    "dev_exposed/scifact_corpus.jsonl": {
+      "bytes": 8307875,
+      "sha256": "b8d6c89624cb2ed74dee8938effc4f5d8bd2086887880af8110d64be4ceade62"
+    },
+    "dev_exposed/scifact_eval188.jsonl": {
+      "bytes": 37490,
+      "sha256": "c75c5336e46423afec28a56f4f8cde391d20bc3e5b437731c1a9a3028bc0c388"
+    },
+    "docfinqa_docs.json": {
+      "bytes": 175556932,
+      "sha256": "16be07b42ea229e2c2e88b5f8ba416e61767ee1a11c2825832ed911cb1d445c8"
+    },
+    "docfinqa_test150.jsonl": {
+      "bytes": 86266,
+      "sha256": "c9a73ff6e85f12a8cd67dbd54ee28dd879e7c61e2c13dec03cff0d43b17db15b"
+    },
+    "docfinqa_train.jsonl": {
+      "bytes": 849137,
+      "sha256": "978977acc9520e98e3b116ea2678ab407c3d5f92b4d574cf45e43cf79d823ade"
+    },
+    "docfinqa_val200.jsonl": {
+      "bytes": 116204,
+      "sha256": "760f56ba8169993f07f105c03c1eca2c94f4e390ed4febbf0909a92766af090d"
+    },
+    "frames_untouched200.jsonl": {
+      "bytes": 144483,
+      "sha256": "67dcc287e99fe1a82bcf36661389691f81761cf8f6d6d233b8c1aeb63e849e17"
+    },
+    "frames_untouched200_wiki_corpus.json": {
+      "bytes": 31016491,
+      "sha256": "ec6aa6b6b1a96d248263765763f934bf4490a5be61050b8acbb5555ac3770778"
+    },
+    "musique_paragraphs.json": {
+      "bytes": 11287063,
+      "sha256": "f308c467bb994b62d3714b10d5757d94469748e4d19a802302bc3d74132780aa"
+    },
+    "musique_test150.jsonl": {
+      "bytes": 307010,
+      "sha256": "274bc9ffd5c353cac04274f7a034b0813e599e6811690033f712a9b6be1342b6"
+    },
+    "musique_train.jsonl": {
+      "bytes": 3089141,
+      "sha256": "d2269db7d07dcbcf616db8a84a3eb825f622b1426d7570cddd021c8d75d535b5"
+    },
+    "musique_val200.jsonl": {
+      "bytes": 409418,
+      "sha256": "76e1dfb8454c42c217e465dceb5275881bab1fff5ccb3f71bdfd47a2876c467e"
+    },
+    "qasper_untouched150.jsonl": {
+      "bytes": 4150811,
+      "sha256": "379616e2ab96763b7abae2220739935a0ffeb9776d7dd347f03e169b68c38437"
+    }
+  }
+}

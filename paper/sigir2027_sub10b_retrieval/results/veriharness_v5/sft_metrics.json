@@ -1,0 +1,9 @@
+{
+  "mode": "rft_sft",
+  "selected_episodes": 383,
+  "unique_prompts": 205,
+  "total_turns": 2208,
+  "mean_nll": 0.20621,
+  "peak_vram_gb": 20.06,
+  "wall_s": 2043.3
+}
